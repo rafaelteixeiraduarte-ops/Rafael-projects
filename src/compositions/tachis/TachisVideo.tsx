@@ -8,7 +8,9 @@ import {
   useCurrentFrame,
   useVideoConfig,
   Easing,
+  Audio,
 } from "remotion";
+import { Legendas } from "./Legendas";
 import { ARQUIVO_LOGO, TEM_LOGO, cores, fonte } from "./marca";
 
 const clamp = {
@@ -50,7 +52,7 @@ const Fundo: React.FC = () => {
             background: `linear-gradient(90deg, transparent, ${
               i % 5 === 0 ? cores.destaque : cores.principal
             })`,
-            opacity: l.opacidade * 2,
+            opacity: l.opacidade * 1.6,
           }}
         />
       ))}
@@ -127,7 +129,7 @@ const CenaAbertura: React.FC<{ duracao: number }> = ({ duracao }) => {
             left: `${brilho}%`,
             width: 120,
             background:
-              "linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)",
+              "linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent)",
             transform: "skewX(-20deg)",
           }}
         />
@@ -141,7 +143,7 @@ const CenaAbertura: React.FC<{ duracao: number }> = ({ duracao }) => {
           borderRadius: 4,
         }}
       />
-      <AbsoluteFill style={{ backgroundColor: "white", opacity: flash }} />
+      <AbsoluteFill style={{ backgroundColor: cores.principal, opacity: flash }} />
     </AbsoluteFill>
   );
 };
@@ -185,12 +187,12 @@ const CenaHistoria: React.FC<{ duracao: number }> = ({ duracao }) => {
       </div>
       <div
         style={{
-          color: cores.texto,
           fontSize: 300,
           fontWeight: 900,
           lineHeight: 1,
           fontVariantNumeric: "tabular-nums",
-          textShadow: `0 0 60px ${cores.principal}`,
+          color: cores.principal,
+          textShadow: "0 12px 40px rgba(161,31,36,0.25)",
         }}
       >
         {ano}
@@ -262,7 +264,7 @@ const CenaAssento: React.FC<{ duracao: number }> = ({ duracao }) => {
         <path d={assento} style={pathStyle(760)} />
         <path
           d={trilho}
-          style={{ ...pathStyle(400), fill: "none", stroke: cores.destaque }}
+          style={{ ...pathStyle(400), fill: "none", stroke: cores.principal }}
         />
       </svg>
       <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
@@ -334,7 +336,7 @@ const CenaFinal: React.FC<{ duracao: number }> = ({ duracao }) => {
     >
       <div
         style={{
-          transform: `translateY(${sobePaises - 60}px)`,
+          transform: `translateY(${sobePaises - 110}px)`,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -364,9 +366,9 @@ const CenaFinal: React.FC<{ duracao: number }> = ({ duracao }) => {
                   borderRadius: 50,
                   fontSize: 42,
                   fontWeight: 700,
-                  color: cores.texto,
-                  background: brasil ? cores.destaque : "rgba(255,255,255,0.08)",
-                  border: `3px solid ${brasil ? cores.destaque : cores.principal}`,
+                  color: brasil ? cores.sobreVermelho : cores.texto,
+                  background: brasil ? cores.principal : cores.fundoClaro,
+                  border: `3px solid ${cores.principal}`,
                   transform: `translateY(${(1 - s) * 80}px) scale(${s})`,
                   opacity: s,
                 }}
@@ -380,7 +382,7 @@ const CenaFinal: React.FC<{ duracao: number }> = ({ duracao }) => {
       <div
         style={{
           position: "absolute",
-          bottom: 170,
+          bottom: 200,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -410,6 +412,8 @@ export const TachisVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: cores.fundo }}>
       <Fundo />
+      <Audio src={staticFile("tachis-trilha.wav")} volume={0.55} />
+      <Audio src={staticFile("tachis-efeitos.wav")} volume={0.9} />
       <Sequence durationInFrames={105}>
         <CenaAbertura duracao={105} />
       </Sequence>
@@ -422,6 +426,7 @@ export const TachisVideo: React.FC = () => {
       <Sequence from={330} durationInFrames={120}>
         <CenaFinal duracao={120} />
       </Sequence>
+      <Legendas />
     </AbsoluteFill>
   );
 };

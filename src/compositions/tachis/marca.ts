@@ -1,18 +1,18 @@
 // Identidade visual do vídeo Tachi-S.
-// Para usar a logo oficial: coloque o arquivo em public/tachis-logo.png
-// e mude TEM_LOGO para true. As cores podem ser ajustadas aqui.
+// Logo: public/tachis-logo.png (fundo transparente).
+// Cor da marca tirada da logo oficial: vermelho #A11F24.
 
-export const TEM_LOGO = false;
+export const TEM_LOGO = true;
 export const ARQUIVO_LOGO = "tachis-logo.png";
 
 export const cores = {
-  fundo: "#06101F",
-  fundoClaro: "#0D2340",
-  principal: "#1E5BB8",
-  destaque: "#E3262F",
-  texto: "#FFFFFF",
-  textoSuave: "#9FB3CF",
+  fundo: "#ECE7E7",
+  fundoClaro: "#FFFFFF",
+  principal: "#A11F24",
+  destaque: "#5E0F12",
+  texto: "#1C1C1C",
+  textoSuave: "#6E6A6A",
+  sobreVermelho: "#FFFFFF",
 };
 
-export const fonte =
-  "'Helvetica Neue', Helvetica, Arial, sans-serif";
+export const fonte = "'Helvetica Neue', Helvetica, Arial, sans-serif";
