@@ -148,6 +148,7 @@ export const CenaClientes: React.FC<{ duracao: number }> = ({ duracao }) => {
           lado="esquerda"
           local="RESENDE · RJ"
           modelo="Nissan Kicks"
+          marca="nissan-logo.png"
           foto={
             <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
               <div
