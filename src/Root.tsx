@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { Intro, introSchemaDefaults } from "./compositions/Intro";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
+import { LogoMotion } from "./compositions/tachis/LogoMotion";
 
 // Cada <Composition> é um vídeo que pode ser renderizado.
 // 16:9 para YouTube, 9:16 para Reels / Shorts / TikTok.
@@ -32,6 +33,22 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
+      />
+      <Composition
+        id="TachisLogo"
+        component={LogoMotion}
+        durationInFrames={240}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="TachisLogoVertical"
+        component={LogoMotion}
+        durationInFrames={240}
+        fps={30}
+        width={1080}
+        height={1920}
       />
     </>
   );
