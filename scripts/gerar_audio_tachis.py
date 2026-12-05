@@ -11,7 +11,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
 SR = 44100
-DURACAO = 20.0
+DURACAO = 25.0
 N = int(SR * DURACAO)
 rng = np.random.default_rng(7)
 PASTA = Path(__file__).resolve().parent.parent / "public"
@@ -186,7 +186,7 @@ def gerar_efeitos():
     colocar(e, impacto(), 0.42)
     colocar(e, brilho(), 0.75)
     # trocas de cena
-    for t in (3.35, 6.85, 10.85, 15.85):
+    for t in (3.35, 6.85, 10.85, 15.85):  # trocas de cena
         colocar(e, whoosh(), t)
     # contador 1900 -> 1954 (frames 110 a 150), cada vez mais devagar
     for i in range(16):
@@ -204,12 +204,18 @@ def gerar_efeitos():
     colocar(e, impacto() * 0.35, 13.8)
     colocar(e, whoosh(0.8), 14.05, 0.5)
     colocar(e, brilho(), 14.75)
-    # países
-    for i in range(5):
-        colocar(e, pop(900 + i * 120), 16.27 + i * 0.2, 0.8)
+    # mundo: câmera se afasta, arcos saem do Japão e os pinos acendem
+    colocar(e, whoosh(1.4), 16.2, 0.7)
+    colocar(e, pop(600), 16 + 40 / 30)
+    for i in range(8):
+        chegada = 16 + (60 + i * 7 + 22) / 30
+        colocar(e, whoosh(0.35), 16 + (60 + i * 7) / 30, 0.18)
+        colocar(e, pop(800 + i * 90), chegada, 0.75)
+    colocar(e, brilho(), 16 + 120 / 30)
     # logo final
-    colocar(e, impacto() * 0.7, 17.83)
-    colocar(e, brilho(), 17.9)
+    colocar(e, whoosh(), 21.85)
+    colocar(e, impacto() * 0.7, 22.3)
+    colocar(e, brilho(), 22.9)
     return e
 
 

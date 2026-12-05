@@ -12,6 +12,7 @@ import {
 } from "remotion";
 import { Legendas } from "./Legendas";
 import { CenaMapa } from "./CenaMapa";
+import { CenaMundo } from "./CenaMundo";
 import { ARQUIVO_LOGO, TEM_LOGO, cores, fonte } from "./marca";
 
 const clamp = {
@@ -311,20 +312,14 @@ const CenaAssento: React.FC<{ duracao: number }> = ({ duracao }) => {
 
 // ---------- Cena 4: presença global e fechamento (11 a 15 s) ----------
 
-const PAISES = ["Japão", "EUA", "México", "China", "Brasil"];
-
 const CenaFinal: React.FC<{ duracao: number }> = ({ duracao }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const entrada = interpolate(frame, [0, 8], [0, 1], clamp);
   const saida = interpolate(frame, [duracao - 12, duracao], [1, 0], clamp);
-
-  const titulo = spring({ frame, fps, config: { damping: 15 } });
-  const marca = spring({ frame: frame - 55, fps, config: { damping: 12 } });
-  const sobePaises = interpolate(frame, [50, 65], [0, -60], {
-    ...clamp,
-    easing: Easing.inOut(Easing.cubic),
-  });
+  const marca = spring({ frame: frame - 8, fps, config: { damping: 12 } });
+  const brilho = interpolate(frame, [20, 50], [-30, 130], clamp);
+  const linha = spring({ frame: frame - 22, fps, config: { damping: 16 } });
 
   return (
     <AbsoluteFill
@@ -337,77 +332,44 @@ const CenaFinal: React.FC<{ duracao: number }> = ({ duracao }) => {
     >
       <div
         style={{
-          transform: `translateY(${sobePaises - 110}px)`,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 40,
+          position: "relative",
+          overflow: "hidden",
+          padding: "10px 40px",
+          opacity: marca,
+          transform: `scale(${0.7 + marca * 0.3})`,
         }}
       >
+        <Marca tamanho={170} />
         <div
           style={{
-            color: cores.texto,
-            fontSize: 64,
-            fontWeight: 800,
-            opacity: titulo,
-            transform: `scale(${0.8 + titulo * 0.2})`,
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: `${brilho}%`,
+            width: 120,
+            background:
+              "linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent)",
+            transform: "skewX(-20deg)",
           }}
-        >
-          Presente no mundo todo
-        </div>
-        <div style={{ display: "flex", gap: 24 }}>
-          {PAISES.map((p, i) => {
-            const s = spring({ frame: frame - 8 - i * 6, fps, config: { damping: 12 } });
-            const brasil = p === "Brasil";
-            return (
-              <div
-                key={p}
-                style={{
-                  padding: "18px 38px",
-                  borderRadius: 50,
-                  fontSize: 42,
-                  fontWeight: 700,
-                  color: brasil ? cores.sobreVermelho : cores.texto,
-                  background: brasil ? cores.principal : cores.fundoClaro,
-                  border: `3px solid ${cores.principal}`,
-                  transform: `translateY(${(1 - s) * 80}px) scale(${s})`,
-                  opacity: s,
-                }}
-              >
-                {p}
-              </div>
-            );
-          })}
-        </div>
+        />
       </div>
       <div
         style={{
-          position: "absolute",
-          bottom: 200,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          opacity: marca,
-          transform: `translateY(${(1 - marca) * 50}px)`,
+          marginTop: 30,
+          color: cores.textoSuave,
+          fontSize: 38,
+          letterSpacing: 8,
+          opacity: linha,
+          transform: `translateY(${(1 - linha) * 20}px)`,
         }}
       >
-        <Marca tamanho={120} />
-        <div
-          style={{
-            marginTop: 14,
-            color: cores.textoSuave,
-            fontSize: 34,
-            letterSpacing: 6,
-          }}
-        >
-          ASSENTOS AUTOMOTIVOS · DESDE 1954
-        </div>
+        ASSENTOS AUTOMOTIVOS · DESDE 1954
       </div>
     </AbsoluteFill>
   );
 };
 
-// ---------- Vídeo completo: 20 s a 30 fps ----------
+// ---------- Vídeo completo: 25 s a 30 fps ----------
 
 export const TachisVideo: React.FC = () => {
   return (
@@ -427,8 +389,11 @@ export const TachisVideo: React.FC = () => {
       <Sequence from={330} durationInFrames={150}>
         <CenaMapa duracao={150} />
       </Sequence>
-      <Sequence from={480} durationInFrames={120}>
-        <CenaFinal duracao={120} />
+      <Sequence from={480} durationInFrames={180}>
+        <CenaMundo duracao={180} />
+      </Sequence>
+      <Sequence from={660} durationInFrames={90}>
+        <CenaFinal duracao={90} />
       </Sequence>
       <Legendas />
     </AbsoluteFill>
