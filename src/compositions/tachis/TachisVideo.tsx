@@ -11,6 +11,7 @@ import {
   Audio,
 } from "remotion";
 import { Legendas } from "./Legendas";
+import { CenaMapa } from "./CenaMapa";
 import { ARQUIVO_LOGO, TEM_LOGO, cores, fonte } from "./marca";
 
 const clamp = {
@@ -406,7 +407,7 @@ const CenaFinal: React.FC<{ duracao: number }> = ({ duracao }) => {
   );
 };
 
-// ---------- Vídeo completo: 15 s a 30 fps ----------
+// ---------- Vídeo completo: 20 s a 30 fps ----------
 
 export const TachisVideo: React.FC = () => {
   return (
@@ -423,7 +424,10 @@ export const TachisVideo: React.FC = () => {
       <Sequence from={210} durationInFrames={120}>
         <CenaAssento duracao={120} />
       </Sequence>
-      <Sequence from={330} durationInFrames={120}>
+      <Sequence from={330} durationInFrames={150}>
+        <CenaMapa duracao={150} />
+      </Sequence>
+      <Sequence from={480} durationInFrames={120}>
         <CenaFinal duracao={120} />
       </Sequence>
       <Legendas />

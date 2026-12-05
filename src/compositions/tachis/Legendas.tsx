@@ -7,7 +7,8 @@ export const LEGENDAS = [
   { inicio: 0.6, fim: 3.3, texto: "Conheça a Tachi-S." },
   { inicio: 3.7, fim: 6.8, texto: "Fundada em 1954, no Japão." },
   { inicio: 7.2, fim: 10.8, texto: "Assentos com conforto, segurança e qualidade." },
-  { inicio: 11.2, fim: 14.5, texto: "Do Japão ao Brasil, presente no mundo todo." },
+  { inicio: 11.3, fim: 15.6, texto: "No Brasil: Resende (RJ) e São José dos Pinhais (PR)." },
+  { inicio: 16.2, fim: 19.5, texto: "Do Japão ao Brasil, presente no mundo todo." },
 ];
 
 export const Legendas: React.FC = () => {

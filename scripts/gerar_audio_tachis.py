@@ -11,7 +11,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
 SR = 44100
-DURACAO = 15.0
+DURACAO = 20.0
 N = int(SR * DURACAO)
 rng = np.random.default_rng(7)
 PASTA = Path(__file__).resolve().parent.parent / "public"
@@ -186,7 +186,7 @@ def gerar_efeitos():
     colocar(e, impacto(), 0.42)
     colocar(e, brilho(), 0.75)
     # trocas de cena
-    for t in (3.35, 6.85, 10.85):
+    for t in (3.35, 6.85, 10.85, 15.85):
         colocar(e, whoosh(), t)
     # contador 1900 -> 1954 (frames 110 a 150), cada vez mais devagar
     for i in range(16):
@@ -196,12 +196,20 @@ def gerar_efeitos():
     # palavras CONFORTO / SEGURANÇA / QUALIDADE
     for i in range(3):
         colocar(e, pop(700 + i * 150), 7.67 + i * 0.4)
+    # mapa: estados destacados, pinos caindo e linha entre as plantas
+    colocar(e, whoosh(0.9), 12.0, 0.6)
+    colocar(e, pop(500), 13.4)
+    colocar(e, pop(560), 13.8)
+    colocar(e, impacto() * 0.35, 13.4)
+    colocar(e, impacto() * 0.35, 13.8)
+    colocar(e, whoosh(0.8), 14.05, 0.5)
+    colocar(e, brilho(), 14.75)
     # países
     for i in range(5):
-        colocar(e, pop(900 + i * 120), 11.27 + i * 0.2, 0.8)
+        colocar(e, pop(900 + i * 120), 16.27 + i * 0.2, 0.8)
     # logo final
-    colocar(e, impacto() * 0.7, 12.83)
-    colocar(e, brilho(), 12.9)
+    colocar(e, impacto() * 0.7, 17.83)
+    colocar(e, brilho(), 17.9)
     return e
 
 
