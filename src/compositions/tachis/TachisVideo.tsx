@@ -13,6 +13,7 @@ import {
 import { Legendas } from "./Legendas";
 import { CenaMapa } from "./CenaMapa";
 import { CenaMundo } from "./CenaMundo";
+import { CenaClientes } from "./CenaClientes";
 import { ARQUIVO_LOGO, TEM_LOGO, cores, fonte } from "./marca";
 
 const clamp = {
@@ -227,6 +228,9 @@ const CenaAssento: React.FC<{ duracao: number }> = ({ duracao }) => {
     easing: Easing.inOut(Easing.cubic),
   });
   const preenchimento = interpolate(frame, [40, 60], [0, 0.35], clamp);
+  // depois do desenho, aparece a foto real do banco
+  const foto = interpolate(frame, [48, 62], [0, 1], clamp);
+  const zoomFoto = interpolate(frame, [48, 120], [1.15, 1.3], clamp);
   const palavras = ["CONFORTO", "SEGURANÇA", "QUALIDADE"];
 
   // Banco de carro genérico desenhado com linhas.
@@ -260,15 +264,49 @@ const CenaAssento: React.FC<{ duracao: number }> = ({ duracao }) => {
         opacity: opacidade,
       }}
     >
-      <svg width={520} height={520} viewBox="80 -10 340 420">
-        <path d={cabeca} style={pathStyle(260)} />
-        <path d={encosto} style={pathStyle(800)} />
-        <path d={assento} style={pathStyle(760)} />
-        <path
-          d={trilho}
-          style={{ ...pathStyle(400), fill: "none", stroke: cores.principal }}
-        />
-      </svg>
+      <div
+        style={{
+          position: "relative",
+          width: 640,
+          height: 520,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <svg width={520} height={520} viewBox="80 -10 340 420">
+          <path d={cabeca} style={pathStyle(260)} />
+          <path d={encosto} style={pathStyle(800)} />
+          <path d={assento} style={pathStyle(760)} />
+          <path
+            d={trilho}
+            style={{ ...pathStyle(400), fill: "none", stroke: cores.principal }}
+          />
+        </svg>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            borderRadius: 28,
+            overflow: "hidden",
+            border: `6px solid ${cores.principal}`,
+            boxShadow: "0 30px 70px rgba(60, 20, 20, 0.25)",
+            opacity: foto,
+            transform: `scale(${0.92 + foto * 0.08})`,
+          }}
+        >
+          <Img
+            src={staticFile("banco-interior.jpg")}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "30% 60%",
+              transform: `scale(${zoomFoto})`,
+            }}
+          />
+        </div>
+      </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
         <div
           style={{
@@ -369,7 +407,7 @@ const CenaFinal: React.FC<{ duracao: number }> = ({ duracao }) => {
   );
 };
 
-// ---------- Vídeo completo: 25 s a 30 fps ----------
+// ---------- Vídeo completo: 30 s a 30 fps ----------
 
 export const TachisVideo: React.FC = () => {
   return (
@@ -389,10 +427,13 @@ export const TachisVideo: React.FC = () => {
       <Sequence from={330} durationInFrames={150}>
         <CenaMapa duracao={150} />
       </Sequence>
-      <Sequence from={480} durationInFrames={180}>
+      <Sequence from={480} durationInFrames={150}>
+        <CenaClientes duracao={150} />
+      </Sequence>
+      <Sequence from={630} durationInFrames={180}>
         <CenaMundo duracao={180} />
       </Sequence>
-      <Sequence from={660} durationInFrames={90}>
+      <Sequence from={810} durationInFrames={90}>
         <CenaFinal duracao={90} />
       </Sequence>
       <Legendas />

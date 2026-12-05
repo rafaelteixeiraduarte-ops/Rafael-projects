@@ -11,7 +11,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
 SR = 44100
-DURACAO = 25.0
+DURACAO = 30.0
 N = int(SR * DURACAO)
 rng = np.random.default_rng(7)
 PASTA = Path(__file__).resolve().parent.parent / "public"
@@ -193,6 +193,7 @@ def gerar_efeitos():
         p = i / 15
         colocar(e, tique(), 3.67 + 1.33 * (1 - (1 - p) ** 2))
     colocar(e, impacto() * 0.6, 5.02)
+    colocar(e, brilho(), 7.0 + 48 / 30)
     # palavras CONFORTO / SEGURANÇA / QUALIDADE
     for i in range(3):
         colocar(e, pop(700 + i * 150), 7.67 + i * 0.4)
@@ -204,18 +205,25 @@ def gerar_efeitos():
     colocar(e, impacto() * 0.35, 13.8)
     colocar(e, whoosh(0.8), 14.05, 0.5)
     colocar(e, brilho(), 14.75)
+    # clientes: cartões dos carros entram
+    colocar(e, whoosh(0.6), 16.25, 0.7)
+    colocar(e, whoosh(0.6), 16.85, 0.7)
+    colocar(e, pop(700), 17.0)
+    colocar(e, pop(820), 17.6)
+    colocar(e, brilho(), 18.1)
+    colocar(e, whoosh(), 20.85)
     # mundo: câmera se afasta, arcos saem do Japão e os pinos acendem
-    colocar(e, whoosh(1.4), 16.2, 0.7)
-    colocar(e, pop(600), 16 + 40 / 30)
+    t0 = 21.0
+    colocar(e, whoosh(1.4), t0 + 0.2, 0.7)
+    colocar(e, pop(600), t0 + 40 / 30)
     for i in range(8):
-        chegada = 16 + (60 + i * 7 + 22) / 30
-        colocar(e, whoosh(0.35), 16 + (60 + i * 7) / 30, 0.18)
-        colocar(e, pop(800 + i * 90), chegada, 0.75)
-    colocar(e, brilho(), 16 + 120 / 30)
+        colocar(e, whoosh(0.35), t0 + (60 + i * 7) / 30, 0.18)
+        colocar(e, pop(800 + i * 90), t0 + (60 + i * 7 + 22) / 30, 0.75)
+    colocar(e, brilho(), t0 + 120 / 30)
     # logo final
-    colocar(e, whoosh(), 21.85)
-    colocar(e, impacto() * 0.7, 22.3)
-    colocar(e, brilho(), 22.9)
+    colocar(e, whoosh(), 26.85)
+    colocar(e, impacto() * 0.7, 27.3)
+    colocar(e, brilho(), 27.9)
     return e
 
 

@@ -8,7 +8,8 @@ export const LEGENDAS = [
   { inicio: 3.7, fim: 6.8, texto: "Fundada em 1954, no Japão." },
   { inicio: 7.2, fim: 10.8, texto: "Assentos com conforto, segurança e qualidade." },
   { inicio: 11.3, fim: 15.6, texto: "No Brasil: Resende (RJ) e São José dos Pinhais (PR)." },
-  { inicio: 16.4, fim: 21.6, texto: "Do Japão para as Américas e a Ásia." },
+  { inicio: 16.4, fim: 20.6, texto: "Bancos para o Nissan Kicks e o Renault Duster." },
+  { inicio: 21.4, fim: 26.6, texto: "Do Japão para as Américas e a Ásia." },
 ];
 
 export const Legendas: React.FC = () => {
