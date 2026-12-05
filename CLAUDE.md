@@ -10,6 +10,16 @@ Ele trabalha pelo celular, então mensagens curtas e diretas.
 - **FFmpeg / ffprobe**: cortes, junção de clipes, música, legendas queimadas, conversão de formato e compressão.
 - **Node.js 22+** e **npm**.
 
+## Skills instaladas (em `.claude/skills`)
+
+- `remotion-*`: oficiais do Remotion. Use para vídeos em React (como o vídeo Tachi-S).
+- `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `style-sampling`, `reverse-any-video`, `remotion-to-hyperframes`, `slideshow`, `figma`: oficiais da HeyGen (HyperFrames). Vídeos feitos em HTML, com cerca de 450 blocos prontos (transições, títulos, legendas). Rode com `npx hyperframes`.
+- `gsap-*`: oficiais da GreenSock. Animações GSAP, usadas junto com o HyperFrames.
+
+Os projetos do Remotion ficam em `src/`. Projetos HyperFrames ficam cada um na sua pasta dentro de `hyperframes/`.
+Antes de usar o HyperFrames, rode `npx hyperframes telemetry disable` para desligar o envio de estatísticas de uso.
+Algumas funções do `media-use` (voz, música gerada, avatar) precisam de chave de API da HeyGen ou do Google: peça ao dono antes de usar.
+
 Se `node_modules` não existir, rode `npm install` antes de tudo.
 Se `ffmpeg` não estiver instalado, rode `bash scripts/setup.sh`.
 
