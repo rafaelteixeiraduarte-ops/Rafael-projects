@@ -21,30 +21,30 @@ import { Legenda, LegendasProg } from "./LegendasProg";
 export const DURACAO_PROG = 106; // segundos
 
 const LEGENDAS: Legenda[] = [
-  { inicio: 0.8, fim: 3.4, texto: "Programação de fornecedor no IFS Cloud." },
-  { inicio: 3.6, fim: 5.8, texto: "Passo a passo pelo BDR da documentação." },
-  { inicio: 6.6, fim: 10.2, texto: "Hoje o MRP gera uma requisição para cada necessidade." },
-  { inicio: 10.4, fim: 14.0, texto: "Na programação, o fornecedor recebe um documento contínuo." },
-  { inicio: 14.2, fim: 17.6, texto: "Entregas firmes perto e previsão mais longe." },
-  { inicio: 18.4, fim: 22.0, texto: "O MRP gera a programação quando o material é Schedule." },
-  { inicio: 22.2, fim: 25.8, texto: "O aprovador revisa e aprova a programação." },
-  { inicio: 26.0, fim: 29.4, texto: "As linhas firmes viram linhas do pedido de compra." },
-  { inicio: 29.6, fim: 31.8, texto: "O fornecedor recebe por EDI ou relatório." },
-  { inicio: 32.6, fim: 36.4, texto: "O template define os horizontes da programação." },
-  { inicio: 36.6, fim: 40.4, texto: "Perto: entregas firmes, dia a dia, que viram pedido." },
-  { inicio: 40.6, fim: 45.4, texto: "Longe: fabricação, matéria-prima e plano, só como previsão." },
-  { inicio: 46.6, fim: 50.4, texto: "Parte 1 do BDR: os cadastros que valem para todos." },
-  { inicio: 50.6, fim: 54.4, texto: "O material passa a ter Tipo Fornec. Padrão = Schedule." },
-  { inicio: 54.6, fim: 58.4, texto: "Depois: pedido de compra, aprovador e tipos de linha." },
-  { inicio: 58.6, fim: 63.4, texto: "Por fim, o template com os horizontes." },
-  { inicio: 64.6, fim: 68.4, texto: "Parte 2: o acordo de programação com o fornecedor." },
-  { inicio: 68.6, fim: 72.4, texto: "Termos: frequência, dias de buffer e template." },
-  { inicio: 72.6, fim: 76.4, texto: "Tolerância: quanto a programação pode variar." },
-  { inicio: 76.6, fim: 81.4, texto: "Validar e ativar: só com o acordo ativo o MRP gera." },
-  { inicio: 82.6, fim: 86.6, texto: "Em cada material: o pedido de compra e a quantidade máxima." },
-  { inicio: 86.8, fim: 93.4, texto: "No MS do banco: time fences em zero e criar em todo o horizonte." },
-  { inicio: 94.6, fim: 98.6, texto: "Antes da primeira programação, confira o checklist." },
-  { inicio: 98.8, fim: 104.6, texto: "Fonte: documentação IFS Cloud 26R2, BDR 8.4.1.1." },
+  { inicio: 0.8, fim: 3.78, texto: "Programação de fornecedor no IFS Cloud." },
+  { inicio: 3.68, fim: 6.55, texto: "Passo a passo pelo BDR da documentação." },
+  { inicio: 6.6, fim: 10.94, texto: "Hoje o MRP gera uma requisição para cada necessidade." },
+  { inicio: 10.84, fim: 14.52, texto: "Na programação, o fornecedor recebe um documento contínuo." },
+  { inicio: 14.42, fim: 17.7, texto: "Entregas firmes perto e previsão mais longe." },
+  { inicio: 18.4, fim: 22.09, texto: "O MRP gera a programação quando o material é Schedule." },
+  { inicio: 22.2, fim: 25.18, texto: "O aprovador revisa e aprova a programação." },
+  { inicio: 26.0, fim: 28.89, texto: "As linhas firmes viram linhas do pedido de compra." },
+  { inicio: 29.6, fim: 32.66, texto: "O fornecedor recebe por EDI ou relatório." },
+  { inicio: 32.6, fim: 35.7, texto: "O template define os horizontes da programação." },
+  { inicio: 36.6, fim: 40.79, texto: "Perto: entregas firmes, dia a dia, que viram pedido." },
+  { inicio: 40.69, fim: 45.23, texto: "Longe: fabricação, matéria-prima e plano, só como previsão." },
+  { inicio: 46.6, fim: 50.1, texto: "Parte 1 do BDR: os cadastros que valem para todos." },
+  { inicio: 50.6, fim: 54.54, texto: "O material passa a ter Tipo Fornec. Padrão = Schedule." },
+  { inicio: 54.6, fim: 58.37, texto: "Depois: pedido de compra, aprovador e tipos de linha." },
+  { inicio: 58.6, fim: 61.28, texto: "Por fim, o template com os horizontes." },
+  { inicio: 64.6, fim: 68.3, texto: "Parte 2: o acordo de programação com o fornecedor." },
+  { inicio: 68.6, fim: 72.58, texto: "Termos: frequência, dias de buffer e template." },
+  { inicio: 72.6, fim: 75.82, texto: "Tolerância: quanto a programação pode variar." },
+  { inicio: 76.6, fim: 80.54, texto: "Validar e ativar: só com o acordo ativo o MRP gera." },
+  { inicio: 82.6, fim: 86.28, texto: "Em cada material: o pedido de compra e a quantidade máxima." },
+  { inicio: 86.8, fim: 91.37, texto: "No MS do banco: time fences em zero e criar em todo o horizonte." },
+  { inicio: 94.6, fim: 97.53, texto: "Antes da primeira programação, confira o checklist." },
+  { inicio: 98.8, fim: 105.8, texto: "Fonte: documentação IFS Cloud 26R2, BDR 8.4.1.1." },
 ];
 
 // ---------- Cena 1: abertura ----------
@@ -589,7 +589,7 @@ const CenaFinal: React.FC<{ duracao: number }> = ({ duracao }) => {
   );
 };
 
-// Volume da trilha: entra e sai suave.
+// Volume da trilha: entra e sai suave, baixa por baixo da narração.
 const Trilha: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
@@ -597,7 +597,7 @@ const Trilha: React.FC = () => {
       src={staticFile("tachis-trilha.wav")}
       loop
       volume={(f) =>
-        interpolate(f, [0, fps, (DURACAO_PROG - 3) * fps, DURACAO_PROG * fps], [0, 0.35, 0.35, 0], {
+        interpolate(f, [0, fps, (DURACAO_PROG - 3) * fps, DURACAO_PROG * fps], [0, 0.12, 0.12, 0], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         })
@@ -605,6 +605,9 @@ const Trilha: React.FC = () => {
     />
   );
 };
+
+// Narração HeyGen (voz Murilo, pt-BR), já alinhada com as legendas.
+const Narracao: React.FC = () => <Audio src={staticFile("prog-narracao.wav")} volume={1} />;
 
 export const ProgramacaoFornecedor: React.FC = () => {
   const { fps } = useVideoConfig();
@@ -631,6 +634,7 @@ export const ProgramacaoFornecedor: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: cores.fundo }}>
       <Fundo />
       <Trilha />
+      <Narracao />
       <Sequence durationInFrames={s(6)}>
         <CenaAbertura duracao={s(6)} />
       </Sequence>
