@@ -1,0 +1,46 @@
+// Gerado a partir da narração HeyGen (roteiro.json). Tempos em segundos.
+export const DURACAO_INV = 153.2;
+
+export const FRASES = [
+  { inicio: 0.8, fim: 4.29, texto: "Inventário com coletor no IFS Applications 9." },
+  { inicio: 4.34, fim: 6.97, texto: "O procedimento do PCM, passo a passo." },
+  { inicio: 8.03, fim: 12.07, texto: "A ideia: trocar a folha de papel pela contagem direto no IFS." },
+  { inicio: 12.12, fim: 15.88, texto: "O operador conta no coletor, lendo local e peça." },
+  { inicio: 15.93, fim: 19.79, texto: "O IFS valida cada diferença pela tolerância do site." },
+  { inicio: 19.84, fim: 22.77, texto: "E quem conta não ajusta: o supervisor aprova." },
+  { inicio: 23.82, fim: 26.32, texto: "O fluxo tem seis etapas." },
+  { inicio: 26.37, fim: 28.51, texto: "O PCM gera o count report." },
+  { inicio: 28.56, fim: 30.58, texto: "O operador conta no coletor." },
+  { inicio: 30.63, fim: 32.95, texto: "O IFS confere a tolerância." },
+  { inicio: 33.0, fim: 37.19, texto: "Fora dela, o supervisor manda recontar, aprova ou cancela." },
+  { inicio: 37.24, fim: 40.97, texto: "Aprovado, o IFS ajusta o saldo e contabiliza." },
+  { inicio: 41.02, fim: 43.57, texto: "No fim, o PCM analisa as causas." },
+  { inicio: 44.62, fim: 48.37, texto: "Etapa 1: no computador, abra o Create Count Report." },
+  { inicio: 48.42, fim: 52.4, texto: "Escolha site, armazém e a faixa de locais da zona do dia." },
+  { inicio: 52.45, fim: 55.03, texto: "Marque só as peças de contagem cíclica." },
+  { inicio: 55.08, fim: 58.42, texto: "Congele os locais e gere um relatório por armazém." },
+  { inicio: 59.47, fim: 62.94, texto: "Agora, deixe o relatório fixo no botão do coletor." },
+  { inicio: 62.99, fim: 66.64, texto: "Abra a Configuração da Coleta de Dados e escolha a área." },
+  { inicio: 66.69, fim: 71.69, texto: "Botão direito: Bloquear, Remover Sessões Incompletas e Editar." },
+  { inicio: 71.74, fim: 78.29, texto: "Na aba Itens, linha INV_LIST_NO: grave o nº do relatório e salve." },
+  { inicio: 78.34, fim: 82.92, texto: "Depois, Liberar: sem liberar, o botão não aparece no coletor." },
+  { inicio: 83.97, fim: 86.18, texto: "Etapa 2: a contagem." },
+  { inicio: 86.23, fim: 90.15, texto: "No coletor: Inventário Geral e o botão da área." },
+  { inicio: 90.2, fim: 93.22, texto: "Leia a etiqueta do local, depois a da peça." },
+  { inicio: 93.27, fim: 97.36, texto: "Digite só a quantidade contada, sem ver o saldo, e confirme." },
+  { inicio: 97.41, fim: 101.67, texto: "Nunca use Count Without Differences: ele copia o saldo." },
+  { inicio: 102.72, fim: 106.37, texto: "Etapa 3: o IFS valida cada diferença." },
+  { inicio: 106.42, fim: 111.57, texto: "Saldo 100, contado 80: falta de 20 peças, ou 20%." },
+  { inicio: 111.62, fim: 116.47, texto: "Com limite de 2% ou R$ 150, o resultado é rejeitado." },
+  { inicio: 116.52, fim: 119.18, texto: "E o saldo não muda até alguém decidir." },
+  { inicio: 120.23, fim: 124.19, texto: "Etapa 4: em Count Results, o supervisor decide." },
+  { inicio: 124.24, fim: 126.53, texto: "Recontar, com outro operador." },
+  { inicio: 126.58, fim: 129.33, texto: "Aprovar, quando a diferença está explicada." },
+  { inicio: 129.38, fim: 132.21, texto: "Ou cancelar, quando a contagem estava errada." },
+  { inicio: 133.26, fim: 138.14, texto: "Regras de ouro: contagem cega, segregação e limites cadastrados." },
+  { inicio: 138.19, fim: 143.48, texto: "Locais congelados, tudo etiquetado e evidência J-SOX no IFS." },
+  { inicio: 144.53, fim: 149.94, texto: "Meta: acuracidade acima de 95%, e 98% na classe A." },
+];
+
+// Início de cada cena.
+export const CENAS = [0, 7.33, 23.12, 43.92, 58.77, 83.27, 102.02, 119.53, 132.56, 143.83, 153.2];
