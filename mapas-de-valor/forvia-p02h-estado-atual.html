@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de valor FORVIA P02H</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chão de fábrica, objetivo, como um quadro de gestão à vista.
+   IDEA: a folha A3 do mapa de fluxo de valor pregada no quadro da logística.
+   PICTURE: o próprio MFV desenhado com os ícones Lean, da doca do Armazém 01 até o caminhão da FORVIA.
+   COLOUR and TYPE: painel aço, preto, branco e vermelho de alarme para espera e gargalo; Inter Tight + Inter.
+   LAYOUT: título com a conclusão, faixa de números, mapa grande, tabela editável, oportunidades. */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#101214,#eef1f3);--mute:light-dark(#4d565e,#a7b0b8);--line:light-dark(#b9c1c8,#363c42);--red:#e8251a;--amber:light-dark(#b86e00,#ffb02e);--soft:light-dark(#eef1f3,#272c31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.kv b{font-family:"Inter Tight",Inter,sans-serif;font-weight:700}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:.2em 0 .35em;text-wrap:balance;max-width:24ch}
+h2{font-size:24px;line-height:1.15;margin:0 0 .5em}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:68ch;color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin-top:22px;background:var(--line);border:2px solid var(--line)}
+.kv{background:var(--panel);padding:12px 14px}
+.kv span{display:block;font-size:13px;color:var(--mute)}
+.kv b{font-size:clamp(24px,3vw,32px);line-height:1.1;white-space:nowrap}
+.kv.alarm b{color:var(--red)}
+.map{background:var(--panel);border:2px solid var(--line);margin-top:22px}
+.scroll{overflow-x:auto}
+.map svg{display:block;width:100%;min-width:1080px;height:auto;color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);padding:8px 14px;border-top:1px solid var(--line);margin:0}
+.st{fill:none;stroke:currentColor;stroke-width:1.6}
+.t{fill:currentColor;font:12px Inter,sans-serif}
+.tb{fill:currentColor;font:600 13px Inter,sans-serif}
+.tm{fill:var(--mute);font:12px Inter,sans-serif}
+.tr{fill:var(--red);font:600 12px Inter,sans-serif}
+.pf{fill:var(--soft);stroke:currentColor;stroke-width:1.6}
+.pf.hot{fill:var(--red);stroke:var(--red)}.pf.warn{fill:var(--amber);stroke:var(--amber)}
+.hot+text,.hot~.hl{fill:#fff}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right}
+input{font:16px Inter,sans-serif;width:5.5em;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--soft);color:var(--ink);text-align:right}
+input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tag{font-size:12px;padding:2px 6px;border-radius:3px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.tag.real{background:var(--ink);color:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
+button.pri{background:var(--ink);color:var(--panel)}
+ol.op{margin:0;padding-left:1.3em}ol.op li{margin-bottom:12px}ol.op b{display:block}
+.sub{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.flash{animation:f .6s ease-out}@keyframes f{from{background:var(--soft)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="sub">Mapa de fluxo de valor · estado atual · FORVIA P02H · Tachi-S Brasil · do recebimento à expedição (Armazém 01)</div>
+  <h1 id="title">Mapa de valor FORVIA P02H</h1>
+  <p class="lead">Demanda de dezembro tirada do Blue Chart (EDI de 26/11: 3.728 sets em 15 dias úteis) e dois turnos de 8h48. Os outros números são <b>estimativas de exemplo</b>: troque-os na tabela abaixo, e o mapa recalcula na hora.</p>
+  <div class="kpis" id="kpis"></div>
+  <figure class="map" style="margin-inline:0">
+    <div class="scroll"><svg id="vsm" role="img" aria-label="Mapa de fluxo de valor do estado atual da FORVIA P02H, do recebimento no Armazém 01 até a expedição"></svg></div>
+    <figcaption class="hint">Arraste para o lado no celular. Triângulo = estoque parado (em dias de demanda). Seta listrada = material empurrado. Vermelho = maior espera ou processo acima do takt; laranja = acima de 90% do takt.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div>
+    <h2>Números do mapa</h2>
+    <p class="note" style="margin-top:0">C/T por set (s) · Disp. = disponibilidade (%) · C/O = troca (min). A etiqueta "estimado" vira "real" quando você muda o valor.</p>
+    <table class="stack" id="tp"><thead><tr><th>Processo</th><th>C/T (s)</th><th>Disp. (%)</th><th>C/O (min)</th><th>Pessoas</th><th>Fonte</th></tr></thead><tbody></tbody></table>
+    <table class="stack" id="ti" style="margin-top:16px"><thead><tr><th>Estoque parado</th><th>Onde fica</th><th>Dias</th><th>Fonte</th></tr></thead><tbody></tbody></table>
+    <table class="stack" id="td" style="margin-top:16px"><thead><tr><th>Demanda e turnos</th><th>Valor</th><th>Fonte</th></tr></thead><tbody></tbody></table>
+    <div class="btns"><button class="pri" id="copy" type="button">Copiar dados</button><button id="reset" type="button">Voltar às estimativas</button></div>
+    <p class="note" id="msg">Os valores ficam salvos só neste aparelho. Para eu atualizar o mapa oficial, toque em "Copiar dados" e cole aqui no chat.</p>
+  </div>
+  <div>
+    <h2>Onde olhar primeiro</h2>
+    <ol class="op">
+      <li><b>Armazém 01 segura a maior parte do lead time</b>Definir mínimo e máximo por peça (supermercado com kanban) a partir do EDI, em vez de comprar por lote.</li>
+      <li><b>Recebimento direto no coletor</b>Ler a NF e a etiqueta e dar a entrada no IFS na doca, sem digitação depois. Usa o mesmo WADACO do inventário.</li>
+      <li><b>Abastecimento com rota fixa</b>Rota de carrinho no ritmo do takt até os locais FR4 a FR15, com baixa por transferência no coletor (plano da migração do FRAME).</li>
+      <li><b>FRAME como pulmão pequeno</b>Depois da migração por equipamento, cortar o FRAME para um a dois turnos de consumo.</li>
+      <li><b>Subconjuntos visíveis no IFS</b>Dar recebimento em estoque aos 24 subconjuntos sem saldo, para medir o WIP de verdade.</li>
+      <li><b>Acabado em FIFO e embarque nivelado</b>Rack de acabado em FIFO, com quantidade máxima, e embarques no ritmo diário do EDI.</li>
+    </ol>
+    <p class="note">Essas ideias vão para o mapa do estado futuro, depois que os números reais estiverem no estado atual.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const DEF={
+  dem:{demand:3728,days:15,shifts:2,shiftMin:528},
+  P:[
+    {n:'Recebimento',l:['Recebimento','(descarga + NF + IFS)'],ct:30,up:90,co:15,op:2},
+    {n:'Inspeção',l:['Inspeção de','recebimento'],ct:12,up:95,co:0,op:1},
+    {n:'Guarda',l:['Guarda no','Armazém 01'],ct:18,up:95,co:0,op:1},
+    {n:'Abastecimento',l:['Separação e','abastecimento'],ct:45,up:90,co:0,op:2},
+    {n:'Produção',l:['Produção P02H','(A02 a A19)'],ct:210,up:88,co:30,op:0},
+    {n:'Embalagem',l:['Embalagem e','rack acabado'],ct:20,up:95,co:0,op:1},
+    {n:'Expedição',l:['Expedição','(carga + NF)'],ct:25,up:95,co:20,op:2}],
+  I:[
+    {g:0,n:'Doca',w:'Caminhão esperando descarga no Armazém 01',d:0.5},
+    {g:1,n:'Quarentena',w:'Material recebido esperando inspeção',d:1},
+    {g:3,n:'Armazém 01',w:'Ruas do Armazém 01',d:8},
+    {g:4,n:'FRAME',w:'FRAME (pulmão), Picking A17 e FR3',d:3},
+    {g:5,n:'Saída linha',w:'Racks de saída das máquinas',d:0.5},
+    {g:6,n:'Acabado',w:'Acabado esperando embarque',d:1.5}]
+};
+const KEY='mfv-forvia-p02h-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.P||S.P.length!==7)S=JSON.parse(JSON.stringify(DEF));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nf=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function calc(){
+  const m=S.dem,daily=m.demand/m.days,avail=m.shifts*m.shiftMin*60,takt=avail/daily;
+  const lt=S.I.reduce((a,b)=>a+(+b.d||0),0),pt=S.P.reduce((a,b)=>a+(+b.ct||0),0);
+  const top=S.I.reduce((a,b)=>(+b.d>+a.d?b:a),S.I[0]);
+  return {daily,avail,takt,lt,pt,eff:pt/(lt*avail)*100,top};
+}
+function lvl(p,takt){const e=p.ct/((p.up||100)/100);return e>takt?'hot':e>0.9*takt?'warn':''}
+
+function kpis(c){
+  document.getElementById('title').textContent=`Material da FORVIA fica ${nf(c.lt,1)} dias parado para ${nf(c.pt/60,1)} minutos de trabalho`;
+  const k=[['Takt',`${nf(c.takt)} s`,`${nf(c.daily,1)} sets por dia`],['Lead time',`${nf(c.lt,1)} d`,'soma dos estoques'],['Tempo de processo',`${nf(c.pt)} s`,'soma dos C/T'],['Eficiência do fluxo',`${nf(c.eff,2)}%`,'processo ÷ lead time'],['Maior espera',`${nf(+c.top.d,1)} d`,c.top.n]];
+  document.getElementById('kpis').innerHTML=k.map((x,i)=>`<div class="kv${i===4?' alarm':''}"><span>${x[0]}</span><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join('');
+}
+
+function draw(c){
+  const L=30,G=90,B=130,W=1640,H=560,bx=i=>L+G+i*(B+G),gx=i=>L+i*(B+G)+G/2;
+  let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+  <pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="currentColor"/></pattern></defs>`;
+  const fac=(x,y,w,t1,t2)=>`<path class="pf" d="M${x} ${y+80}V${y+22}l${w/6} -16v16l${w/6} -16v16l${w/6} -16v16H${x+w}v${58}z"/><text class="tb" x="${x+w/2}" y="${y+50}" text-anchor="middle">${t1}</text><text class="tm" x="${x+w/2}" y="${y+68}" text-anchor="middle">${t2}</text>`;
+  const truck=(x,y)=>`<g transform="translate(${x} ${y})"><rect class="pf" width="26" height="15"/><path class="pf" d="M26 4h9l5 6v5h-14z"/><circle cx="7" cy="18" r="3.4" fill="currentColor"/><circle cx="32" cy="18" r="3.4" fill="currentColor"/></g>`;
+  // topo: fornecedores, PCM, cliente
+  s+=fac(30,24,150,'Fornecedores','nacionais e importados');
+  s+=`<rect class="pf" x="650" y="34" width="230" height="70"/><text class="tb" x="765" y="62" text-anchor="middle">PCM · IFS 9</text><text class="tm" x="765" y="82" text-anchor="middle">Blue Chart + MRP</text>`;
+  s+=fac(1450,24,150,'FORVIA P02H','cliente');
+  s+=`<text class="t" x="1525" y="124" text-anchor="middle">${nf(S.dem.demand)} sets em dez.</text><text class="tr" x="1525" y="140" text-anchor="middle">Takt ${nf(c.takt)} s</text>`;
+  // fluxo de informação
+  const zig=(x1,x2,y)=>{const m=(x1+x2)/2;return `<path class="st" d="M${x1} ${y}H${m+14}l-10 -9l-8 18l-10 -9H${x2}" marker-end="url(#ah)"/>`};
+  s+=zig(1450,882,58)+`<text class="t" x="1165" y="46" text-anchor="middle">EDI semanal</text>`;
+  s+=zig(650,182,58)+`<text class="t" x="416" y="46" text-anchor="middle">Programação semanal</text>`;
+  const p4=bx(4)+B/2,p6=bx(6)+B/2;
+  s+=`<path class="st" d="M800 104V190H${p4}V238" marker-end="url(#ah)"/><text class="t" x="${(800+p4)/2}" y="183" text-anchor="middle">Programa diário</text>`;
+  s+=`<path class="st" d="M860 104V158H${p6}V238" marker-end="url(#ah)"/><text class="t" x="${(860+p6)/2+40}" y="151" text-anchor="middle">Programa de embarque</text>`;
+  // entrega do fornecedor e embarque
+  s+=`<path class="st" d="M${gx(0)} 104V290" stroke-dasharray="6 4" marker-end="url(#ah)"/>`+truck(gx(0)+8,150)+`<text class="t" x="${gx(0)+8}" y="190">Entrega</text><text class="t" x="${gx(0)+8}" y="205">diária</text>`;
+  s+=`<path class="st" d="M${bx(6)+B} 265H1615V112" stroke-dasharray="6 4" marker-end="url(#ah)"/>`+truck(1568,178)+`<text class="t" x="1608" y="222" text-anchor="end">2x por dia</text>`;
+  // processos
+  S.P.forEach((p,i)=>{const x=bx(i),cl=lvl(p,c.takt),fg=cl==='hot'?'#fff':'currentColor';
+    s+=`<rect class="pf ${cl}" x="${x}" y="240" width="${B}" height="50"/>`;
+    s+=`<text x="${x+B/2}" y="261" text-anchor="middle" style="fill:${fg};font:600 13px Inter,sans-serif">${esc(p.l[0])}</text><text x="${x+B/2}" y="279" text-anchor="middle" style="fill:${fg};font:12px Inter,sans-serif">${esc(p.l[1])}</text>`;
+    s+=`<rect class="st" x="${x}" y="290" width="${B}" height="92"/>`;
+    [['C/T',nf(+p.ct)+' s'],['Disp.',nf(+p.up)+'%'],['C/O',nf(+p.co)+' min'],['Pessoas',p.op?nf(+p.op):'linha']].forEach((r,j)=>{s+=`<text class="t" x="${x+10}" y="${310+j*20}">${r[0]}</text><text class="t" x="${x+B-10}" y="${310+j*20}" text-anchor="end">${r[1]}</text>`});
+    if(i<6)s+=`<line x1="${x+B}" y1="265" x2="${bx(i+1)-2}" y2="265" stroke="url(#hz)" stroke-width="9"/><path d="M${bx(i+1)-12} 256l11 9l-11 9z" fill="currentColor"/>`;
+  });
+  // estoques
+  S.I.forEach(v=>{const x=gx(v.g),hot=v===c.top,col=hot?'var(--red)':'currentColor';
+    s+=`<path d="M${x} 296l18 32h-36z" fill="${hot?'var(--red)':'var(--soft)'}" stroke="${col}" stroke-width="1.6"/><text x="${x}" y="322" text-anchor="middle" style="fill:${hot?'#fff':'currentColor'};font:700 12px Inter,sans-serif">I</text>`;
+    s+=`<text class="${hot?'tr':'t'}" x="${x}" y="346" text-anchor="middle">${esc(v.n)}</text><text class="${hot?'tr':'tb'}" x="${x}" y="364" text-anchor="middle">${nf(+v.d,1)} d</text>`;
+  });
+  // linha do tempo
+  const yu=420,yd=450;let d=`M${L} ${yu}`;
+  for(let g=0;g<7;g++){const iv=S.I.find(v=>v.g===g),x0=L+g*(B+G),x1=x0+G;
+    d+=`H${x1}V${yd}H${x1+B}V${yu}`;
+    s+=`<text class="${iv&&iv===c.top?'tr':'t'}" x="${x0+G/2}" y="${yu-8}" text-anchor="middle">${iv?nf(+iv.d,1)+' d':'0'}</text><text class="t" x="${x1+B/2}" y="${yd+18}" text-anchor="middle">${nf(+S.P[g].ct)} s</text>`;}
+  s+=`<path class="st" d="${d}"/>`;
+  s+=`<rect class="pf" x="1310" y="490" width="300" height="56"/><text class="t" x="1324" y="512">Lead time</text><text class="tb" x="1596" y="512" text-anchor="end">${nf(c.lt,1)} dias</text><text class="t" x="1324" y="534">Tempo de processo</text><text class="tb" x="1596" y="534" text-anchor="end">${nf(c.pt)} s</text>`;
+  s+=`<text class="tm" x="${L}" y="512">Valores de exemplo (estimados) exceto demanda e turnos · fonte da demanda: Blue Chart P02H, EDI 26/11/2026</text>`;
+  const svg=document.getElementById('vsm');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+
+function tag(o,k){return (o._r&&o._r[k])?'<span class="tag real">real</span>':'<span class="tag">estimado</span>'}
+function tables(){
+  document.querySelector('#tp tbody').innerHTML=S.P.map((p,i)=>`<tr><td>${esc(p.l.join(' '))}</td>${['ct','up','co','op'].map(k=>`<td class="n"><input inputmode="decimal" data-t="P" data-i="${i}" data-k="${k}" value="${p[k]}" aria-label="${esc(p.n)} ${k}"></td>`).join('')}<td>${(p._r&&Object.keys(p._r).length)?'<span class="tag real">real</span>':'<span class="tag">estimado</span>'}</td></tr>`).join('');
+  document.querySelector('#ti tbody').innerHTML=S.I.map((v,i)=>`<tr><td>${esc(v.n)}</td><td>${esc(v.w)}</td><td class="n"><input inputmode="decimal" data-t="I" data-i="${i}" data-k="d" value="${v.d}" aria-label="${esc(v.n)} dias"></td><td>${tag(v,'d')}</td></tr>`).join('');
+  const dm=[['demand','Demanda do mês (sets)','<span class="tag real">Blue Chart</span>'],['days','Dias úteis no mês','<span class="tag real">calendário FORVIA</span>'],['shifts','Turnos por dia','<span class="tag real">informado</span>'],['shiftMin','Minutos por turno','<span class="tag real">8h48 = 528</span>']];
+  document.querySelector('#td tbody').innerHTML=dm.map(x=>`<tr><td>${x[1]}</td><td class="n"><input inputmode="decimal" data-t="D" data-k="${x[0]}" value="${S.dem[x[0]]}" aria-label="${x[1]}"></td><td>${x[2]}</td></tr>`).join('');
+}
+function all(){const c=calc();kpis(c);draw(c)}
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.t)return;
+  const v=parseFloat(String(t.value).replace(',','.'));if(!(v>=0)){t.value='';return}
+  if(t.dataset.t==='D'){if(v<=0)return;S.dem[t.dataset.k]=v}
+  else{const o=(t.dataset.t==='P'?S.P:S.I)[+t.dataset.i];o[t.dataset.k]=v;o._r=o._r||{};o._r[t.dataset.k]=1;
+    const cell=t.closest('tr').lastElementChild;cell.innerHTML='<span class="tag real">real</span>'}
+  save();all();});
+document.getElementById('reset').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(DEF));save();tables();all();document.getElementById('msg').textContent='Voltou às estimativas de exemplo.'});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const c=calc(),out={demanda:S.dem,processos:S.P.map(p=>({processo:p.n,ct_s:p.ct,disp_pct:p.up,co_min:p.co,pessoas:p.op})),estoques_dias:S.I.map(v=>({estoque:v.n,dias:v.d})),resultado:{takt_s:Math.round(c.takt),lead_time_d:c.lt,tempo_processo_s:c.pt}};
+  const m=document.getElementById('msg');
+  try{await navigator.clipboard.writeText(JSON.stringify(out,null,1));m.textContent='Copiado. Cole no chat para eu atualizar o mapa.'}
+  catch(e){m.textContent='Não deu para copiar neste aparelho. Mande os números por mensagem mesmo.'}});
+tables();all();
+}
+</script>
+</body>
+</html>
