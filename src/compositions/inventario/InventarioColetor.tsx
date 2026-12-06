@@ -39,8 +39,9 @@ const CenaAbertura: React.FC<{ duracao: number }> = ({ duracao }) => {
   const titulo = spring({ frame: frame - 24, fps, config: { damping: 15 } });
   const sub = spring({ frame: frame - 40, fps, config: { damping: 15 } });
   const brilho = interpolate(frame, [20, 55], [-30, 130], clamp);
+  const foto = spring({ frame: frame - 30, fps, config: { damping: 14 } });
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", fontFamily: fonte, opacity: op }}>
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", fontFamily: fonte, opacity: op, paddingRight: 560 }}>
       <div style={{ position: "relative", overflow: "hidden", padding: "6px 30px", opacity: logo, transform: `scale(${0.7 + logo * 0.3})` }}>
         <Img src={staticFile(ARQUIVO_LOGO)} style={{ height: 120, objectFit: "contain" }} />
         <div
@@ -56,12 +57,24 @@ const CenaAbertura: React.FC<{ duracao: number }> = ({ duracao }) => {
         />
       </div>
       <div style={{ marginTop: 26, height: 8, width: 760 * barra, borderRadius: 4, background: `linear-gradient(90deg, ${cores.principal}, ${cores.destaque})` }} />
-      <div style={{ marginTop: 40, fontSize: 104, fontWeight: 900, color: cores.texto, opacity: titulo, transform: `translateY(${(1 - titulo) * 40}px)` }}>
+      <div style={{ marginTop: 40, fontSize: 96, fontWeight: 900, color: cores.texto, opacity: titulo, transform: `translateY(${(1 - titulo) * 40}px)` }}>
         Inventário com <span style={{ color: cores.principal }}>Coletor</span>
       </div>
       <div style={{ marginTop: 18, fontSize: 40, fontWeight: 600, color: cores.textoSuave, letterSpacing: 2, opacity: sub, transform: `translateY(${(1 - sub) * 20}px)` }}>
         IFS Applications 9 · WADACO · Procedimento PCM
       </div>
+      <Img
+        src={staticFile("inv/coletor.png")}
+        style={{
+          position: "absolute",
+          right: 10,
+          top: 190,
+          height: 660,
+          opacity: foto,
+          transform: `translateX(${(1 - foto) * 200}px) rotate(${8 - foto * 4}deg)`,
+          mixBlendMode: "multiply",
+        }}
+      />
     </AbsoluteFill>
   );
 };
@@ -344,25 +357,78 @@ const CenaCountReport: React.FC<{ duracao: number }> = ({ duracao }) => {
 
 // ---------- Cena 4: deixar o relatório fixo no coletor ----------
 const CenaConfig: React.FC<{ duracao: number }> = ({ duracao }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const op = useCena(duracao);
   const f = useFrase(4);
-  const passos: Passo[] = [
-    { n: 1, titulo: "Abrir a configuração", sub: "Coleta de Dados Almoxarifado › Configuração", t: f(18) },
-    { n: 2, titulo: "Escolher a área", sub: "COUNT_PER_COUNT_REPORT · ex.: Inventário WIP", t: f(18, 1.8) },
-    { n: 3, titulo: "Bloquear", sub: "botão direito › Bloquear", t: f(19, 0.9) },
-    { n: 4, titulo: "Remover sessões incompletas", sub: "só antes de começar a contagem", t: f(19, 1.9), alerta: true },
-    { n: 5, titulo: "Editar", sub: "status: Pode ser Editado", t: f(19, 3.6) },
-    { n: 6, titulo: "Gravar o nº do relatório", sub: "INV_LIST_NO · Valor Fixo · Sempre · F12", t: f(20, 0.6) },
-    { n: 7, titulo: "Liberar", sub: "status: Liberado → botão aparece no coletor", t: f(21) },
+  const passos: (Passo & { img: string })[] = [
+    { n: 1, titulo: "Abrir a configuração", sub: "Coleta de Dados Almoxarifado › Configuração", t: f(18), img: "cfg-lista.png" },
+    { n: 2, titulo: "Escolher a área", sub: "COUNT_PER_COUNT_REPORT · ex.: Inventário WIP", t: f(18, 1.8), img: "cfg-lista.png" },
+    { n: 3, titulo: "Bloquear", sub: "botão direito › Bloquear", t: f(19, 0.9), img: "cfg-bloquear.png" },
+    { n: 4, titulo: "Remover sessões incompletas", sub: "só antes de começar a contagem", t: f(19, 1.9), alerta: true, img: "cfg-remover.png" },
+    { n: 5, titulo: "Editar", sub: "status: Pode ser Editado", t: f(19, 3.6), img: "cfg-editar.png" },
+    { n: 6, titulo: "Gravar o nº do relatório", sub: "INV_LIST_NO · Valor Fixo = 2145 · Sempre · F12", t: f(20, 0.6), img: "cfg-valor.png" },
+    { n: 7, titulo: "Liberar", sub: "status: Liberado → botão aparece no coletor", t: f(21), img: "cfg-liberar.png" },
   ];
+  const atual = passos.reduce((acc, p, i) => (frame >= p.t ? i : acc), 0);
+  const painel = spring({ frame: frame - f(18), fps, config: { damping: 14 } });
   return (
     <AbsoluteFill style={{ fontFamily: fonte, opacity: op }}>
       <Cabecalho rotulo="PARAMETRIZAR O COLETOR · TODO MÊS" titulo="O relatório fica fixo no botão" />
-      <Fonte texto="Configuração da Coleta de Dados" />
-      <div style={{ position: "absolute", top: 256, left: 120, width: 1680, display: "flex", flexDirection: "column", gap: 10 }}>
-        {passos.map((p) => (
-          <LinhaPasso key={p.n} p={p} altura={66} larguraTitulo={500} />
+      <Fonte texto="Telas do IFS Applications 9 da Tachi-S" />
+      <div style={{ position: "absolute", top: 256, left: 120, width: 760, display: "flex", flexDirection: "column", gap: 10 }}>
+        {passos.map((p, i) => (
+          <div key={p.n} style={{ opacity: i === atual || frame < p.t ? 1 : 0.6 }}>
+            <LinhaPasso p={{ ...p, sub: "" }} altura={66} larguraTitulo={560} />
+          </div>
         ))}
+      </div>
+      {/* print real da tela, troca a cada passo */}
+      <div
+        style={{
+          position: "absolute",
+          top: 256,
+          left: 920,
+          width: 880,
+          height: 530,
+          borderRadius: 22,
+          background: "#FFFFFF",
+          boxShadow: "0 24px 60px rgba(40,20,20,0.2)",
+          padding: 18,
+          boxSizing: "border-box",
+          opacity: painel,
+          transform: `translateY(${(1 - painel) * 50}px)`,
+        }}
+      >
+        <div style={{ position: "relative", height: 420 }}>
+          {passos.map((p, i) => {
+            const prox = passos[i + 1];
+            if (i > 0 && passos[i - 1].img === p.img) return null;
+            // a imagem fica visível do passo dela até o próximo passo com imagem diferente
+            let fim = Infinity;
+            for (let k = i + 1; k < passos.length; k++) {
+              if (passos[k].img !== p.img) {
+                fim = passos[k].t;
+                break;
+              }
+            }
+            const entra = interpolate(frame, [p.t, p.t + 8], [0, 1], clamp);
+            const sai = fim === Infinity ? 1 : interpolate(frame, [fim, fim + 8], [1, 0], clamp);
+            const zoom = interpolate(frame, [p.t, (fim === Infinity ? p.t + 150 : fim)], [1, 1.06], clamp);
+            void prox;
+            return (
+              <div key={p.n} style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", opacity: i === 0 ? sai : entra * sai, overflow: "hidden", borderRadius: 10 }}>
+                <Img src={staticFile(`inv/${p.img}`)} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", transform: `scale(${zoom})` }} />
+              </div>
+            );
+          })}
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 20 }}>
+          <div style={{ width: 40, height: 40, borderRadius: 20, background: cores.principal, color: "#FFF", fontSize: 22, fontWeight: 900, display: "flex", justifyContent: "center", alignItems: "center", flexShrink: 0 }}>
+            {passos[atual].n}
+          </div>
+          <div style={{ fontSize: 28, fontWeight: 700, color: passos[atual].alerta ? cores.principal : cores.texto }}>{passos[atual].sub}</div>
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -422,28 +488,30 @@ const CenaColetor: React.FC<{ duracao: number }> = ({ duracao }) => {
   const qtdTxt = "48".slice(0, Math.max(0, Math.min(2, Math.floor((frame - f(25, 0.6)) / 8) + 1)));
   const ok = spring({ frame: frame - f(25, 2.8), fps, config: { damping: 10 } });
   const aviso = spring({ frame: frame - f(26), fps, config: { damping: 12 } });
+  const menuCard = interpolate(frame, [f(23, 0.2), f(23, 0.6), f(24, -0.3), f(24)], [0, 1, 1, 0], clamp);
+  const menu2 = interpolate(frame, [f(23, 1.6), f(23, 1.9)], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ fontFamily: fonte, opacity: op }}>
       <Cabecalho rotulo="ETAPA 2 · OPERADOR" titulo="Contar no coletor" />
-      {/* coletor */}
+      {/* coletor: foto real do Zebra (do PPT) com a tela animada por cima */}
       <div
         style={{
           position: "absolute",
-          top: 240,
-          left: 170,
-          width: 420,
-          height: 660,
-          borderRadius: 48,
-          background: "#2B2D31",
-          padding: 22,
-          boxSizing: "border-box",
-          boxShadow: "0 30px 70px rgba(40,20,20,0.3)",
+          top: 215,
+          left: 160,
+          width: 450,
+          height: 760,
+          overflow: "hidden",
           opacity: tel,
           transform: `translateY(${(1 - tel) * 80}px) rotate(${(1 - tel) * -6}deg)`,
+          WebkitMaskImage: "linear-gradient(to bottom, black 82%, transparent)",
+          maskImage: "linear-gradient(to bottom, black 82%, transparent)",
         }}
       >
-        <div style={{ height: 14, width: 90, margin: "0 auto 14px", borderRadius: 7, background: "#47494E" }} />
-        <div style={{ position: "relative", height: 560, borderRadius: 26, background: "#F7F5F5", padding: 24, boxSizing: "border-box", overflow: "hidden" }}>
+        <Img src={staticFile("inv/coletor.png")} style={{ position: "absolute", width: 1500, height: 1500, left: -855, top: -135, maxWidth: "none", }} />
+        <div style={{ position: "absolute", left: 71, top: 140, width: 300, height: 453, overflow: "hidden", borderRadius: 4 }}>
+          <div style={{ width: 376, height: 568, transform: `scale(${300 / 376})`, transformOrigin: "top left" }}>
+            <div style={{ position: "relative", height: 568, borderRadius: 0, background: "#F7F5F5", padding: 24, boxSizing: "border-box", overflow: "hidden" }}>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#FFF", background: cores.principal, margin: -24, marginBottom: 10, padding: "16px 24px" }}>
             {menu ? "D - INVENTÁRIO GERAL" : "Inventário WIP · 2145"}
           </div>
@@ -501,6 +569,8 @@ const CenaColetor: React.FC<{ duracao: number }> = ({ duracao }) => {
             </>
           )}
         </div>
+          </div>
+        </div>
       </div>
       {/* etapas */}
       <div style={{ position: "absolute", top: 250, left: 720, width: 1080, display: "flex", flexDirection: "column", gap: 12 }}>
@@ -550,6 +620,28 @@ const CenaColetor: React.FC<{ duracao: number }> = ({ duracao }) => {
           <div style={{ fontSize: 28, fontWeight: 800 }}>
             Nunca usar <span style={{ color: "#FF8A8E" }}>Count Without Differences</span>
           </div>
+        </div>
+      </div>
+      {/* prints reais do menu do coletor */}
+      <div
+        style={{
+          position: "absolute",
+          top: 340,
+          left: 720,
+          width: 1080,
+          padding: 22,
+          borderRadius: 22,
+          background: "#FFFFFF",
+          boxShadow: "0 30px 70px rgba(40,20,20,0.28)",
+          boxSizing: "border-box",
+          opacity: menuCard,
+          transform: `translateY(${(1 - menuCard) * 40}px)`,
+        }}
+      >
+        <div style={{ fontSize: 22, fontWeight: 800, color: cores.textoSuave, letterSpacing: 2, marginBottom: 12 }}>TELA REAL DO COLETOR</div>
+        <div style={{ position: "relative", height: 330 }}>
+          <Img src={staticFile("inv/menu1.png")} style={{ position: "absolute", left: 0, top: 0, width: 1036, opacity: 1 - menu2 }} />
+          <Img src={staticFile("inv/menu2.png")} style={{ position: "absolute", left: 245, top: 0, height: 330, opacity: menu2 }} />
         </div>
       </div>
     </AbsoluteFill>
