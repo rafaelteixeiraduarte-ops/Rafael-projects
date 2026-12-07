@@ -1,0 +1,127 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#eee;font-family:Arial,Helvetica,sans-serif}
+.card{width:1080px;height:1350px;background:#fff;margin:0 0 20px;position:relative;box-sizing:border-box;padding:50px}
+h1{font-size:58px;margin:0 0 10px;color:#222}
+.sub{font-size:34px;color:#555;margin:0 0 20px;line-height:1.3}
+.box{font-size:32px;line-height:1.45;color:#222}
+.warn{background:#fff3cd;border:4px solid #e0a800;border-radius:20px;padding:24px;font-size:32px;line-height:1.4}
+.step{display:flex;gap:24px;margin:22px 0;font-size:34px;line-height:1.35;align-items:flex-start}
+.n{flex:none;width:70px;height:70px;border-radius:50%;background:#1565c0;color:#fff;font-size:40px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+svg text{font-family:Arial,Helvetica,sans-serif}
+</style></head><body>
+
+<!-- 1: o principio -->
+<div class="card" id="c1">
+<h1>1. Como funciona</h1>
+<p class="sub">Toda lâmpada com interruptor usa só 3 fios.</p>
+<svg width="980" height="820" viewBox="0 0 980 820">
+ <rect x="30" y="300" width="200" height="260" rx="20" fill="#455a64"/>
+ <text x="130" y="350" fill="#fff" font-size="34" text-anchor="middle" font-weight="bold">QUADRO</text>
+ <text x="130" y="390" fill="#fff" font-size="26" text-anchor="middle">(disjuntor)</text>
+ <circle cx="230" cy="450" r="10" fill="#d32f2f"/><circle cx="230" cy="520" r="10" fill="#1976d2"/>
+ <!-- lamp -->
+ <circle cx="760" cy="150" r="70" fill="#ffeb3b" stroke="#f9a825" stroke-width="6"/>
+ <text x="760" y="162" font-size="34" text-anchor="middle" font-weight="bold">💡</text>
+ <text x="760" y="60" font-size="32" text-anchor="middle" font-weight="bold">LÂMPADA</text>
+ <!-- switch -->
+ <rect x="640" y="560" width="160" height="200" rx="16" fill="#fafafa" stroke="#333" stroke-width="5"/>
+ <rect x="690" y="610" width="60" height="100" rx="8" fill="#ddd" stroke="#333" stroke-width="3"/>
+ <text x="720" y="800" font-size="30" text-anchor="middle" font-weight="bold">INTERRUPTOR</text>
+ <!-- fase -->
+ <path d="M230 450 H560 V660 H640" fill="none" stroke="#d32f2f" stroke-width="12"/>
+ <text x="300" y="435" font-size="32" fill="#d32f2f" font-weight="bold">FASE</text>
+ <!-- retorno -->
+ <path d="M800 660 H900 V150 H830" fill="none" stroke="#2e7d32" stroke-width="12"/>
+ <text x="915" y="420" font-size="32" fill="#2e7d32" font-weight="bold" transform="rotate(90 915 420)">RETORNO</text>
+ <!-- neutro -->
+ <path d="M230 520 H480 V150 H690" fill="none" stroke="#1976d2" stroke-width="12"/>
+ <text x="300" y="580" font-size="32" fill="#1976d2" font-weight="bold">NEUTRO</text>
+</svg>
+<div class="box"><b style="color:#d32f2f">Fase</b> = fio com energia → vai no interruptor.<br>
+<b style="color:#2e7d32">Retorno</b> = sai do interruptor → vai na lâmpada.<br>
+<b style="color:#1976d2">Neutro</b> = vai direto do quadro → na lâmpada.</div>
+</div>
+
+<!-- 2: como esta hoje -->
+<div class="card" id="c2">
+<h1>2. Como está na sua casa</h1>
+<p class="sub">Pelas fotos, a caixinha do alto só <b>emenda/passa</b> os fios. Quem liga e desliga é o interruptor de baixo.</p>
+<svg width="980" height="900" viewBox="0 0 980 900">
+ <!-- ceiling line -->
+ <line x1="0" y1="200" x2="980" y2="200" stroke="#999" stroke-width="4" stroke-dasharray="12 10"/>
+ <text x="20" y="190" font-size="26" fill="#777">teto</text>
+ <circle cx="520" cy="100" r="60" fill="#ffeb3b" stroke="#f9a825" stroke-width="6"/>
+ <text x="520" y="112" font-size="34" text-anchor="middle">💡</text>
+ <text x="620" y="80" font-size="30" font-weight="bold">LÂMPADA</text>
+ <!-- canaleta -->
+ <rect x="230" y="160" width="270" height="34" fill="#f5f5f5" stroke="#bbb" stroke-width="3"/>
+ <text x="250" y="150" font-size="26" fill="#777">canaleta</text>
+ <!-- top box -->
+ <rect x="150" y="240" width="200" height="200" rx="14" fill="#fdd835" stroke="#c6a700" stroke-width="5"/>
+ <text x="380" y="400" font-size="28" font-weight="bold">← caixinha do alto</text>
+ <text x="410" y="435" font-size="24" fill="#555">(só passagem)</text>
+ <!-- bottom box -->
+ <rect x="150" y="640" width="200" height="200" rx="14" fill="#fafafa" stroke="#333" stroke-width="5"/>
+ <rect x="215" y="670" width="70" height="60" rx="6" fill="#ddd" stroke="#333" stroke-width="3"/>
+ <text x="250" y="880" font-size="28" text-anchor="middle" font-weight="bold">interruptor + tomada</text>
+ <!-- wires: red and black from lamp down to bottom box -->
+ <path d="M470 120 H220 V700" fill="none" stroke="#d32f2f" stroke-width="10"/>
+ <path d="M470 90 H520" fill="none" stroke="#111" stroke-width="0"/>
+ <path d="M575 120 H600 V176 H290 V640" fill="none" stroke="#111" stroke-width="10"/>
+ <path d="M520 160 V176" stroke="#111" stroke-width="10"/>
+ <!-- conduit into wall -->
+ <path d="M350 300 H700" stroke="#c6a700" stroke-width="22" stroke-dasharray="14 6"/>
+ <text x="710" y="290" font-size="26" fill="#555">conduíte na parede</text>
+ <text x="720" y="322" font-size="26" fill="#555">(vem do quadro)</text>
+ <!-- labels -->
+ <text x="440" y="600" font-size="30" fill="#d32f2f" font-weight="bold">vermelho = provável RETORNO</text>
+ <text x="440" y="650" font-size="30" fill="#111" font-weight="bold">preto = provável NEUTRO</text>
+ <text x="440" y="695" font-size="26" fill="#777">(confirmar com teste!)</text>
+</svg>
+<div class="warn">⚠️ Na sua casa as cores <b>não seguem padrão</b>. Antes de ligar qualquer coisa, teste os fios (passo 4).</div>
+</div>
+
+<!-- 3: caixinha nova -->
+<div class="card" id="c3">
+<h1>3. Ligação na caixinha nova</h1>
+<p class="sub">É só repetir: fase e retorno no interruptor, neutro direto na lâmpada.</p>
+<svg width="980" height="860" viewBox="0 0 980 860">
+ <rect x="80" y="280" width="340" height="440" rx="30" fill="#fafafa" stroke="#333" stroke-width="6"/>
+ <rect x="180" y="420" width="140" height="220" rx="16" fill="#e0e0e0" stroke="#333" stroke-width="4"/>
+ <text x="250" y="760" font-size="32" text-anchor="middle" font-weight="bold">INTERRUPTOR</text>
+ <text x="250" y="800" font-size="26" text-anchor="middle" fill="#555">(visto por trás)</text>
+ <path d="M180 330 V160 H40" fill="none" stroke="#d32f2f" stroke-width="12"/>
+ <path d="M320 330 V240 H620 V120 H740" fill="none" stroke="#2e7d32" stroke-width="12"/>
+ <circle cx="180" cy="330" r="22" fill="#b0bec5" stroke="#333" stroke-width="4"/>
+ <circle cx="320" cy="330" r="22" fill="#b0bec5" stroke="#333" stroke-width="4"/>
+ <text x="180" y="390" font-size="24" text-anchor="middle">borne 1</text>
+ <text x="320" y="390" font-size="24" text-anchor="middle">borne 2</text>
+ <text x="40" y="140" font-size="32" fill="#d32f2f" font-weight="bold">FASE</text>
+ <text x="40" y="100" font-size="24" fill="#d32f2f">(do quadro / emenda)</text>
+ <text x="440" y="290" font-size="30" fill="#2e7d32" font-weight="bold">RETORNO (fio novo)</text>
+ <circle cx="800" cy="120" r="60" fill="#ffeb3b" stroke="#f9a825" stroke-width="6"/>
+ <text x="800" y="132" font-size="34" text-anchor="middle">💡</text>
+ <text x="790" y="225" font-size="28" text-anchor="middle" font-weight="bold">lâmpada nova</text>
+ <path d="M930 860 V120 H860" fill="none" stroke="#1976d2" stroke-width="12"/>
+ <text x="905" y="620" font-size="32" fill="#1976d2" font-weight="bold" transform="rotate(-90 905 620)">NEUTRO (direto)</text>
+ <text x="500" y="560" font-size="28" fill="#333">Tanto faz qual borne</text>
+ <text x="500" y="600" font-size="28" fill="#333">recebe a fase ou o</text>
+ <text x="500" y="640" font-size="28" fill="#333">retorno: o interruptor</text>
+ <text x="500" y="680" font-size="28" fill="#333">simples funciona igual.</text>
+</svg>
+</div>
+
+<!-- 4: passo a passo -->
+<div class="card" id="c4">
+<h1>4. Passo a passo</h1>
+<p class="sub">Precisa de: multímetro, chave de teste, alicate, fita isolante ou conector de emenda.</p>
+<div class="step"><div class="n">1</div><div><b>Desligue o disjuntor</b> do quarto. Confira: a lâmpada tem que apagar.</div></div>
+<div class="step"><div class="n">2</div><div>Puxe os fios para fora da caixinha nova e <b>separe as pontas</b> (sem encostar uma na outra).</div></div>
+<div class="step"><div class="n">3</div><div><b>Religue</b> o disjuntor. Com a <b>chave de teste</b>, ache o fio que acende: é a <b style="color:#d32f2f">FASE</b>.</div></div>
+<div class="step"><div class="n">4</div><div>Com o <b>multímetro</b>, meça entre a fase e os outros fios. O que der <b>127 V ou 220 V</b> é o <b style="color:#1976d2">NEUTRO</b>.</div></div>
+<div class="step"><div class="n">5</div><div><b>Desligue o disjuntor de novo.</b> Marque os fios com fita (ex.: F e N).</div></div>
+<div class="step"><div class="n">6</div><div>Ligue a <b style="color:#d32f2f">fase</b> num borne do interruptor e o <b style="color:#2e7d32">retorno</b> no outro. O <b style="color:#1976d2">neutro</b> vai direto na lâmpada.</div></div>
+<div class="step"><div class="n">7</div><div>Isole bem todas as emendas, feche o espelho, religue e teste.</div></div>
+<div class="warn" style="margin-top:20px">⚠️ Nunca mexa com o disjuntor ligado, só para medir. Na dúvida, chame um eletricista.</div>
+</div>
+</body></html>
