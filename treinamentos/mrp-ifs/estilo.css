@@ -161,3 +161,12 @@ table.mrp tr.ped td { color: var(--vermelho); font-weight: 800; }
 .quebra { break-before: page; }
 .dois-col { column-count: 2; column-gap: 7mm; }
 .dois-col .card, .dois-col table { break-inside: avoid; }
+
+/* Telas do IFS */
+.figura { break-inside: avoid; margin: 0 0 5mm; border: 0.3mm solid var(--linha); border-radius: 2mm; background: var(--fundo2); overflow: hidden; }
+.figura img { display: block; width: 100%; max-height: 98mm; object-fit: contain; background: #fff; border-bottom: 0.3mm solid var(--linha); }
+.figura figcaption { padding: 2.2mm 3.5mm 2.6mm; font-size: 8.6pt; line-height: 1.4; }
+.figura .ft { font-weight: 700; color: var(--vinho); font-size: 9.6pt; display: block; margin-bottom: 0.6mm; }
+.figura .fn { display: inline-block; background: var(--vermelho); color: #fff; font-weight: 700; font-size: 7.6pt; border-radius: 1mm; padding: 0.3mm 1.6mm; margin-right: 1.6mm; vertical-align: 1px; }
+.figura .fc { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 7.6pt; color: var(--suave); margin-bottom: 0.8mm; }
+.intro-telas { font-size: 9.4pt; color: var(--suave); margin-bottom: 4mm; }

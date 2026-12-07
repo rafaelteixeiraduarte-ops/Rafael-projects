@@ -3,6 +3,22 @@ from pypdf import PdfReader
 d = os.path.dirname(os.path.abspath(__file__))
 os.chdir(d)
 corpo = "".join(open(f"parte{i}.html", encoding="utf-8").read() for i in range(1, 5))
+from html import escape as e
+from telas import TELAS, PROXIMO
+n_fig = 0
+for mod, lista in TELAS.items():
+    figs = []
+    for arq, tit, cam, txt in lista:
+        n_fig += 1
+        figs.append(f'<figure class="figura"><img src="telas/{arq}.jpg" alt="{e(tit)}"><figcaption>'
+                    f'<span class="ft"><span class="fn">Fig. {n_fig}</span>{e(tit)}</span>'
+                    f'<span class="fc">{e(cam)}</span>{e(txt)}</figcaption></figure>')
+    sec = (f'<section><h2 class="nova"><span class="k">{mod} · TELAS</span>As telas no nosso IFS</h2>'
+           '<p class="intro-telas">Prints reais do treinamento interno, com as marcações em vermelho. '
+           'Use junto com os passos deste módulo.</p>' + "".join(figs) + '</section>\n')
+    marca = f"<!-- MÓDULO {PROXIMO[mod]} -->"
+    assert corpo.count(marca) == 1, marca
+    corpo = corpo.replace(marca, sec + marca)
 def doc(c):
     return ('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
             '<title>Programação Mestre e MRP no IFS Cloud · Tachi-S</title>'
