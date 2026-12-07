@@ -1,0 +1,399 @@
+<!-- MÓDULO 10 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Requisição de fabricação × ordem</li><li>Origens: Progr. Mestre e MRP</li><li>Datas, abas e status da ordem</li><li>Por que a ordem muda a compra</li></ul></div>
+  <div class="num">10</div>
+  <div class="bloco"><div class="tag">MÓDULO 10 · FABRICAÇÃO</div><h1>Ordens de fabricação</h1><div class="resumo">A ordem do encosto é oferta para o encosto e demanda para a espuma, a capa e o airbag.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">10 · CONCEITO</span>Da proposta à ordem de fabricação</h2>
+  <div class="fluxo"><div>Requisição<span>Proposta Criada</span></div><div>Ordem de fabricação<span>Ordem Criada</span></div><div>Execução<span>baixa, apontamento, entrada</span></div></div>
+  <div class="grid2">
+    <div class="card info"><span class="t">Requisição em Proposta Criada</span><p>Sugestão do sistema: pode mudar a cada rodada de MS ou MRP.</p></div>
+    <div class="card info"><span class="t">Ordem criada</span><p>O MRP não mexe; só sugere por mensagem (adiantar, atrasar, remover). Ordem com data ou quantidade errada gera compra errada.</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Origem na tela</th><th>O que é</th><th>Na Tachi-S</th></tr></thead>
+    <tbody>
+      <tr><td>Progr. Mestre</td><td>Gerada pelo MS Nível 1, até o PTF</td><td>Banco completo</td></tr>
+      <tr><td>MRP</td><td>Gerada pelo MRP para os fabricados abaixo do banco</td><td>Encosto, assento, tubetes, reclinadores</td></tr>
+      <tr><td>Manual</td><td>Digitada pelo usuário</td><td>Exceção (retrabalho, urgência)</td></tr>
+      <tr><td>Ponto de Pedido · Kanban · PMRP…</td><td>Outros fluxos</td><td>Não usar agora</td></tr>
+    </tbody>
+  </table>
+  <div class="caminho">Manufatura › Ordem de Fabricação › Requisição › Requisições de Ordem de Fabricação</div>
+  <ol class="passos">
+    <li><b>Filtrar</b>Material, origem e período. “Exibir apenas requisições abertas e recém-convertidas” limpa a lista.</li>
+    <li><b>Conferir</b>Quantidade, data de início e de entrega.</li>
+    <li><b>Checar componentes</b>Calcular Disponibilidade do Componente para Requisições — evita liberar ordem que vai parar a linha.</li>
+    <li><b>Juntar</b>Mesclar em uma Ordem quando houver várias requisições pequenas (lote baixo).</li>
+    <li><b>Converter</b>Criar Ordens de Fabricação.</li>
+    <li><b>Entregar à fábrica</b>PCP/Manufatura libera e executa, dentro do horizonte firme.</li>
+  </ol>
+
+  <h3>Como ler as datas da ordem (ordem 169)</h3>
+  <table>
+    <thead><tr><th>Campo</th><th>Valor</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td>Programação da Direção</td><td>Retroativa</td><td>Calcula de trás para frente a partir da necessidade</td></tr>
+      <tr><td>Data de Necessidade</td><td>30/03/2028</td><td>Quando o encosto precisa estar pronto</td></tr>
+      <tr><td>Data Final / Inicial</td><td>29/03/2028 16:30 / 16:00</td><td>Os componentes são pedidos para a Data Inicial</td></tr>
+    </tbody>
+  </table>
+  <div class="card alerta"><span class="t">Ordem liberada para 2028</span><p>Quase certamente vem da previsão de teste. Liberar ordem tão distante trava material e capacidade. Regra: liberar só ordens dentro do horizonte firme da fábrica.</p></div>
+  <table>
+    <thead><tr><th>Aba</th><th>Uso do PCM</th></tr></thead>
+    <tbody>
+      <tr><td>Detalhes</td><td>Ver se a ordem andou (reserva, apontamento, entrada) e qual estrutura usou</td></tr>
+      <tr><td>Materiais</td><td>É a demanda que o MRP vê: se falta um componente, a data e a quantidade estão aqui</td></tr>
+      <tr><td>Operações · Produtos WIP · Materiais Produzidos</td><td>Consulta</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Mensagem sobre a ordem</th><th>Ação</th></tr></thead>
+    <tbody>
+      <tr><td>Ordens Atrasadas</td><td>Antecipar as datas ou avisar o PCP</td></tr>
+      <tr><td>Ordens Adiantadas</td><td>Postergar se a fábrica estiver carregada</td></tr>
+      <tr><td>Remover Ordem</td><td>Cancelar ou reaproveitar</td></tr>
+      <tr><td>Fornecimento está Atrasado</td><td>Nova data com o PCP</td></tr>
+      <tr><td>Não Construível</td><td>Engenharia libera a estrutura</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- MÓDULO 11 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>As 5 datas da linha do pedido</li><li>Cada trecho de tempo no seu campo</li><li>Aviso de despacho e material em trânsito</li><li>Método, lote, horizonte e emergência do importado</li></ul></div>
+  <div class="num">11</div>
+  <div class="bloco"><div class="tag">MÓDULO 11 · IMPORTADOS</div><h1>Datas, trânsito e material importado</h1><div class="resumo">Lead time longo, variável e lote grande: qualquer erro de data aparece meses depois — e a saída é frete aéreo.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">11 · DATAS</span>As 5 datas da linha do pedido de compra</h2>
+  <div class="linha-tempo"><div><b>Desejada</b>o que pedimos</div><div><b>Prometida</b>o que ele confirmou</div><div><b>Entrega Planejada</b>entrega no local combinado</div><div><b>Chegada Planejada</b>chega no nosso site</div><div><b>Recebimento Planejada</b>inspecionado e no estoque</div></div>
+  <p>Desejada, Prometida e Planejada servem para falar com o fornecedor; Chegada e Recebimento, para o estoque e o PCM. A diferença entre Entrega e Chegada é o lead time de transporte.</p>
+  <table>
+    <thead><tr><th>Data</th><th>Quando mudar</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>Recebimento Planejada</td><td>O PCM precisa do material em outra data</td><td>As outras são recalculadas para trás</td></tr>
+      <tr><td>Entrega Desejada</td><td>Comprador quer coordenar entregas</td><td>Linha confirmada volta para Liberada; reenviar</td></tr>
+      <tr><td>Entrega Prometida</td><td>Só via Confirmar com Diferenças</td><td>Não se digita direto</td></tr>
+      <tr class="destaque"><td>Entrega Planejada</td><td>Sabemos que o fornecedor vai atrasar</td><td>Mantém a Desejada para medir o atraso</td></tr>
+    </tbody>
+  </table>
+  <p>Entrega parcial: a boa prática é <b>dividir a linha</b> — a parte que chegou fica com as datas originais, o saldo com a nova data. Depois da chegada total, só o Recebimento Planejada pode mudar.</p>
+  <p class="fonte">IFS – Dates on the Purchase Order Line.</p>
+
+  <h3>Cada tempo no seu campo</h3>
+  <table>
+    <thead><tr><th>Trecho</th><th>Campo e tela</th><th>Unidade</th><th>Dono</th></tr></thead>
+    <tbody>
+      <tr><td>Produção do fornecedor</td><td>Lead time de entrega · Fornecedor para Material de Compra</td><td>Calendário do fornecedor / corridos</td><td>Compras</td></tr>
+      <tr><td>Navio/avião + desembaraço</td><td>Transporte externo · Matriz da Cadeia de Suprimentos do Fornecedor</td><td>Dias corridos, inteiro, obrigatório</td><td>Comex</td></tr>
+      <tr><td>Porto → fábrica</td><td>Transporte interno · mesma matriz</td><td>Dias corridos, obrigatório</td><td>Comex</td></tr>
+      <tr><td>Inspeção</td><td>Lead time de inspeção · Fornecedor para Material de Compra</td><td>Dias úteis</td><td>Qualidade</td></tr>
+      <tr><td>Folga</td><td>Lead Time Segurança · Dados Planej</td><td>Dias</td><td>PCM</td></tr>
+    </tbody>
+  </table>
+  <div class="formula">Recebimento Planejada = Chegada Planejada + transporte interno + inspeção<small>Na matriz, um registro por modal (Ship Via): MAR marítimo 42 + 2 dias (padrão) e AER aéreo 7 + 2 dias para emergências. Valores ilustrativos: use o histórico real.</small></div>
+
+  <h3>Exemplo: quando pedir o airbag para precisar em 01/12</h3>
+  <table class="mrp">
+    <thead><tr><th>Trecho (de trás para frente)</th><th>Dias</th><th>Data</th></tr></thead>
+    <tbody>
+      <tr><td>Necessidade</td><td>—</td><td>01/12/2026</td></tr>
+      <tr><td>− Lead time de segurança</td><td>7</td><td>24/11 (recebimento planejado)</td></tr>
+      <tr><td>− Inspeção + transporte interno</td><td>1 + 2</td><td>21/11 (chegada no site)</td></tr>
+      <tr><td>− Transporte externo marítimo</td><td>42</td><td>10/10 (embarque)</td></tr>
+      <tr class="ped"><td>− Produção do fornecedor</td><td>30</td><td>10/09/2026 (pedido)</td></tr>
+    </tbody>
+  </table>
+  <p>Total 82 dias. Se hoje é 15/10, o pedido está 35 dias atrasado: é a mensagem <b>Data Inicial Plano Atrasada</b>. Se o total passar do PTF do banco, o MS não gera requisição a tempo.</p>
+  <div class="grid2">
+    <div class="card alerta"><span class="t">Não faça</span><ul><li>Colocar tudo num único lead time (ex.: 75 dias)</li><li>Mudar o número inteiro quando só o navio atrasou</li><li>Encurtar o lead time para “caber” na data</li></ul></div>
+    <div class="card ok"><span class="t">Faça</span><ul><li>Fornecedor: só o prazo de produção</li><li>Matriz: transporte externo e interno por modal</li><li>Revisar mensalmente com o histórico de embarques</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="k">11 · TRÂNSITO</span>Enxergar o que está a caminho</h2>
+  <div class="fluxo"><div>Pedido liberado<span>chave: pedido/linha/liberação</span></div><div>Embarcado<span>invoice, BL/AWB</span></div><div>Em trânsito<span>navio, avião</span></div><div>Chegou<span>DI no importado</span></div><div>No estoque<span>recebido</span></div></div>
+  <h3>Aviso de Despacho de Entrada (Incoming Dispatch Advice)</h3>
+  <p>Liga a invoice do fornecedor às linhas do pedido. Pode chegar por EDI (DESADV) ou ser digitado/escaneado pelo Comex assim que chega a invoice ou o BL. Status: Criado → Parcialmente Chegado → Chegado.</p>
+  <table>
+    <thead><tr><th>Campo</th><th>O que informar</th></tr></thead>
+    <tbody>
+      <tr><td>Nº da Nota de Entrega</td><td>Nº da invoice (ou do BL)</td></tr>
+      <tr><td>Remetente (Sender ID)</td><td>Fornecedor</td></tr>
+      <tr><td>Data real de embarque</td><td>Data do BL/AWB</td></tr>
+      <tr><td>Linhas: pedido/linha/liberação, material, qtd despachada</td><td>De qual pedido é cada item e quanto veio</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Pergunta</th><th>Onde ver</th></tr></thead>
+    <tbody>
+      <tr><td>Quais pedidos estão em trânsito?</td><td>Registrar Chegadas Parciais de Remessa (o que está na lista ainda não chegou)</td></tr>
+      <tr><td>Qual invoice? Quando embarcou? Quanto vem?</td><td>Aviso de despacho</td></tr>
+      <tr><td>Quando chega?</td><td>Entrega/Chegada Planejada na linha do pedido</td></tr>
+      <tr><td>Sem aviso de despacho</td><td>Linhas Liberado/Confirmado com Entrega Planejada &lt; hoje e sem chegada</td></tr>
+    </tbody>
+  </table>
+  <p>Na chegada: <b>Registrar Chegadas › Receber Pedido</b>, com DI, data da DI e país de origem. O caso de recebimento (Receber no Estoque, na Chegada, Inspecionar no CQ…) define quando o material fica disponível.</p>
+
+  <h3>Parametrização de um importado: checklist</h3>
+  <ul class="check">
+    <li>Lead time do fornecedor = só produção (Fornecedor para Material de Compra)</li>
+    <li>Matriz com marítimo (padrão) e aéreo</li>
+    <li>Lead time de inspeção cadastrado</li>
+    <li>Lead time de segurança = atraso típico do transporte</li>
+    <li>Estoque de segurança pela fórmula (módulo 04)</li>
+    <li>Método G com cobertura = ciclo de embarque; mín. e múltiplo do contêiner (ou A + mín. se no MS Nível 1)</li>
+    <li>Liberação Proposta = Liberação · Classificação Tipo Produto preenchida</li>
+    <li>Previsão e PTF cobrindo o lead time total (previsão ≥ lead time + cobertura ≈ 4 meses)</li>
+    <li>Embarques em trânsito lançados como pedido no IFS</li>
+  </ul>
+  <div class="card alerta"><span class="t">Emergência: o marítimo não chega a tempo</span><p>Sinal: Estoque Negativo Projetado antes da Chegada Planejada do pedido marítimo. Opções: dividir a linha (parte aéreo, usando o modal AER da matriz); antecipar o embarque e atualizar a Entrega Planejada; ajustar a produção. Depois: o atraso foi exceção ou virou padrão?</p></div>
+</section>
+
+<!-- MÓDULO 12 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Teste COPO: espumas nacionais, entrega diária</li><li>Teste TSM: latch importada, 63 dias</li><li>O que cada teste ensinou</li></ul></div>
+  <div class="num">12</div>
+  <div class="bloco"><div class="tag">MÓDULO 12 · CASOS REAIS</div><h1>COPO e TSM: os dois testes</h1><div class="resumo">O mesmo roteiro, dois mundos: 1 dia de lead time e 9 semanas de mar.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">12 · CASO 1</span>COPO: espumas para o banco HJD (site 0002 · SJP)</h2>
+  <div class="grid3">
+    <div class="card info"><span class="t">Demanda</span><p>EDI Renault W46: 6 versões de banco HJD (E13 a E18). E14 e E18 somam mais de 95%.</p></div>
+    <div class="card info"><span class="t">Compra</span><p>Requisição diária para a COPO, no SNP. Entrega seg–sex às 10h.</p></div>
+    <div class="card ok"><span class="t">Critério de sucesso</span><p>O IFS propõe dia a dia as mesmas quantidades do release da planilha — ou explica cada diferença.</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Campo (Dados Planej)</th><th>Valor</th><th>Por quê</th></tr></thead>
+    <tbody>
+      <tr><td>Método</td><td>A</td><td>Entrega diária: uma proposta por dia</td></tr>
+      <tr><td>Mín. = Múltiplo</td><td>SNP: 114L/124L = 8 · 122L/214L = 10 · 224L = 4 · 222L = 2</td><td>Caixas fechadas</td></tr>
+      <tr><td>Máx.</td><td>0</td><td>Sem quebra artificial (176 quebrava 184)</td></tr>
+      <tr><td>Lead Time Segurança</td><td>1 dia</td><td>Chegar no dia anterior ao uso</td></tr>
+      <tr><td>Estoque de segurança</td><td>0 no teste 1 (era 120)</td><td>Comparar limpo</td></tr>
+      <tr><td>Lead time de compra</td><td>1 (era 75)</td><td>Nunca 0</td></tr>
+    </tbody>
+  </table>
+  <h4>Resultado esperado na W48 (114L, sem saldo inicial)</h4>
+  <table class="mrp">
+    <thead><tr><th>Entrega</th><th>Uso (bancos)</th><th>Esperado</th><th>Release planilha</th></tr></thead>
+    <tbody>
+      <tr><td>Qui 19/11</td><td>152 (seg 23/11)</td><td>152</td><td>104</td></tr>
+      <tr><td>Seg 23/11</td><td>165 (ter)</td><td>168</td><td>168</td></tr>
+      <tr><td>Ter 24/11</td><td>141 (qua)</td><td>144</td><td>168</td></tr>
+      <tr><td>Qua 25/11</td><td>161 (qui)</td><td>160</td><td>176</td></tr>
+      <tr><td>Qui 26/11</td><td>150 (sex)</td><td>152</td><td>184</td></tr>
+      <tr><td>Sex 27/11</td><td>120 + 150 (sáb + seg)</td><td>264</td><td>176</td></tr>
+    </tbody>
+  </table>
+  <p class="pequeno">20/11 feriado; sábado coberto na sexta. O release real inclui ajustes de estoque da planilha — cada diferença precisa ter motivo. Na W52 o release (280) supera o EDI (62): formação de estoque antes das férias coletivas.</p>
+  <table>
+    <thead><tr><th>Teste</th><th>Mudança</th><th>O que observar</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Parâmetros acima, estoque de segurança 0</td><td>As quantidades diárias batem com o release?</td></tr>
+      <tr><td>2</td><td>Estoque de segurança ≈ meio dia (80)</td><td>Quanto a compra sobe na primeira semana</td></tr>
+      <tr><td>3</td><td>Método G, Tempo Abrang. Ordem = 2</td><td>Entrega a cada 2 dias (≈ 300 por entrega)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="k">12 · CASO 2</span>TSM: latch 216G1C24000000 (site 0001 · Resende)</h2>
+  <table>
+    <thead><tr><th></th><th>COPO (nacional)</th><th>TSM (importado)</th></tr></thead>
+    <tbody>
+      <tr><td>Entrega</td><td>Diária</td><td>Carrega sexta; a cada 3 semanas em 2027</td></tr>
+      <tr><td>Lead time</td><td>1 dia</td><td>9 semanas (63 dias corridos) até a TSB</td></tr>
+      <tr><td>Lote</td><td>SNP (8)</td><td>Mín. 4.320 / múltiplo 1.440</td></tr>
+      <tr><td>Método</td><td>A</td><td>A no MS Nível 1</td></tr>
+      <tr><td>Erro custa</td><td>1 dia</td><td>9 semanas ou frete aéreo</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="card info"><span class="t">Como ler o release da TSM</span><p>A coluna é a semana em que a TSM <b>carrega</b>; a chegada é a sexta + 63 dias. No IFS a data de entrega é a chegada; a semana de carregamento = entrega − 9 semanas. Atenção: a planilha numera as semanas uma à frente do ISO (13/11/2026 = W47 na planilha, W46 no ISO). Combine uma referência só: a data da sexta.</p></div>
+    <div class="card alerta"><span class="t">Zona congelada</span><p>Hoje (24/11) + 63 dias = 26/01. Tudo que chega antes disso já está no mar: os 3 embarques (04/12, 18/12, 15/01) precisam estar no IFS como pedido. Mensagem de atraso antes de 26/01 = trânsito não lançado ou saldo errado.</p></div>
+  </div>
+  <h3>O teste real de 25/11 em 9 passos</h3>
+  <table>
+    <thead><tr><th>#</th><th>O que aconteceu</th><th>Lição</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Latch cadastrada no MS Nível 1 do site 0001, PTF 45</td><td>Site certo: a planilha é de Resende</td></tr>
+      <tr><td>2</td><td>Erro “Não é possível definir Criar Req. S/P”</td><td>Liberação Proposta estava Não Liberar</td></tr>
+      <tr><td>3</td><td>MRP rodou em 2 s e não gerou nada</td><td>Peça do MS sai do cálculo do MS</td></tr>
+      <tr><td>4</td><td>Erro de PTF maior que o calendário</td><td>PTF em dias úteis; gerar calendário até 2028</td></tr>
+      <tr><td>5</td><td>Quatro PTFs testados (180, 90, 0, 45)</td><td>Só 45 serve (≈ lead time em dias úteis)</td></tr>
+      <tr><td>6</td><td>Proposta fixada manualmente fora do PTF não gerou requisição</td><td>Só linha Fixa <i>e</i> Dentro do PTF vira requisição</td></tr>
+      <tr><td>7</td><td>Requisição 321 criada, Requisitante MS</td><td>Filtrar pelo material, não por MRP</td></tr>
+      <tr><td>8</td><td>Última Ordem = Desejada; comprador “*”</td><td>Lead time 63 no fornecedor; comprador real</td></tr>
+      <tr><td>9</td><td>1.440 a 5 USD</td><td>Confirmar preço antes de converter</td></tr>
+    </tbody>
+  </table>
+  <h4>Resultado esperado depois da correção</h4>
+  <table class="mrp">
+    <thead><tr><th>#</th><th>Data pedido</th><th>Data entrega</th><th>IFS ≈</th><th>Release</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>11/12</td><td>12/02</td><td>4.320</td><td>4.320</td></tr>
+      <tr><td>2</td><td>15/01</td><td>19/03</td><td>4.320</td><td>4.320</td></tr>
+      <tr><td>3</td><td>05/02</td><td>09/04</td><td>4.320</td><td>5.760</td></tr>
+      <tr><td>4</td><td>26/02</td><td>30/04</td><td>4.320</td><td>4.320</td></tr>
+    </tbody>
+  </table>
+  <p>Conferir: entrega − pedido = 63 dias; quantidade múltipla de 1.440; uma requisição a cada ~3 semanas; nenhuma entrega antes de 26/01. A linha 3 mostra um ajuste manual no release — é isso que a comparação deve revelar.</p>
+  <div class="card ok"><span class="t">Release semanal por fornecedor</span><p>A requisição é uma por material, mas liberação, conversão e envio são por fornecedor: filtre Fornecedor = FTSM, libere as linhas firmes (chegam entre a 9ª e a 13ª semana), converta num pedido único e imprima. A previsão (até 6 meses) vai em Excel, exportando as requisições planejadas por semana de carregamento.</p></div>
+</section>
+
+<!-- MÓDULO 13 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Zonas firme, matéria-prima e previsão</li><li>Plano, chamada e tolerância no IFS</li><li>A ordem certa de cadastro</li><li>EDI: RND, DELFOR, DESADV</li></ul></div>
+  <div class="num">13</div>
+  <div class="bloco"><div class="tag">MÓDULO 13 · PRÓXIMO NÍVEL</div><h1>Cronograma de fornecedor</h1><div class="resumo">O padrão da cadeia automotiva: um programa de entregas que substitui o anterior, no lugar de pedidos avulsos.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">13 · CONCEITO</span>Contrato + programa de entregas em zonas</h2>
+  <div class="fluxo"><div>FIRME<span>sinal para produzir</span></div><div>TRADE-OFF / MP<span>sinal para comprar componentes</span></div><div>PREVISÃO<span>só planejamento</span></div></div>
+  <p>Com o tempo, a previsão vira matéria-prima e depois firme. Cada novo programa substitui o anterior por inteiro. O release da COPO já faz isso de forma informal (diário nas semanas próximas, semanal depois, mensal no fim).</p>
+  <table>
+    <thead><tr><th>No mercado</th><th>No IFS</th></tr></thead>
+    <tbody>
+      <tr><td>Contrato de longo prazo</td><td>Contrato de Programação (Supplier Schedule Agreement): fluxo logístico, não preço</td></tr>
+      <tr><td>Previsão</td><td>Plano (Plan): a saída do MRP compartilhada</td></tr>
+      <tr><td>Firme</td><td>Chamada (Call-off): instrução firme de curto prazo</td></tr>
+      <tr><td>Zonas e tolerâncias</td><td>Verificação de tolerância contra o programa anterior</td></tr>
+      <tr><td>Envio</td><td>Impressão ou EDI</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Para quê</th><th>EDIFACT</th><th>ANSI X12</th><th>ANFAVEA (Brasil)</th></tr></thead>
+    <tbody>
+      <tr><td>Programa de entregas</td><td>DELFOR</td><td>830</td><td>RND 001</td></tr>
+      <tr><td>Programa diário</td><td>DELJIT</td><td>862</td><td>RND 012</td></tr>
+      <tr><td>Aviso de embarque</td><td>DESADV</td><td>856</td><td>RND 004 (traz a data de embarque)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>A ordem certa de cadastro</h3>
+  <table>
+    <thead><tr><th>#</th><th>Tela</th><th>O que cadastrar</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Dados Básicos › Aprovador</td><td>ID (até 3 caracteres, ex.: PCM) e usuários</td></tr>
+      <tr><td>2</td><td>Tipo de Linha</td><td>FIR Firme = Entrega Autorizada · PLA Plano · ATR Atraso · INF Informação</td></tr>
+      <tr><td>3</td><td>Modelo de Cronograma</td><td>COPO: 10 × 1 dia Firme · 5 × 7 dias Plano · 4 × 30 dias Plano</td></tr>
+      <tr><td>4</td><td>Modelo de Tolerância</td><td>Até 5 dias −2%/+0% · até 20 dias ±5% · até 60 dias ±25%</td></tr>
+      <tr><td>5</td><td>Pedido de compra guarda-chuva</td><td>Criado e liberado para o fornecedor</td></tr>
+      <tr><td>6</td><td>Contrato de Programação</td><td>Fornecedor, site, moeda, workflow, modelos</td></tr>
+      <tr><td>7</td><td>Peça do contrato</td><td>Aprovador, pedido (Agreement Orders) e Ativar</td></tr>
+      <tr><td>8</td><td>Dados Planej Mat Estoque</td><td>Método A, Atualização Auto desligada, Tipo Fornec Padrão = Programação</td></tr>
+      <tr><td>9</td><td>Rotina</td><td>MRP/MS › Verificar tolerância › Aprovar › Liberar (linhas firmes viram linhas do pedido) › Enviar</td></tr>
+    </tbody>
+  </table>
+  <div class="card alerta"><span class="t">Ordem importa</span><p>Trocar o Tipo Fornec Padrão para Programação <b>antes</b> do contrato ativo faz o MS parar de gerar requisição sem gerar a programação. O Contrato de Fornecedor (preço) é outra coisa: os dois podem coexistir. Se as telas não aparecem, o módulo Supplier Scheduling pode não estar liberado: pedir ao TI.</p></div>
+  <table>
+    <thead><tr><th>Critério</th><th>Requisição (hoje)</th><th>Cronograma</th></tr></thead>
+    <tbody>
+      <tr><td>Uso típico</td><td>Compras pontuais</td><td>Peças recorrentes com contrato</td></tr>
+      <tr><td>Firme × previsão</td><td>Não diferencia</td><td>Plano + chamada, por faixas</td></tr>
+      <tr><td>Controle de variação</td><td>Manual</td><td>Tolerância e aprovação</td></tr>
+      <tr><td>Cadastro inicial</td><td>Menor</td><td>Maior</td></tr>
+    </tbody>
+  </table>
+  <p><b>Recomendação:</b> seguir com requisição agora; testar cronograma com 1 peça da COPO no TST; depois estender aos importados recorrentes e integrar EDI (RND 001 para enviar, RND 004 para receber a data de embarque).</p>
+</section>
+
+<!-- MÓDULO 14 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Por que implantações de MRP falham</li><li>Plano em 6 fases, ~16 semanas</li><li>9 indicadores e metas</li><li>A reunião semanal de 30 minutos</li></ul></div>
+  <div class="num">14</div>
+  <div class="bloco"><div class="tag">MÓDULO 14 · GO-LIVE</div><h1>Do teste ao go-live</h1><div class="resumo">MRP é um sistema de pessoas e de dados. O motor funciona; o que trava é cadastro, disciplina e confiança.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">14 · PLANO</span>Fases do piloto e metas de dados</h2>
+  <div class="grid3">
+    <div class="card alerta"><span class="t">Pessoas</span><p>Falta de entendimento e treinamento é uma das principais causas de fracasso.</p></div>
+    <div class="card alerta"><span class="t">Dados</span><p>Estoque e estrutura abaixo de 95–98% de acurácia: o MRP propõe errado com aparência de certo.</p></div>
+    <div class="card alerta"><span class="t">Gestão</span><p>O usuário precisa ser dono do processo, não a TI.</p></div>
+  </div>
+  <div class="linha-tempo"><div><b>0 · Preparação</b>sem. 1–2</div><div><b>1 · Dados mestres</b>sem. 3–6</div><div><b>2 · Piloto TST</b>sem. 7–8</div><div><b>3 · Paralelo</b>sem. 9–10</div><div><b>4 · Go-live</b>sem. 11</div><div><b>5 · Estabilização</b>sem. 12–16</div></div>
+  <table>
+    <thead><tr><th>Dado</th><th>Meta</th><th>Como medir</th></tr></thead>
+    <tbody>
+      <tr><td>Estrutura (BOM)</td><td>≥ 98% (99%+ bom)</td><td>Amostra mensal conferida pela Engenharia</td></tr>
+      <tr><td>Saldo de estoque</td><td>≥ 95% (98% robusto)</td><td>Contagem cíclica com tolerância</td></tr>
+      <tr><td>Roteiros</td><td>98–100%</td><td>Operações e tempos</td></tr>
+      <tr><td>Dados de planejamento</td><td>100% das peças do piloto</td><td>Checklist peça a peça</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Área</th><th>O que corrigir na Fase 1</th></tr></thead>
+    <tbody>
+      <tr><td>Engenharia</td><td>Estruturas Liberadas, alternativa *, qtd por montagem, sem estrutura de compra provisória</td></tr>
+      <tr><td>PCM</td><td>Método, cobertura, lote = SNP, Liberação Proposta, MRP Control, time fences</td></tr>
+      <tr><td>Compras</td><td>Fornecedor primário, lead time real, contrato, caso de recebimento</td></tr>
+      <tr><td>Comex</td><td>Transporte do importado separado do prazo do fornecedor</td></tr>
+      <tr><td>Fiscal</td><td>Classificação Tipo Produto em todas as compradas</td></tr>
+      <tr><td>Almoxarifado</td><td>Contagem do piloto até a meta</td></tr>
+      <tr><td>TI</td><td>Parâmetros do site, MRP agendado, EDI, módulo de cronograma, calendários gerados</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="card info"><span class="t">Piloto no TST: critério para avançar</span><p>Os 6 cenários (demanda, MS, MRP, mensagens, compra, pedido e chegada) passam <b>duas rodadas seguidas</b> sem ajuste de cadastro.</p></div>
+    <div class="card info"><span class="t">Paralelo: critério de aceite</span><p>Toda diferença IFS × release tem explicação: por cadastro → corrigir; por regra (SNP, frete) → documentar. Paralelo curto: 2 ciclos nacionais, 1 importado.</p></div>
+  </div>
+  <h4>Checklist do dia do go-live</h4>
+  <ul class="check">
+    <li>Estoque do piloto contado e ajustado · Pedidos abertos conferidos · Estruturas congeladas na semana</li>
+    <li>Demanda carregada · MRP agendado e log conferido · Responsável por mensagem definido</li>
+    <li>Dados de teste limpos (previsões, ordens, contagens, pedidos de cliente de teste)</li>
+    <li>Release saindo do IFS · <b>Planilha antiga arquivada</b></li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="k">14 · ROTINA</span>Nove indicadores e a reunião semanal</h2>
+  <table>
+    <thead><tr><th>#</th><th>Indicador</th><th>Fórmula</th><th>Onde medir</th><th>Meta</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Acurácia de estoque</td><td>Itens sem divergência ÷ contados</td><td>Contagem cíclica</td><td>≥ 95% → 98%</td></tr>
+      <tr><td>2</td><td>Acurácia de estrutura</td><td>Estruturas corretas ÷ conferidas</td><td>Amostra mensal</td><td>≥ 98% → 99%</td></tr>
+      <tr><td>3</td><td>MRP sem erro</td><td>Execuções sem Erro ÷ execuções</td><td>Tarefas em Background</td><td>100%</td></tr>
+      <tr><td>4</td><td>Mensagens de cadastro</td><td>Nº de Bad Purchase Info, Não Existe Revisão, Não Construível</td><td>Filtro de Mensagem</td><td>Zero</td></tr>
+      <tr><td>5</td><td>Release × MRP</td><td>Peças com release = proposta ÷ peças</td><td>Planilha de controle</td><td>≥ 90%</td></tr>
+      <tr><td>6</td><td>Ordens atrasadas</td><td>Linhas com Ordens Atrasadas ÷ linhas abertas</td><td>Proposta de Ação</td><td>Queda</td></tr>
+      <tr><td>7</td><td>Pontualidade do fornecedor</td><td>Recebidas até a Data <b>Prometida</b> ÷ recebidas</td><td>Linhas do pedido</td><td>≥ 95%</td></tr>
+      <tr><td>8</td><td>Estabilidade do release</td><td>Variação semana a semana na zona firme</td><td>Tolerância do cronograma</td><td>Dentro da tolerância</td></tr>
+      <tr><td>9</td><td>Aderência ao MS</td><td>Produzido ÷ Prog. de Produção Mestre</td><td>MS × ordens concluídas</td><td>&gt; 95%</td></tr>
+    </tbody>
+  </table>
+  <p>Lógica de causa e efeito: sem dados bons (1–2) o MRP propõe errado (3–5) e o suprimento atrasa (6–9).</p>
+  <h3>Rotina do PCM</h3>
+  <table>
+    <thead><tr><th>Quando</th><th>O quê</th></tr></thead>
+    <tbody>
+      <tr><td>Diário</td><td>Filtro Atrasados · MRP agendado · log da tarefa · mensagens grupo A</td></tr>
+      <tr><td>Dia do release</td><td>Grupos A e B · revisar, liberar, converter, liberar pedido e enviar</td></tr>
+      <tr><td>Semanal</td><td>Grupo C e mensagens de cadastro · filtros Em trânsito e Parados · reunião de 30 min</td></tr>
+      <tr><td>Quinzenal</td><td>Release dos importados com o Comex</td></tr>
+      <tr><td>Mensal</td><td>Revisar lead times com o histórico · auditoria de estruturas · contagem cíclica</td></tr>
+    </tbody>
+  </table>
+  <h3>Reunião semanal de 30 minutos</h3>
+  <div class="linha-tempo"><div><b>5 min</b>Indicadores 1–3</div><div><b>10 min</b>Cadastro (4) e atrasos (6)</div><div><b>10 min</b>Fornecedores (7–8)</div><div><b>5 min</b>Release × MRP (5) e MS (9)</div></div>
+  <p>PCM conduz; Compras e Comex sempre; Almoxarifado e Engenharia quando houver pauta. Saída: lista de ações com dono e data, revisada na semana seguinte.</p>
+</section>

@@ -1,0 +1,390 @@
+<!-- CAPA -->
+<section class="capa">
+  <div class="topo"><img src="../../public/tachis-logo.png" alt="Tachi-S"></div>
+  <div class="faixa">
+    <img class="marca-dagua" src="../../public/tachis-logo.png" alt="">
+    <div class="kicker">TACHI-S BRASIL · PCM · TREINAMENTO IFS CLOUD</div>
+    <h1>Programação Mestre<br>e MRP no IFS Cloud</h1>
+    <div class="sub">Manual completo, do conceito ao go-live: cadastrar, parametrizar, rodar, ler, corrigir e transformar o resultado do MRP em compra e produção.</div>
+    <div class="numeros">
+      <div><b>14</b><span>módulos</span></div>
+      <div><b>286</b><span>passos do treinamento</span></div>
+      <div><b>12</b><span>exercícios resolvidos</span></div>
+      <div><b>2</b><span>casos reais: COPO e TSM</span></div>
+    </div>
+    <div class="meta">
+      <div><b>Manual de treinamento</b>Baseado no treinamento de Planejamento de Materiais (out–nov/2026),<br>na documentação oficial do IFS Cloud e na IFS Community.</div>
+      <div style="text-align:right"><b>Edição dez/2026</b>Sites 0001 Resende · 0002 SJP</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMÁRIO -->
+<section>
+  <h2><span class="k">SUMÁRIO</span>O que você vai encontrar</h2>
+  <ul class="sumario">
+    <li><span class="n">00</span><span class="tt">Como usar este manual e a trilha até especialista<small>Níveis de domínio, o roteiro de estudo e o que praticar em cada fase</small></span><span class="pg" data-alvo="MODULO-00">–</span></li>
+    <li><span class="n">01</span><span class="tt">Fundamentos do MRP<small>Necessidade bruta e líquida, lead time, lote, estrutura e níveis — com o cálculo feito à mão</small></span><span class="pg" data-alvo="MODULO-01">–</span></li>
+    <li><span class="n">02</span><span class="tt">O fluxo no IFS Cloud<small>Da demanda do EDI ao pedido do fornecedor: telas, papéis e as cinco fases</small></span><span class="pg" data-alvo="MODULO-02">–</span></li>
+    <li><span class="n">03</span><span class="tt">Cadastro da peça<small>Fiscal, Material de Estoque, MRP Control, fornecedor, comprador e estrutura</small></span><span class="pg" data-alvo="MODULO-03">–</span></li>
+    <li><span class="n">04</span><span class="tt">Parâmetros de planejamento<small>Métodos A a T, lote, lead time, estoque e lead time de segurança</small></span><span class="pg" data-alvo="MODULO-04">–</span></li>
+    <li><span class="n">05</span><span class="tt">Programação Mestre (MS Nível 1)<small>Cadastro do banco, previsão, time fences, Criar Req. S/P e rolagem</small></span><span class="pg" data-alvo="MODULO-05">–</span></li>
+    <li><span class="n">06</span><span class="tt">Rodar o MS e o MRP<small>A sequência da rodada, MRP seletivo, agendamento e a Tarefa em Background</small></span><span class="pg" data-alvo="MODULO-06">–</span></li>
+    <li><span class="n">07</span><span class="tt">Ler o resultado<small>Mensagens, prioridade, Follow Up, De Cima/De Baixo, disponibilidade e datas</small></span><span class="pg" data-alvo="MODULO-07">–</span></li>
+    <li><span class="n">08</span><span class="tt">Diagnóstico: quando a compra não sai certa<small>Árvore de causas, erros reais (PRODTYPENULL, Não Liberar, calendário) e o ciclo de ajuste</small></span><span class="pg" data-alvo="MODULO-08">–</span></li>
+    <li><span class="n">09</span><span class="tt">Da requisição ao pedido: o release<small>Liberar, autorizar, converter, liberar o pedido, enviar e reagendar</small></span><span class="pg" data-alvo="MODULO-09">–</span></li>
+    <li><span class="n">10</span><span class="tt">Ordens de fabricação<small>Requisição × ordem, lote, datas, status e o efeito no MRP</small></span><span class="pg" data-alvo="MODULO-10">–</span></li>
+    <li><span class="n">11</span><span class="tt">Datas, trânsito e material importado<small>As 5 datas do pedido, matriz de transporte, aviso de despacho e proteção</small></span><span class="pg" data-alvo="MODULO-11">–</span></li>
+    <li><span class="n">12</span><span class="tt">Casos reais: COPO (nacional) e TSM (importado)<small>Os dois testes completos, com o que deu errado e como foi corrigido</small></span><span class="pg" data-alvo="MODULO-12">–</span></li>
+    <li><span class="n">13</span><span class="tt">Cronograma de fornecedor<small>Contrato, plano e chamada, tolerância e EDI (RND/DELFOR)</small></span><span class="pg" data-alvo="MODULO-13">–</span></li>
+    <li><span class="n">14</span><span class="tt">Do teste ao go-live: rotina e indicadores<small>Plano em fases, metas de dados, 9 indicadores e a reunião semanal</small></span><span class="pg" data-alvo="MODULO-14">–</span></li>
+    <li><span class="n">15</span><span class="tt">Exercícios, prova e gabarito<small>12 exercícios resolvidos e 20 perguntas de autoavaliação</small></span><span class="pg" data-alvo="MODULO-15">–</span></li>
+    <li><span class="n">A</span><span class="tt">Anexos de consulta<small>Glossário PT × EN, mensagens do MRP, regras, pendências e fontes</small></span><span class="pg" data-alvo="MODULO-16">–</span></li>
+  </ul>
+</section>
+
+<!-- MÓDULO 00 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Os quatro níveis de domínio do MRP</li><li>O roteiro de estudo, semana a semana</li><li>Como praticar no ambiente de teste (TST)</li></ul></div>
+  <div class="num">00</div>
+  <div class="bloco"><div class="tag">MÓDULO 00 · COMECE AQUI</div><h1>Como usar este manual</h1><div class="resumo">Do usuário que roda o MRP ao especialista que desenha o processo: o caminho e o que praticar em cada fase.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">00 · A TRILHA</span>Quatro níveis até virar referência em MRP</h2>
+  <p>Especialista em MRP não é quem conhece todas as telas, e sim quem consegue <b>explicar por que o sistema propôs aquela quantidade naquela data</b> — e corrigir a causa no cadastro, não na planilha. O manual está organizado para levar você por quatro níveis.</p>
+  <div class="nivel"><div class="l">Nível 1<small>Operador</small></div><div class="r"><b>Roda e confere.</b> Executa MS e MRP, confere a Tarefa em Background, encontra as requisições e lê a disponibilidade.<ul><li>Módulos 01, 02, 05 e 06</li><li>Prova: rodar o ciclo da espuma 114L do começo ao fim sem ajuda</li></ul></div></div>
+  <div class="nivel"><div class="l">Nível 2<small>Analista</small></div><div class="r"><b>Lê e decide.</b> Trata as mensagens na ordem certa, usa Follow Up, segue a demanda com De Cima/De Baixo e transforma requisição em release.<ul><li>Módulos 07, 09 e 10</li><li>Prova: explicar cada diferença entre o IFS e o release da planilha em uma semana</li></ul></div></div>
+  <div class="nivel"><div class="l">Nível 3<small>Especialista</small></div><div class="r"><b>Parametriza e diagnostica.</b> Escolhe método, lote, lead time, time fences e estoque de segurança com critério; acha a causa quando a compra não sai.<ul><li>Módulos 03, 04, 08, 11 e 12</li><li>Prova: parametrizar um importado novo e acertar a 1ª requisição (data e quantidade)</li></ul></div></div>
+  <div class="nivel"><div class="l">Nível 4<small>Referência</small></div><div class="r"><b>Desenha o processo.</b> Define rotina, indicadores, cronograma de fornecedor, EDI e plano de implantação; treina as outras áreas.<ul><li>Módulos 13 e 14</li><li>Prova: conduzir a reunião semanal com os 9 indicadores e um plano de ação</li></ul></div></div>
+
+  <h3>Roteiro sugerido de estudo (8 semanas)</h3>
+  <table>
+    <thead><tr><th>Semana</th><th>Estudar</th><th>Praticar no TST</th><th>Entregável</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Módulos 01 e 02</td><td>Exercícios 1 a 3 à mão (módulo 15)</td><td>Cálculo do MRP da 114L numa folha</td></tr>
+      <tr><td>2</td><td>Módulos 03 e 04</td><td>Conferir o cadastro de 5 peças com o checklist</td><td>Planilha de controle das peças</td></tr>
+      <tr><td>3</td><td>Módulos 05 e 06</td><td>Cadastrar um banco no MS, lançar previsão, rodar MS + MRP</td><td>Requisições geradas e log sem erro</td></tr>
+      <tr><td>4</td><td>Módulo 07</td><td>Montar os filtros salvos A, B e C de mensagens</td><td>Lista de mensagens tratadas</td></tr>
+      <tr><td>5</td><td>Módulos 08 e 09</td><td>Provocar de propósito 3 erros e corrigir; converter em pedido</td><td>Pedido de teste liberado</td></tr>
+      <tr><td>6</td><td>Módulos 10 e 11</td><td>Conta de datas de um importado; matriz marítimo/aéreo</td><td>Exercícios 4 a 8</td></tr>
+      <tr><td>7</td><td>Módulos 12 e 13</td><td>Refazer o teste da TSM com PTF 45</td><td>Comparativo IFS × release</td></tr>
+      <tr><td>8</td><td>Módulo 14 e prova</td><td>Painel de indicadores com dados reais</td><td>Prova do módulo 15 com 80%+</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="card dica"><span class="t">A regra de ouro do treino</span><p>Mude <b>uma coisa por vez</b> e rode o MRP de novo. Só assim você sabe qual ajuste causou qual efeito. É o método que o consultor repetiu em todos os vídeos.</p></div>
+    <div class="card alerta"><span class="t">Sempre no TST</span><p>Contagem de estoque, exclusão de requisições e liberação de pedidos são ações reais. Treine no ambiente de teste (<b>ifstst</b>), nunca em produção.</p></div>
+  </div>
+
+  <h3>Onde continuar aprendendo</h3>
+  <table>
+    <thead><tr><th>Fonte</th><th>O que buscar</th></tr></thead>
+    <tbody>
+      <tr><td><b>docs.ifs.com</b> (IFS Cloud Docs)</td><td>About MRP · Planning Methods (AboutMRPOrderCodes) · Master Production Schedule Level 1 · Time Fence Demand and Planning · Dates on the Purchase Order Line · Supplier Schedules</td></tr>
+      <tr><td><b>community.ifs.com</b></td><td>Fóruns Supply Chain e Buying/Procurement: “MRP Action proposals and hierarchy”, “Master Scheduling 1 Parameters Explained”, “Consider lead time for Safety Stock”</td></tr>
+      <tr><td><b>ASCM / APICS – CPIM</b></td><td>Certificação de referência em planejamento: MPS, MRP, capacidade e S&amp;OP</td></tr>
+      <tr><td><b>Livros</b></td><td>Orlicky’s Material Requirements Planning (Ptak &amp; Smith); Demand Driven MRP (para o método H); Oliver Wight ABCD Checklist</td></tr>
+    </tbody>
+  </table>
+  <div class="card info" style="margin-top:4mm"><span class="t">Convenções</span>
+    <p><span class="caminho" style="margin:0">Menu › Submenu › Tela</span> &nbsp;mostra onde clicar no IFS. Os nomes seguem o IFS em português do ambiente da Tachi-S; o nome em inglês aparece quando ajuda a pesquisar na documentação.</p>
+    <p>Datas na tela do IFS aparecem como <b>mês/dia/ano</b> (11/3/2026 = 3 de novembro). Neste manual as datas estão no formato brasileiro.</p>
+    <p>“Passo N” remete à apresentação original do treinamento (321 slides), que fica como material de apoio com as telas.</p>
+  </div>
+</section>
+
+<!-- MÓDULO 01 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>A lógica que todo MRP segue: bruto → líquido → lote → data</li><li>Demanda dependente e independente</li><li>Estrutura, níveis e lead time acumulado</li><li>O cálculo feito à mão, igual ao do IFS</li></ul></div>
+  <div class="num">01</div>
+  <div class="bloco"><div class="tag">MÓDULO 01 · FUNDAMENTOS</div><h1>Fundamentos do MRP</h1><div class="resumo">Antes de qualquer tela: entender o cálculo. Quem sabe fazer o MRP à mão lê o resultado do IFS em segundos.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">01 · O QUE É</span>MRP responde três perguntas: o quê, quanto e quando</h2>
+  <p>O MRP (Material Requirements Planning) calcula, para cada componente, <b>quanto</b> comprar ou fabricar e <b>quando</b> pedir, partindo do plano dos produtos finais. Pela documentação do IFS, ele usa “informações da programação mestre, das estruturas de produto e do estoque” e gera propostas de ordem para peças fabricadas e compradas, além de sugerir reprogramação das ordens existentes.</p>
+  <div class="fluxo"><div>Programação Mestre<span>o que vamos produzir</span></div><div>Estrutura (BOM)<span>do que cada banco é feito</span></div><div>Estoque e ordens<span>o que já temos e já vem</span></div><div>MRP<span>calcula a falta</span></div><div>Propostas<span>requisições e mensagens</span></div></div>
+
+  <h3>Demanda independente × dependente</h3>
+  <div class="grid2">
+    <div class="card info"><span class="t">Independente</span><p>Vem de fora: pedido do cliente, EDI da Renault/Nissan, previsão. É planejada na <b>Programação Mestre</b>. Exemplo: 889 bancos HJD na W48.</p></div>
+    <div class="card info"><span class="t">Dependente</span><p>É <b>calculada</b> a partir do produto pai. Se o banco usa 1 espuma 114L, a demanda da 114L é consequência direta do plano do banco. É o trabalho do <b>MRP</b>.</p></div>
+  </div>
+
+  <h3>As cinco etapas do cálculo, para cada peça e cada data</h3>
+  <ol class="passos">
+    <li><b>Necessidade bruta</b>Tudo o que vai consumir a peça: plano do pai × quantidade na estrutura, pedidos, demandas de ordens abertas.</li>
+    <li><b>Necessidade líquida</b>Bruta − estoque disponível − recebimentos já programados (pedidos e ordens abertos) + estoque de segurança.</li>
+    <li><b>Dimensionamento do lote</b>A líquida é ajustada pelo método e pelas regras de lote: mínimo, máximo, múltiplo (o SNP da caixa).</li>
+    <li><b>Deslocamento pelo lead time</b>A data de recebimento é a data da necessidade (menos o lead time de segurança). A data do pedido é o recebimento menos o lead time.</li>
+    <li><b>Explosão para o nível de baixo</b>A ordem planejada do pai vira necessidade bruta dos filhos, na data de início da ordem do pai.</li>
+  </ol>
+  <div class="formula">Saldo projetado = saldo anterior + recebimentos − necessidade bruta<small>Quando o saldo projetado fica abaixo do estoque de segurança, o MRP cria uma proposta (recebimento planejado) para cobrir a falta, arredondada pelo lote.</small></div>
+</section>
+
+<section>
+  <h2 class="nova"><span class="k">01 · NA PRÁTICA</span>O MRP da espuma 114L, feito à mão</h2>
+  <p>Dados: entrega diária, método <b>A (lote por lote)</b>, SNP 8 (mínimo 8, múltiplo 8), lead time de compra 1 dia, estoque inicial 30, sem estoque de segurança. Demanda = bancos do EDI × 1 espuma.</p>
+  <table class="mrp">
+    <thead><tr><th>Espuma 114L · W48</th><th>Seg 23/11</th><th>Ter 24/11</th><th>Qua 25/11</th><th>Qui 26/11</th><th>Sex 27/11</th></tr></thead>
+    <tbody>
+      <tr><td>Necessidade bruta</td><td>152</td><td>165</td><td>141</td><td>161</td><td>150</td></tr>
+      <tr><td>Saldo antes do recebimento</td><td>30 → −122</td><td>6 → −159</td><td>1 → −140</td><td>4 → −157</td><td>3 → −147</td></tr>
+      <tr><td>Necessidade líquida</td><td>122</td><td>159</td><td>140</td><td>157</td><td>147</td></tr>
+      <tr class="ped"><td>Recebimento planejado (múltiplo de 8)</td><td>128</td><td>160</td><td>144</td><td>160</td><td>152</td></tr>
+      <tr><td>Saldo projetado final</td><td>6</td><td>1</td><td>4</td><td>3</td><td>5</td></tr>
+      <tr class="ped"><td>Data do pedido (lead time 1)</td><td>Sex 20/11*</td><td>Seg 23/11</td><td>Ter 24/11</td><td>Qua 25/11</td><td>Qui 26/11</td></tr>
+    </tbody>
+  </table>
+  <p class="pequeno">* 20/11 é feriado: o IFS joga a data do pedido para o dia útil anterior do calendário. Quando a data do pedido cai antes de hoje, aparece a mensagem <b>Data Inicial Plano Atrasada</b>.</p>
+
+  <h3>O mesmo caso com método G (cobertura de 3 dias)</h3>
+  <table class="mrp">
+    <thead><tr><th>Espuma 114L · W48</th><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th></tr></thead>
+    <tbody>
+      <tr><td>Necessidade bruta</td><td>152</td><td>165</td><td>141</td><td>161</td><td>150</td></tr>
+      <tr class="ped"><td>Recebimento planejado</td><td>432</td><td>–</td><td>–</td><td>312</td><td>–</td></tr>
+      <tr><td>Saldo projetado</td><td>310</td><td>145</td><td>4</td><td>155</td><td>5</td></tr>
+    </tbody>
+  </table>
+  <p>Na segunda o G soma a demanda de 3 dias (152 + 165 + 141 = 458), desconta o saldo (30) e arredonda: 428 → <b>432</b>. Na quinta, o saldo de 4 não cobre: junta quinta e sexta (311 − 4 = 307 → <b>312</b>). Menos entregas, mais estoque médio.</p>
+
+  <div class="grid2">
+    <div class="card ok"><span class="t">Por que isso importa</span><p>Se você sabe que o resultado “certo” da segunda é 128, quando o IFS propuser 3.600 você já sabe procurar: lote mínimo errado (foi o caso do airbag, passo 87).</p></div>
+    <div class="card dica"><span class="t">Conferência rápida</span><p>Recebimento − líquida é sempre menor que o múltiplo. Se a sobra passa do múltiplo, há lote mínimo, estoque de segurança ou demanda que você não viu.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="k">01 · ESTRUTURA</span>Níveis, código de nível baixo e lead time acumulado</h2>
+  <p>O MRP calcula de cima para baixo, nível por nível. A documentação: “o MRP começa calculando o nível mais baixo em que a peça existe nas estruturas”. Uma peça que aparece em vários níveis só é calculada quando <b>todos</b> os pais já foram calculados — por isso o <b>código de nível baixo</b>.</p>
+  <table>
+    <thead><tr><th>Nível</th><th>Material</th><th>Exemplo</th><th>Quem planeja</th></tr></thead>
+    <tbody>
+      <tr><td class="c">0</td><td>001A1D51500000</td><td>Banco completo com airbag</td><td>Programação Mestre (MS Nível 1)</td></tr>
+      <tr><td class="c">1</td><td>120L0D51500000</td><td>Encosto frontal LE</td><td>MRP · requisição de fabricação</td></tr>
+      <tr><td class="c">2</td><td>159A0D51400000 · 124L1D51400000</td><td>Airbag LE · espuma do encosto</td><td>MRP · requisição de compra</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="card info"><span class="t">Lead time acumulado</span><p>Soma dos lead times do caminho mais longo da estrutura. É o tempo mínimo para produzir um banco a partir do zero. Se o importado leva 82 dias, o acumulado do banco é fabricação + 82 dias.</p></div>
+    <div class="card alerta"><span class="t">Regra de horizonte</span><p>A documentação não recomenda horizonte do MRP menor que o lead time acumulado do produto final. A previsão do banco também precisa ir pelo menos até lá — senão toda proposta nasce atrasada.</p></div>
+  </div>
+  <p>Quando estruturas são migradas de outro sistema, o código de nível pode ficar errado e componentes deixam de receber requisição. A correção é rodar o <b>Cálculo de Lead Time Acumulado</b> (botão <i>Alterar Lead Time Cumulativo</i> no Roteiro), que recalcula os níveis, e rodar o MRP de novo (passos 29 e 94).</p>
+</section>
+
+<!-- MÓDULO 02 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>O caminho da necessidade até o fornecedor</li><li>Quem faz o quê: PCM, Compras, Comex</li><li>As cinco fases e o mapa das telas</li></ul></div>
+  <div class="num">02</div>
+  <div class="bloco"><div class="tag">MÓDULO 02 · O FLUXO</div><h1>O fluxo no IFS Cloud</h1><div class="resumo">Da demanda do EDI à requisição, ao pedido e ao recebimento: o caminho inteiro em uma página.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">02 · DE PONTA A PONTA</span>Da necessidade ao fornecedor</h2>
+  <div class="fluxo"><div>MRP<span>calcula a falta</span></div><div>Requisição<span>Planejada</span></div><div>Requisição<span>Liberada</span></div><div>Autorização<span>se houver regra</span></div><div>Pedido<span>Planejado</span></div><div>Pedido<span>Liberado e enviado</span></div></div>
+  <div class="grid3">
+    <div class="card info"><span class="t">PCM</span><p>MS, MRP, mensagens e revisão das requisições. Dono do processo.</p></div>
+    <div class="card info"><span class="t">Compras</span><p>Liberar, autorizar e converter em pedido; fornecedor, preço e prazo.</p></div>
+    <div class="card info"><span class="t">Comex</span><p>Datas do importado no pedido: embarque, trânsito e chegada.</p></div>
+  </div>
+  <div class="card alerta"><span class="t">Requisição não é compra</span><p>A requisição é só uma <b>proposta</b> ao comprador. Pela documentação ela precisa ser liberada, autorizada (se houver regra) e convertida em pedido de compra ou em solicitação de cotação. Quem compra é o pedido.</p></div>
+  <p class="fonte">docs.ifs.com › Procurement › Purchase Requisition (25R2)</p>
+
+  <h3>As cinco fases de cada teste (e de cada rotina)</h3>
+  <table>
+    <thead><tr><th>Fase</th><th>O que é</th><th>Frequência</th><th>Módulo</th></tr></thead>
+    <tbody>
+      <tr><td><b>A · Cadastro</b></td><td>Fiscal, Material de Estoque, fornecedor, Dados Planej, estrutura</td><td>Uma vez por peça</td><td>03 e 04</td></tr>
+      <tr><td><b>B · Preparar</b></td><td>Limpar testes, lançar saldo, demanda e trânsito</td><td>No início e quando muda a demanda</td><td>05</td></tr>
+      <tr><td><b>C · Rodar</b></td><td>MS do produto final, MRP dos componentes, conferir a tarefa</td><td>Diária ou semanal</td><td>06</td></tr>
+      <tr><td><b>D · Conferir</b></td><td>Mensagens, disponibilidade, requisições, comparação com o release</td><td>A cada rodada</td><td>07 e 08</td></tr>
+      <tr><td><b>E · Release</b></td><td>Liberar, converter, liberar o pedido e enviar</td><td>Dia do release</td><td>09</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Mapa das telas mais usadas</h3>
+  <table>
+    <thead><tr><th>Tela</th><th>Caminho</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td>Material Nível 1 de Programação Mestre</td><td>Planej. Cadeia Fornec. › Programação Mestre › Nível 1</td><td>Cadastrar o banco no MS e os time fences</td></tr>
+      <tr><td>Programação Mestre por Material</td><td>idem</td><td>Lançar previsão, executar MS e MRP p/ componentes</td></tr>
+      <tr><td>Executar em Site – MRP</td><td>Planej. Requisitos de Material › Cálculo</td><td>Rodar o MRP do site ou seletivo; agendar</td></tr>
+      <tr><td>Tarefas em Background</td><td>Gerenciador de Solução › Processamento em 2º Plano</td><td>Ver se a rodada terminou sem erro</td></tr>
+      <tr><td>Proposta de Ação MRP por Planejador</td><td>Planej. Requisitos de Material</td><td>Ler e tratar as mensagens</td></tr>
+      <tr><td>Planejamento de Disponibilidade</td><td>link da Proposta de Ação</td><td>Saldo projetado dia a dia</td></tr>
+      <tr><td>Informações de Material MRP – De Cima/De Baixo</td><td>Planej. Requisitos de Material</td><td>Seguir a demanda pela estrutura</td></tr>
+      <tr><td>Linhas Requisição Compra</td><td>Compras › Requisição</td><td>Revisar, liberar e converter</td></tr>
+      <tr><td>Ordem de Compra / Linhas da Ordem</td><td>Compras › Ordem</td><td>Liberar, imprimir, acompanhar datas</td></tr>
+      <tr><td>Requisições de Ordem de Fabricação</td><td>Manufatura › Ordem de Fabricação › Requisição</td><td>Converter em ordem de fabricação</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- MÓDULO 03 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Os 7 cadastros que a peça precisa ter</li><li>Os campos que travam o MRP sem avisar</li><li>Checklist antes da primeira rodada</li></ul></div>
+  <div class="num">03</div>
+  <div class="bloco"><div class="tag">MÓDULO 03 · FASE A</div><h1>Cadastro da peça</h1><div class="resumo">Todos os travamentos dos testes de outubro e novembro foram de cadastro — nenhum foi do motor do MRP.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">03 · OS CADASTROS</span>Sete telas, nesta ordem</h2>
+  <table>
+    <thead><tr><th>#</th><th>Tela e caminho</th><th>Campo</th><th>Valor certo</th><th>Se errar</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Atributos Específicos do Brasil</b><br><small>Dados Mestres de Material › Material Mestre › Material</small></td><td>Classificação Tipo Produto</td><td>Matéria-prima</td><td>MRP para com erro <b>PRODTYPENULL</b> (ORA-20110)</td></tr>
+      <tr><td>2</td><td><b>Material de Estoque</b> · aba Principal<br><small>Gerenc. de Almoxarifado › Material</small></td><td>Tipo de Material · Planejador</td><td>Comprado · 01</td><td>Proposta errada ou fora do filtro</td></tr>
+      <tr><td>3</td><td><b>Material de Estoque</b> · aba Manufatura</td><td>MRP Control</td><td>Ligado</td><td>Peça ignorada, <b>sem aviso</b></td></tr>
+      <tr><td>4</td><td><b>Material de Estoque</b> · Lead Times</td><td>Cód Lead Time · Lead Time Compra</td><td>Comprado · prazo real (nunca 0)</td><td>Datas no passado ou recriação a cada rodada</td></tr>
+      <tr><td>5</td><td><b>Material de Compra</b><br><small>Compras › Material</small></td><td>Grupo de Compras · Comprador</td><td>Grupo produtivo (não MANUT)</td><td>Requisição cai em Manutenção</td></tr>
+      <tr><td>6</td><td><b>Fornecedor do Material de Compra</b></td><td>Fornecedor primário · Preço · Lead time</td><td>Ativo, com preço e lead time</td><td>Requisição sem fornecedor: não vira pedido</td></tr>
+      <tr><td>7</td><td><b>Estrutura de Produto</b> do pai<br><small>Engenharia › Estrutura</small></td><td>Alternativa * · Status · Qtd</td><td>Liberada · qtd do BOM</td><td>Não Construível; quantidade errada</td></tr>
+    </tbody>
+  </table>
+  <p class="pequeno">Além disso, o site: <b>Site › Fabricação › Usar Req. Compra liberada no planejamento</b> ligado (já está em 0001 e 0002). Sem ele, a requisição liberada é apagada na rodada seguinte.</p>
+
+  <h3>O fornecedor primário manda no lead time</h3>
+  <div class="card doc"><span class="t">Documentação IFS · About MRP</span><p>Para peças compradas, o MRP usa o lead time do <b>fornecedor primário</b>, incluindo a matriz da cadeia de suprimentos e o lead time de inspeção. Só usa o lead time do Material de Estoque quando não há fornecedor primário.</p></div>
+  <p>Consequência prática: cadastrar 63 dias no Material de Estoque e 0 no Fornecedor do Material de Compra faz a requisição sair com lead time zero — foi exatamente o que aconteceu na requisição 321 da TSM (passo 225). <b>Os dois cadastros devem ficar iguais</b>, e o do fornecedor é o que vale.</p>
+
+  <h3>Como ler a prévia de lead time</h3>
+  <ol class="passos">
+    <li><b>Lead Time Compra = 1</b>Comprando hoje (24/11), o IFS mostra a peça disponível em 26/11: conta a partir do dia seguinte.</li>
+    <li><b>Teste dos dias úteis</b>Digite 7 sem salvar: se a data for 02/12 são dias corridos; se for 04/12, dias úteis. Volte para o valor certo.</li>
+    <li><b>A prova real</b>A prévia usa o calendário do site. A prova é a requisição: a Data da Última Ordem deve ficar a <i>lead time</i> dias da Data Recebimento Desejada.</li>
+  </ol>
+
+  <h3>Checklist antes de rodar uma peça comprada</h3>
+  <ul class="check">
+    <li>Estrutura do pai <b>Liberada</b> e com alternativa <b>*</b></li>
+    <li>Classificação Tipo Produto preenchida</li>
+    <li>MRP Control ligado</li>
+    <li>Fornecedor primário ativo, com preço e lead time realista</li>
+    <li>Liberação Proposta ≠ <b>Não Liberar</b> · Tipo Fornec Padrão = Requisição</li>
+    <li>Time fence do MS cobrindo a previsão</li>
+    <li>Dados de teste antigos limpos (previsões, requisições, ordens, contagens)</li>
+    <li>Tarefa em Background da última rodada sem Erro</li>
+  </ul>
+</section>
+
+<!-- MÓDULO 04 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Todos os métodos de planejamento e quando usar</li><li>Lote mínimo, máximo e múltiplo</li><li>Lead time: o dado que mais engana</li><li>Estoque × lead time de segurança, com fórmula</li></ul></div>
+  <div class="num">04</div>
+  <div class="bloco"><div class="tag">MÓDULO 04 · FASE A</div><h1>Parâmetros de planejamento</h1><div class="resumo">Dados Planej Mat Estoque: onde se decide quanto e quando o MRP vai pedir.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">04 · MÉTODOS</span>As letras do método de planejamento</h2>
+  <div class="caminho">Gerenc. de Almoxarifado › Material › Dados Planej Mat Estoque</div>
+  <table>
+    <thead><tr><th>Método</th><th>Nome</th><th>Como funciona</th><th class="c">MRP?</th><th>Uso na Tachi-S</th></tr></thead>
+    <tbody>
+      <tr class="destaque"><td>A</td><td>Lote por lote</td><td>Pede exatamente a necessidade do período; aplica mín., máx. e múltiplo</td><td class="c">Sim</td><td>Bancos, fabricados, COPO; obrigatório no MS Nível 1</td></tr>
+      <tr><td>B</td><td>Ponto de pedido</td><td>Pede quando o estoque cai abaixo do ponto; ignora a demanda do MRP</td><td class="c">Não</td><td>Parafusos, porcas</td></tr>
+      <tr><td>C</td><td>Nível de reposição</td><td>Completa até um nível (nível − saldo)</td><td class="c">Não</td><td>Espaço limitado</td></tr>
+      <tr><td>D</td><td>Lote fixo</td><td>Sempre o mesmo lote (mín. = máx. = múltiplo)</td><td class="c">Sim</td><td>Embalagem fixa</td></tr>
+      <tr><td>E / F</td><td>Custo mínimo / balanceamento</td><td>Variações da fórmula de Wilson (custo de pedir × estocar)</td><td class="c">Sim</td><td>Não usar no início</td></tr>
+      <tr class="destaque"><td>G</td><td>Tempo de cobertura</td><td>Junta a demanda de N dias (Tempo Abrang. Ordem) numa proposta; aplica lote</td><td class="c">Sim</td><td>Compradas com release periódico</td></tr>
+      <tr><td>H</td><td>Peça com buffer</td><td>Zonas vermelha/amarela/verde (DDMRP); fluxo líquido</td><td class="c">Sim</td><td>Futuro</td></tr>
+      <tr><td>K / P</td><td>Blow through / fantasma</td><td>Etapa sem estoque (K) ou com estoque usado primeiro (P)</td><td class="c">Passa</td><td>Subconjuntos</td></tr>
+      <tr><td>M</td><td>Célula</td><td>Cria requisição sem explodir componentes</td><td class="c">Sim</td><td>—</td></tr>
+      <tr><td>N</td><td>Demanda do nível seguinte</td><td>Só com pedido real (puxado)</td><td class="c">Não</td><td>—</td></tr>
+      <tr><td>O / T</td><td>Nível 0 / blow through MS</td><td>Família e distribuição da previsão no MS</td><td class="c">MS</td><td>Famílias</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">IFS Cloud – Planning Methods (AboutMRPOrderCodes); About MRP: “o MRP não processa os métodos B, C e N”.</p>
+  <div class="grid2">
+    <div class="card alerta"><span class="t">Peça do MS Nível 1 usa A</span><p>No teste da TSM a latch estava no MS Nível 1: o método G e o Tempo Abrang. Ordem não tiveram efeito. Para juntar 3 semanas, use <b>Tam. Mín. 4.320</b> com <b>múltiplo 1.440</b>.</p></div>
+    <div class="card dica"><span class="t">Comece simples</span><p>Um parceiro experiente da comunidade trabalha só com A, B e G. Desligue a <b>Atualização Auto do Método</b>: ligada, o IFS pode trocar o método sozinho.</p></div>
+  </div>
+
+  <h3>Lote: mínimo, máximo e múltiplo</h3>
+  <table>
+    <thead><tr><th>Campo</th><th>Efeito</th><th>Armadilha vista nos testes</th></tr></thead>
+    <tbody>
+      <tr><td>Tamanho Mín Lote</td><td>Proposta nunca menor que isso</td><td>Airbag com mín. 3.600 → compra de 3.600 para uma falta de 1.185 (passo 87)</td></tr>
+      <tr><td>Tamanho Múltiplo</td><td>Arredonda para cima (caixa, SNP)</td><td>Deve ser o SNP: 114L = 8, 122L = 10, 224L = 4</td></tr>
+      <tr><td>Tam Máx Lote</td><td>Quebra a proposta em várias</td><td>Máx. 176 quebrou um dia de 184 em 176 + 8. Use 0 (sem limite)</td></tr>
+      <tr><td>Lote baixo em fabricado</td><td>Muitas requisições pequenas</td><td>Banco e encosto com lote 5: dezenas de requisições de 5 un</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="k">04 · TEMPO</span>Lead time: o dado que mais engana</h2>
+  <table>
+    <thead><tr><th>Sintoma</th><th>Causa provável</th><th>O que fazer</th></tr></thead>
+    <tbody>
+      <tr><td>Nunca falta material, mas há muita mensagem de atraso</td><td>Lead time maior que o real, ou estoque de segurança grande escondendo o problema</td><td>Revisar com dados reais de entrega</td></tr>
+      <tr><td>Requisições somem e reaparecem toda noite</td><td>Ninguém age sobre elas (o MRP recomeça do zero)</td><td>Tratar as mensagens; liberar o que é firme</td></tr>
+      <tr><td>Requisição com data de pedido no passado</td><td>Demanda nova dentro do lead time</td><td>Negociar prazo; <b>não</b> encurtar o lead time no cadastro</td></tr>
+      <tr><td>Lead time zero</td><td>MRP acha que tudo pode chegar hoje; estoque de segurança calculado dá zero</td><td>Nunca deixar 0</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">IFS Community – Purchase Requisitions in the past clean up; Procurement MRP supplier lead time.</p>
+
+  <h3>De onde vem cada lead time, e em que calendário</h3>
+  <table>
+    <thead><tr><th>Trecho</th><th>Onde se cadastra</th><th>Contado em</th></tr></thead>
+    <tbody>
+      <tr><td>Lead time do fornecedor</td><td>Fornecedor do Material de Compra</td><td>Calendário do fornecedor; sem ele, <b>dias corridos</b></td></tr>
+      <tr><td>Transporte externo</td><td>Matriz da Cadeia de Suprimentos, por Ship Via</td><td>Calendário do transporte; sem ele, dias corridos</td></tr>
+      <tr><td>Transporte interno e inspeção</td><td>Matriz · Fornecedor do Material de Compra</td><td>Calendário de distribuição (dias úteis)</td></tr>
+      <tr><td>Lead Time Segurança</td><td>Dados Planej Mat Estoque</td><td>Calendário de distribuição; antecipa a chegada</td></tr>
+      <tr><td>Sem fornecedor primário</td><td>Lead Time Compra do Material de Estoque</td><td>Calendário de distribuição</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">IFS Cloud – About MRP; About Lead Time; Calculate Purchase Lead Time.</p>
+
+  <h3>Estoque de segurança × lead time de segurança</h3>
+  <table>
+    <thead><tr><th></th><th>Estoque de Segurança</th><th>Lead Time de Segurança</th></tr></thead>
+    <tbody>
+      <tr><td><b>Protege contra</b></td><td>Variação da quantidade (consumo maior, refugo)</td><td>Variação do tempo (navio, porto, desembaraço)</td></tr>
+      <tr><td><b>Como age</b></td><td>Mantém um saldo mínimo</td><td>Pede para chegar X dias antes</td></tr>
+      <tr><td><b>Efeito</b></td><td>Capital parado o tempo todo</td><td>Estoque sobe só perto do uso</td></tr>
+      <tr><td><b>Não vale para</b></td><td>—</td><td>Métodos B, C, K, P, O, T e H</td></tr>
+      <tr><td><b>No importado</b></td><td>Pequeno: variação da demanda</td><td>Principal: atraso típico do transporte</td></tr>
+    </tbody>
+  </table>
+
+  <div class="formula">Estoque de segurança = fator × desvio padrão da demanda por período × √ lead time (em períodos)<small>Fator pelo nível de serviço: 90% = 1,282 · 95% = 1,645 · 98% = 2,054 · 99% = 2,326 (NORMSINV no Excel). É a fórmula que o IFS usa ao calcular dados de planejamento. Lead time zero → estoque de segurança zero.</small></div>
+  <p><b>Exemplo:</b> 95%, desvio semanal 300 un, lead time total 12 semanas: 1,645 × 300 × 3,46 ≈ 1.709 → múltiplo de 240 = <b>1.920 un</b>.</p>
+
+  <div class="card info"><span class="t">Fazer o MRP repor o estoque de segurança a tempo</span>
+    <p>Por padrão o MRP trata o estoque de segurança como “zero ajustado” e coloca a reposição quando o saldo cruza o estoque de segurança + lead time — muitas vezes tarde. Para repor já:</p>
+    <ul><li>Na peça: ligar <b>Considerar Lead Time para Estoque de Segurança</b> (Material de Estoque › Manufatura);</li>
+    <li>No Executar MRP: ligar <b>Planejar recebimento do estoque de segurança considerando a data de execução do MRP</b>.</li>
+    <li>Se a requisição sair com data desejada igual à data do MRP, confira o lead time da peça: com 0 o efeito não acontece.</li></ul></div>
+  <p class="fonte">IFS Community – Why does MRP safety stock replenishment run late; “Consider lead time for Safety Stock” functionality.</p>
+
+  <h3>Parâmetros recomendados por tipo de peça</h3>
+  <table>
+    <thead><tr><th>Campo</th><th>Nacional diário (COPO)</th><th>Importado (TSM, airbag)</th><th>Fabricado (banco, encosto)</th></tr></thead>
+    <tbody>
+      <tr><td>Método</td><td>A</td><td>G (ou A se estiver no MS Nível 1)</td><td>A</td></tr>
+      <tr><td>Tempo Abrang. Ordem</td><td>—</td><td>Ciclo de embarque (15 ou 30 dias)</td><td>—</td></tr>
+      <tr><td>Mín. / Múltiplo</td><td>SNP / SNP</td><td>Contêiner ou embalagem / caixa</td><td>Lote de produção / rack</td></tr>
+      <tr><td>Máx.</td><td>0</td><td>Capacidade do contêiner (opcional)</td><td>0</td></tr>
+      <tr><td>Lead Time Segurança</td><td>1 dia</td><td>Atraso típico do transporte</td><td>0</td></tr>
+      <tr><td>Estoque de segurança</td><td>0 no teste 1; depois ≈ ½ dia</td><td>Pela fórmula</td><td>0</td></tr>
+      <tr><td>Liberação Proposta · Tipo Fornec</td><td colspan="3">Liberação · Requisição (ou Programação, com contrato de cronograma ativo)</td></tr>
+      <tr><td>Atualização Auto do Método</td><td colspan="3">Desligada</td></tr>
+    </tbody>
+  </table>
+  <p class="pequeno">Estoque de segurança cronometrado (aba própria nos Dados Planej): permite um valor diferente por período, ex.: 0 de 18/12 a 10/01 nas férias coletivas.</p>
+</section>

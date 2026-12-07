@@ -1,0 +1,356 @@
+<!-- MÓDULO 05 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Cadastrar o banco no MS Nível 1</li><li>Lançar a demanda do EDI na previsão</li><li>Time fences: DTF e PTF sem mistério</li><li>Criar Req. S/P, Gerar MS Fixa e Rolagem</li></ul></div>
+  <div class="num">05</div>
+  <div class="bloco"><div class="tag">MÓDULO 05 · FASE B</div><h1>Programação Mestre (MS Nível 1)</h1><div class="resumo">O plano do banco é a origem de toda a demanda dos componentes. PTF errado = requisição na data errada.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">05 · CONCEITO</span>O que a Programação Mestre faz</h2>
+  <p>O MS Nível 1 planeja a demanda dos produtos finais (bancos) e gera requisições de fabricação, requisições de compra, programações de fornecedor ou ordens de distribuição. Peças fabricadas usam o calendário de manufatura do site; compradas, o calendário de distribuição.</p>
+  <div class="card alerta"><span class="t">Regra que surpreende</span><p>O MRP decompõe apenas subconjuntos e componentes. <b>Peça cadastrada no MS Nível 1 não recebe fornecimento do MRP</b> (a menos que esteja configurada com <i>Criar pelo MRP</i>). A requisição dela sai do cálculo do MS. Foi por isso que a latch da TSM rodou no MRP em 2 segundos e não gerou nada (passo 213).</p></div>
+  <p class="fonte">IFS Cloud – Master Production Schedule Level 1 (25R1).</p>
+
+  <h3>Passo a passo: cadastrar o banco</h3>
+  <div class="caminho">Planej. da Cadeia de Fornecimento › Programação Mestre › Nível 1 › Material Nível 1 de Programação Mestre</div>
+  <ol class="passos">
+    <li><b>Clique em + e informe Material e Site</b>001A1D51500000 · 0002 – SJP. O material precisa existir como Material de Estoque <i>naquele site</i>; com o site errado a lista vem vazia.</li>
+    <li><b>Preencha os campos em rosa (obrigatórios)</b>Time Fence Demanda e Time Fence Planejamento.</li>
+    <li><b>Mantenha os padrões</b>Previsão por = Material; Criar Req. S/P; Ativo, Flag Rolagem e Gerar MS Fixa ligados. Consumo Previsto: Reduzir, 30, 100, 999.</li>
+    <li><b>Salve e confira o cenário</b>Em Detalhe do Cenário aparece 1 – Tabela de Planejamento para MRP e CRP, com as datas de DTF e PTF calculadas.</li>
+  </ol>
+
+  <h3>Time fences: as duas fronteiras do plano</h3>
+  <div class="linha-tempo"><div><b>Hoje</b>execução</div><div><b>até o DTF</b>só pedido real conta; plano congelado</div><div><b>DTF → PTF</b>propostas viram <u>Fixas</u> e geram requisição</div><div><b>depois do PTF</b>propostas <u>variáveis</u>, refeitas a cada rodada</div></div>
+  <table>
+    <thead><tr><th>Campo</th><th>Inglês</th><th>Na prática</th></tr></thead>
+    <tbody>
+      <tr><td>Time Fence Demanda (DTF)</td><td>Demand Time Fence</td><td>Até essa data, só a demanda real conta; a previsão é ignorada. Nos testes: 0.</td></tr>
+      <tr><td>Time Fence Planejamento (PTF)</td><td>Planning Time Fence</td><td>Até essa data o planejador manda; o MS não cria proposta nova ali dentro. Contado em <b>dias úteis</b> do calendário do site.</td></tr>
+      <tr><td>Gerar MS Fixa</td><td>Gen Fixed MS</td><td>Quando a proposta entra no PTF, vira Fixa automaticamente.</td></tr>
+      <tr><td>Flag Rolagem</td><td>Rolling</td><td>Leva a sobra ou a falta para a 1ª proposta depois do PTF.</td></tr>
+    </tbody>
+  </table>
+  <div class="card doc"><span class="t">O que o MRP recebe do MS (documentação)</span><p>Dentro do DTF, só ordens de fabricação existentes geram demanda. Entre DTF e PTF, o MRP recebe o MS fixo. Fora do PTF, recebe o MS fixo e o variável.</p></div>
+
+  <h3>As quatro opções de Criar Req. S/P</h3>
+  <table>
+    <thead><tr><th>Opção</th><th>Comportamento</th><th>Quando usar</th></tr></thead>
+    <tbody>
+      <tr class="destaque"><td>Criar Req. S/P</td><td>Só recebimentos fixos dentro do PTF geram requisição</td><td>Padrão; o do nosso teste</td></tr>
+      <tr><td>Criar Req. S/P Horizonte Inteiro</td><td>Todas as propostas geram requisição; só as do PTF ficam fixas</td><td>Cronograma de fornecedor (DTF e PTF = 0)</td></tr>
+      <tr><td>Não Criar Req. S/P</td><td>MS não gera nada; previsão ainda puxa os componentes</td><td>Banco planejado à mão</td></tr>
+      <tr><td>Criar S/P pelo MRP</td><td>MRP cria o fornecimento do banco pela demanda real</td><td>Casos especiais</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">IFS Community – Master Scheduling 1 Parameters Explained; IFS Cloud – MS Level 1.</p>
+</section>
+
+<section>
+  <h2><span class="k">05 · DEMANDA</span>Lançar a previsão e escolher o PTF</h2>
+  <div class="caminho">Programação Mestre › Nível 1 › Programação Mestre por Material</div>
+  <ol class="passos">
+    <li><b>Filtre o material</b>A lista mostra site, PNG * e Conjunto MS 1 — útil quando o material existe em mais de um site.</li>
+    <li><b>Limpe previsões antigas</b>Marque as linhas de teste e clique na lixeira (“Registros excluídos”). Em produção só exclua para substituir a previsão inteira.</li>
+    <li><b>Lance a demanda em Previsão 1</b>Uma linha por dia a partir da semana corrente, copiando da aba EDI AJUSTADO; depois do horizonte do EDI, uma linha por mês.</li>
+    <li><b>Salve e confira</b>Colunas Dentro do DTF/PTF preenchidas; Previsão 1 toda Não Consumida; Prog. de Produção Mestre = 0 até rodar o MS.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Coluna da grade</th><th>Significado</th></tr></thead>
+    <tbody>
+      <tr><td>Previsão 0 / Previsão 1</td><td>Vinda da família (nível 0) / digitada para o material — é onde se lança</td></tr>
+      <tr><td>Consumida / Não Consumida</td><td>Quanto da previsão já foi coberto por pedidos reais</td></tr>
+      <tr><td>Prog. de Produção Mestre</td><td>O plano gerado quando o MS é executado</td></tr>
+      <tr><td>Proposto / Fixo</td><td>Situação da linha do plano (Fixo não é apagado pelo MS)</td></tr>
+      <tr><td>Saldo Projetado</td><td>Estoque projetado depois da linha</td></tr>
+    </tbody>
+  </table>
+  <div class="card dica"><span class="t">Dica de tela</span><p>Engrenagem › Exibição de Tabela: suba as colunas Programação de Produção Mestre e Proposto para perto da previsão. Vale só para o seu usuário.</p></div>
+
+  <h3>Como escolher o PTF: a lição do teste da TSM</h3>
+  <table>
+    <thead><tr><th class="c">PTF</th><th>O que o MS fez com a latch RH</th><th>Requisição</th><th class="c">Serve?</th></tr></thead>
+    <tbody>
+      <tr><td class="c">180</td><td>Juntou toda a falta numa linha de 7.200 em 05/08/2027</td><td>Data errada</td><td class="c">Não</td></tr>
+      <tr><td class="c">90</td><td>Rolou a falta para 01/04 (17.280) e gerou E515</td><td>Data errada</td><td class="c">Não</td></tr>
+      <tr><td class="c">0</td><td>Propôs semana a semana nas datas certas</td><td>Nasce atrasada</td><td class="c">Não</td></tr>
+      <tr class="destaque"><td class="c">45</td><td>Propõe na data da falta e fixa ~63 dias antes</td><td>Na semana de pedir</td><td class="c">Sim</td></tr>
+    </tbody>
+  </table>
+  <div class="formula">PTF ≈ lead time do componente crítico, em dias úteis<small>TSM: 63 dias corridos ≈ 45 úteis. Dentro do PTF manda o planejador: falta ali é falta real (trânsito, aéreo ou remanejar). Para os bancos de SJP o raciocínio é o mesmo: o PTF precisa cobrir o lead time dos componentes críticos.</small></div>
+  <div class="grid2">
+    <div class="card alerta"><span class="t">Erro de calendário</span><p>“O time fence Planning não pode ser maior…”: o PTF em dias úteis passou do fim do calendário do site. Estender a Data Final em <b>Calend. Horário Trabalho › Calendário</b> e clicar em <b>Gerar Calendário</b> (status ChangesPending → Gerado).</p></div>
+    <div class="card info"><span class="t">Recebimento Fixo fica</span><p>O MS não apaga linha Fixa. Antes de testar outro PTF, exclua as linhas fixas do teste anterior — senão elas distorcem o resultado.</p></div>
+  </div>
+</section>
+
+<!-- MÓDULO 06 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>A sequência correta da rodada</li><li>MRP para componentes × Executar em Site</li><li>MRP seletivo, faixa de níveis e agendamento</li><li>A Tarefa em Background como prova</li></ul></div>
+  <div class="num">06</div>
+  <div class="bloco"><div class="tag">MÓDULO 06 · FASE C</div><h1>Rodar o MS e o MRP</h1><div class="resumo">Clicar em Finalizar só coloca o MRP na fila. A prova de que rodou está na Tarefa em Background.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">06 · A RODADA</span>Seis passos, sempre nesta ordem</h2>
+  <div class="fluxo"><div>Executar MS<span>um material por banco</span></div><div>Conferir o MS<span>Fixo dentro do PTF</span></div><div>MRP<span>componentes ou site</span></div><div>Tarefa<span>Pronto, sem Erro</span></div><div>Requisições<span>por material</span></div><div>Saldo<span>nunca negativo</span></div></div>
+
+  <h3>1. Executar o MS do banco</h3>
+  <div class="caminho">Programação Mestre por Material › Executar MS – Um Material</div>
+  <p>Janela <i>Calcular Programação Mestre de Nível 1 para um Único Material</i>: Site, Material e Cenário já vêm preenchidos. Data de Execução = hoje; Execução integrada com CRP desligada; OK. Resultado esperado: Suprimento Total e Prog. de Produção Mestre preenchidos; linhas dentro do PTF como <b>Fixo</b>; requisições de fabricação com origem <b>Progr. Mestre</b>.</p>
+  <div class="card alerta"><span class="t">Por que nenhuma requisição foi gerada? (passo 50)</span><p>No vídeo o PTF estava em 0: as linhas ficaram fora do PTF, como Proposto, e não viraram requisição. Com PTF 180 as linhas passaram a Fixo e saíram 4 requisições (2 · 2.665 · 2.013 · 1.348).</p></div>
+
+  <h3>2. Rodar o MRP</h3>
+  <table>
+    <thead><tr><th>Comando</th><th>Onde</th><th>Alcance</th></tr></thead>
+    <tbody>
+      <tr><td><b>Executar MRP para Componentes</b></td><td>Programação Mestre por Material</td><td>Só a estrutura daquele material (explode o plano do banco)</td></tr>
+      <tr><td><b>Executar em Site – MRP</b></td><td>Planej. Requisitos de Material › Cálculo</td><td>Site inteiro (Seleção em branco) ou MRP Seletivo</td></tr>
+      <tr><td><b>Executar MRP para Material</b></td><td>De Cima para Baixo</td><td>Uma peça e seus níveis abaixo</td></tr>
+    </tbody>
+  </table>
+  <h4>Parâmetros do Executar em Site – MRP</h4>
+  <ul class="check">
+    <li><b>Site</b>: o assistente abre com 0001 – Resende. Troque para 0002 quando for SJP.</li>
+    <li><b>Data de Execução</b> = hoje · <b>Parar MRP com Erro</b> ligado · <b>Mensagem para Demanda Dependente</b> ligado</li>
+    <li><b>Receb. Estq. Segurança considerando Data Exec. MRP</b>: ligar para peças com estoque de segurança</li>
+    <li><b>Seleção</b>: Nº do Material, Planejador ou <b>Código de Nível Baixo</b> (sintaxe <b>0..2</b>, com dois pontos)</li>
+    <li><b>Opção de Início</b>: Iniciar agora ou Programação (Diário, Semanal, Intervalo… — Intervalo não aceita 00:00)</li>
+  </ul>
+
+  <h3>3. Conferir a Tarefa em Background</h3>
+  <div class="caminho">Gerenciador de Solução › Processamento em Segundo Plano › Tarefas em Background</div>
+  <p>Procure <i>Planejamento das Necessidades de Material</i> (ou <i>…Seletivo</i>). Status <b>Contabilizado → Pronto</b> e Info Progresso <b>MRP Concluído</b>. Se <b>Erro</b>: selecione e clique em <b>Exibir Detalhes</b> — é o único lugar onde aparece, por exemplo, o PRODTYPENULL. O campo <b>Argumentos</b> mostra site, data e material usados: confira se rodou o que você queria.</p>
+
+  <h3>MRP seletivo e por faixa de nível</h3>
+  <div class="grid2">
+    <div class="card doc"><span class="t">Documentação</span><p>O MRP seletivo recalcula as peças escolhidas e seus níveis de baixo. “Rodar um MRP de site completo e depois um seletivo para um subconjunto é a abordagem mais segura.” Rodou só alguns itens? No fim, rode o site completo.</p></div>
+    <div class="card dica"><span class="t">Técnica da comunidade</span><p>Rodar <b>0..2</b> (banco, encosto, airbag), deixar os planejadores tratarem as mensagens dos fabricados, depois rodar <b>3..10</b> ou o site. Os compradores pegam um plano mais limpo, sem Ordens Atrasadas falsas.</p></div>
+  </div>
+
+  <h3>Seis regras do MRP que pegam de surpresa</h3>
+  <table>
+    <thead><tr><th>#</th><th>Regra</th><th>Consequência</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Recomeça do zero</b>: apaga propostas não liberadas e mensagens da rodada anterior</td><td>Requisição Planejada não é compromisso; liberada só fica com o parâmetro do site ligado</td></tr>
+      <tr><td>2</td><td><b>Só com MRP Control</b></td><td>Sem ele a peça é ignorada sem aviso</td></tr>
+      <tr><td>3</td><td><b>Métodos B, C e N</b> não passam pelo MRP</td><td>Peça B não reage ao plano do banco</td></tr>
+      <tr><td>4</td><td><b>Peça do MS Nível 1</b> não recebe fornecimento do MRP</td><td>A requisição sai do MS</td></tr>
+      <tr><td>5</td><td><b>Horizonte</b> vazio = tudo; nunca menor que o lead time acumulado</td><td>Demanda além do horizonte é ignorada</td></tr>
+      <tr><td>6</td><td><b>Seletivo</b> não substitui o completo</td><td>Rodar o site completo no fim</td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">IFS Cloud – Perform Site MRP; About MRP.</p>
+</section>
+
+<!-- MÓDULO 07 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Todas as mensagens e a ordem de prioridade</li><li>Follow Up e Ação para Ordem</li><li>De Cima para Baixo e De Baixo para Cima</li><li>Onde ver cada data: ruptura, saída, chegada</li></ul></div>
+  <div class="num">07</div>
+  <div class="bloco"><div class="tag">MÓDULO 07 · FASE D</div><h1>Ler o resultado</h1><div class="resumo">O MRP fala por mensagens. Quem lê na ordem certa trata 20 mensagens no lugar de 2.000.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">07 · MENSAGENS</span>Proposta de Ação MRP: nome na tela × guia</h2>
+  <div class="caminho">Planej. Requisitos de Material › Proposta de Ação MRP por Planejador</div>
+  <table>
+    <thead><tr><th>Nome na tela</th><th>Guia (inglês)</th><th>Em uma frase</th></tr></thead>
+    <tbody>
+      <tr><td>Ordens Atrasadas</td><td>Late Order</td><td>Antecipar a ordem</td></tr>
+      <tr><td>Ordens Adiantadas</td><td>Early Order</td><td>Adiar a ordem</td></tr>
+      <tr><td>Remover Ordem</td><td>Remove Order</td><td>Cancelar a ordem</td></tr>
+      <tr><td>Ordens Necessárias</td><td>Need Orders</td><td>Revisar e liberar a proposta</td></tr>
+      <tr><td>Estoque Negativo Projetado</td><td>Negative Projected Onhand</td><td>Faltará material numa data futura</td></tr>
+      <tr><td>Qtd. Disponível em Estoque &lt; Demandas</td><td>Available Qty In Stock &lt; Demands</td><td>Estoque não cobre a demanda</td></tr>
+      <tr><td>Disponível &lt; Estoque Seguro</td><td>Available &lt; Safe Stock</td><td>Abaixo do estoque de segurança</td></tr>
+      <tr><td>Disponível Cobre · Ordens Excedentes</td><td>Available Covers · Excess of Orders</td><td>Há ordens além do necessário</td></tr>
+      <tr><td>Demanda está Vencida</td><td>Demand is Past Due</td><td>Demanda com data no passado</td></tr>
+      <tr><td>Fornecimento está Atrasado</td><td>Supply is Past Due</td><td>Ordem já atrasada de verdade</td></tr>
+      <tr><td>Fornecimento de Plano Atrasado · Data Inicial Plano Atrasada</td><td>Plan Supply / Start Date Past Due</td><td>Proposta que já devia ter começado</td></tr>
+      <tr><td>Não Existe Demanda · Não Existe Uma Revisão</td><td>No Demand · No Revision Exists</td><td>Informativo · revisar estrutura</td></tr>
+      <tr><td>Não Construível · Sem Alternativa</td><td>Not Buildable</td><td>Estrutura não liberada</td></tr>
+      <tr><td>Informação de Compra Incorreta</td><td>Bad Purchase Info</td><td>Sem dados de compra: requisição não gerada</td></tr>
+      <tr><td>Tempo de Cobertura 0</td><td>Order Cover Time is 0</td><td>Método G sem tempo: virou lote por lote</td></tr>
+      <tr><td>E515 (no MS)</td><td>Projected Available Negative</td><td>Saldo projetado negativo no plano mestre</td></tr>
+    </tbody>
+  </table>
+
+  <h3>A ordem de prioridade do especialista IFS</h3>
+  <table>
+    <thead><tr><th>#</th><th>Mensagem</th><th>A pergunta a fazer</th><th>Grupo</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Ordens Atrasadas</td><td>Possível falta. Agir já.</td><td class="c"><span class="chip r">A</span></td></tr>
+      <tr><td>2</td><td>Estoque Negativo Projetado</td><td>Anda junto com a anterior.</td><td class="c"><span class="chip r">A</span></td></tr>
+      <tr><td>3</td><td>Ordens Adiantadas</td><td>Muitos dias adiantada e fábrica carregada? Adiar.</td><td class="c"><span class="chip">B</span></td></tr>
+      <tr><td>4</td><td>Remover Ordem</td><td>Remover ajuda os níveis de baixo com atraso?</td><td class="c"><span class="chip">B</span></td></tr>
+      <tr><td>5</td><td>Fornecimento está Atrasado</td><td>A ordem aberta vai chegar? Nova data?</td><td class="c"><span class="chip">C</span></td></tr>
+      <tr><td>6–7</td><td>Fornecimento/Data Inicial Plano Atrasada</td><td>Uma demanda grande gerou um plano irreal?</td><td class="c"><span class="chip">C</span></td></tr>
+      <tr><td>8</td><td>Demanda está Vencida</td><td>Por que há demanda no passado?</td><td class="c"><span class="chip">C</span></td></tr>
+    </tbody>
+  </table>
+  <p class="fonte">IFS Community – MRP Action proposals and hierarchy (2022). Grupos A/B/C: sugestão para a rotina do PCM.</p>
+  <div class="grid3">
+    <div class="card ok"><span class="t">Toda manhã</span><p>Grupo A.</p></div>
+    <div class="card ok"><span class="t">Dia do release</span><p>Grupos A e B.</p></div>
+    <div class="card ok"><span class="t">Semanal</span><p>Grupo C e mensagens de cadastro.</p></div>
+  </div>
+  <p>Monte um <b>Filtro de Mensagem MRP</b> salvo por grupo (+ › Filtro, Descrição, Valores de Filtro: Mensagem MRP, Fornecedor, Planejador). A tela <i>Filtro de Mensagem MRP por Pessoa</i> guarda os filtros de cada usuário.</p>
+</section>
+
+<section>
+  <h2><span class="k">07 · AGIR</span>Follow Up, Ação para Ordem e a análise pela estrutura</h2>
+  <h3>Follow Up: da mensagem para a tela certa</h3>
+  <p>Selecione uma linha › botão direito › <b>Follow Up</b>: o IFS abre a tela ligada à mensagem, já filtrada.</p>
+  <table>
+    <thead><tr><th>Mensagem</th><th>Follow Up abre</th><th>Ação típica</th></tr></thead>
+    <tbody>
+      <tr><td>Ordens Necessárias · Excedentes</td><td>Linhas da Requisição de Compra (Planejadas) — ou linhas do cronograma, se o tipo for Programação</td><td>Revisar e liberar</td></tr>
+      <tr><td>Atrasadas · Adiantadas · Remover · Fornec. atrasado</td><td>Pedido de compra ou ordem de fabricação da mensagem</td><td>Reagendar ou cancelar</td></tr>
+      <tr><td>Ordem &lt; Lote Mín · &gt; Máx · Não Múltipla</td><td>Pedido / Material de Estoque</td><td>Ajustar lote</td></tr>
+      <tr><td>Tempo de Cobertura 0 · Fator de Sucata</td><td>Material de Estoque</td><td>Corrigir Dados Planej</td></tr>
+      <tr><td>Não Construível · Sem Alternativa</td><td>Estrutura do Produto</td><td>Liberar a estrutura</td></tr>
+      <tr><td>Informação de Compra Incorreta</td><td>Material de Compra</td><td>Fornecedor e lead time</td></tr>
+      <tr><td>Vencida · &lt; Estq Seguro · Cobre · Negativo · Qtd &lt; Demandas</td><td><b>Sem Follow Up</b></td><td>Analisar em Disponibilidade e Cima/Baixo</td></tr>
+    </tbody>
+  </table>
+  <div class="card info"><span class="t">Ação para Ordem</span><p>Na Proposta de Ação, selecione a mensagem (ex.: Ordens Adiantadas) › <b>Ação para Ordem</b>: informe Data de Recebimento Planejada e Entrega Planejada e registre o motivo em <b>Nota Ação</b> (ex.: “revisado”). O PCM reagenda a linha do pedido sem sair da tela; a nota fica na ordem enquanto ela estiver aberta.</p></div>
+
+  <h3>De Cima para Baixo e De Baixo para Cima (pegging)</h3>
+  <div class="grid2">
+    <div class="card info"><span class="t">De Cima para Baixo</span><p>Parte do pai e mostra a estrutura, o método, o projetado e a <b>Data Exec. MRP</b>. Abas: Requerimentos Brutos, Recebimentos e Entregas, Propostas de Ação, Fornecimento Vinculado. Se a data de execução for antiga, o pai não foi recalculado.</p></div>
+    <div class="card info"><span class="t">De Baixo para Cima</span><p>Parte do componente e mostra <b>de onde vem a demanda</b>: quais ordens e pedidos do pai. Foi assim que se descobriu que a “demanda real de 2” vinha dos pedidos de teste *1006 e *1007.</p></div>
+  </div>
+
+  <h3>Planejamento de Disponibilidade e as datas da proposta</h3>
+  <p>Mostra estoque, trânsito e disponível, e o <b>projetado dia a dia</b>. Aba Planejamento Compras com filtro Tipo = ordem% mostra só os pedidos. A requisição Planejada já entra como fornecimento.</p>
+  <table>
+    <thead><tr><th>Dúvida</th><th>Coluna na Proposta de Ação</th><th>Equivale no pedido</th></tr></thead>
+    <tbody>
+      <tr><td>Quando pedir</td><td>Data Inicial Ordem / Data da Última Ordem</td><td>—</td></tr>
+      <tr><td>Saída do fornecedor</td><td>Data de Entrega da OC da MRP Proposta</td><td>Entrega Planejada</td></tr>
+      <tr><td>Chegada na fábrica</td><td>Data de Chegada da OC da MRP Proposta</td><td>Chegada Planejada</td></tr>
+      <tr><td>Disponível no estoque</td><td>Data de Recebimento da OC da MRP Proposta</td><td>Recebimento Planejada</td></tr>
+      <tr><td>Ruptura</td><td>Data Negativa Estq</td><td>1ª data com projetado negativo</td></tr>
+    </tbody>
+  </table>
+  <div class="card dica"><span class="t">Não se assuste com o volume</span><p>Um cliente relatou 37.500 mensagens numa rodada semanal, a maioria “Não Existe Demanda” (22.891). Peças sem uso: status <b>Demandas Não Permitidas</b>. Filtre por tipo de peça, faixa de nível e prioridade — e trate “Não Construível”, que sempre tem causa.</p></div>
+  <div class="card info"><span class="t">Trate de cima para baixo</span><p>Primeiro os planejadores de produção tratam os fabricados; roda-se o MRP de novo; só então os compradores tratam as compradas. Uma ordem de fabricação desnecessária lá em cima gera Ordens Atrasadas falsas nos componentes. Use a coluna <b>Código de Nível Baixo</b> (banco = 0, encosto = 1, airbag = 2).</p></div>
+</section>
+
+<!-- MÓDULO 08 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Árvore de diagnóstico: a requisição não sai</li><li>Os erros reais e as correções</li><li>O ciclo de ajuste do consultor</li></ul></div>
+  <div class="num">08</div>
+  <div class="bloco"><div class="tag">MÓDULO 08 · DIAGNÓSTICO</div><h1>Quando a compra não sai certa</h1><div class="resumo">É aqui que o analista vira especialista: achar a causa no cadastro, corrigir uma coisa e rodar de novo.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">08 · ÁRVORE DE CAUSAS</span>Rodei o MRP e a requisição não saiu</h2>
+  <p>Siga as perguntas na ordem. Cada uma tem a tela onde se confirma e a correção.</p>
+  <table>
+    <thead><tr><th>#</th><th>Pergunta</th><th>Onde ver</th><th>Se a resposta for “não”</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>A tarefa terminou como <b>Pronto</b>, sem Erro?</td><td>Tarefas em Background › Exibir Detalhes</td><td>Ler o erro (ex.: PRODTYPENULL → Classificação Tipo Produto)</td></tr>
+      <tr><td>2</td><td>A rodada foi do <b>site e material certos</b>?</td><td>Campo Argumentos da tarefa</td><td>Rodar de novo com site 0001/0002 correto</td></tr>
+      <tr><td>3</td><td>A peça está no <b>MS Nível 1</b>?</td><td>Material Nível 1 de Programação Mestre</td><td>Se está, a requisição sai do <b>MS</b>, não do MRP</td></tr>
+      <tr><td>4</td><td>A peça tem <b>MRP Control</b> e método processado (não B/C/N)?</td><td>Material de Estoque › Manufatura · Dados Planej</td><td>Ligar / trocar método</td></tr>
+      <tr><td>5</td><td>A peça <b>aparece</b> em Materiais MRP com Data Exec. de hoje?</td><td>Materiais MRP · De Cima para Baixo</td><td>Se não: estrutura ou nível; rodar Lead Time Acumulado</td></tr>
+      <tr><td>6</td><td>Existe <b>necessidade bruta</b>?</td><td>De Baixo para Cima › Requerimentos Brutos</td><td>MS do pai sem linhas Fixas (PTF), estrutura do pai não Liberada</td></tr>
+      <tr><td>7</td><td>O <b>projetado fica negativo</b>?</td><td>Planejamento de Disponibilidade</td><td>Estoque, trânsito ou pedido aberto cobrem: não há falta</td></tr>
+      <tr><td>8</td><td><b>Liberação Proposta</b> ≠ Não Liberar?</td><td>Dados Planej Mat Estoque</td><td>Trocar para Liberação: com Não Liberar o MRP calcula mas não cria</td></tr>
+      <tr><td>9</td><td><b>Tipo Fornec Padrão</b> = Requisição?</td><td>Dados Planej Mat Estoque</td><td>Programação sem contrato ativo não gera nada</td></tr>
+      <tr><td>10</td><td>Há <b>fornecedor primário</b> e dados de compra?</td><td>Fornecedor do Material de Compra</td><td>Mensagem Bad Purchase Info: cadastrar</td></tr>
+      <tr><td>11</td><td>Você está <b>filtrando certo</b>?</td><td>Linhas Requisição Compra</td><td>Requisição do MS vem com Requisitante = <b>MS</b>; filtre pelo material</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Os erros reais dos testes e a correção de cada um</h3>
+  <table>
+    <thead><tr><th>Sintoma</th><th>Causa</th><th>Correção</th><th>Passo</th></tr></thead>
+    <tbody>
+      <tr><td>Tarefa com Erro “ORA-20110 PRODTYPENULL”</td><td>Classificação Tipo Produto vazia</td><td>Atributos Específicos do Brasil = Matéria-prima</td><td>84, 89</td></tr>
+      <tr><td>Calcula a falta, Fornec continua 0</td><td>Liberação Proposta = Não Liberar</td><td>Trocar para Liberação</td><td>91, 93</td></tr>
+      <tr><td>“Não é possível definir Criar Req. S/P…”</td><td>Peça com Não Liberar no MS</td><td>Liberar no Material de Estoque e salvar o MS de novo</td><td>212</td></tr>
+      <tr><td>MS gera plano mas nenhuma requisição</td><td>Linhas fora do PTF (PTF = 0)</td><td>PTF que cubra a previsão (180 nos bancos SJP)</td><td>50, 53</td></tr>
+      <tr><td>“Time fence Planning não pode ser maior…”</td><td>Calendário do site termina antes</td><td>Estender e Gerar o calendário</td><td>214–216</td></tr>
+      <tr><td>Fornecedor “Sem correspondências” na requisição</td><td>Fornecedor não ligado ao material</td><td>Fornecedor do Material de Compra</td><td>13–15</td></tr>
+      <tr><td>Compra de 3.600 para falta de 1.185</td><td>Tamanho Mín. Lote 3.600</td><td>Lote negociado real (teste: 360)</td><td>87, 106</td></tr>
+      <tr><td>Data da Última Ordem em julho para receber em novembro</td><td>Lead time de 75 dias irreal para a COPO</td><td>Lead time real (1 dia)</td><td>108</td></tr>
+      <tr><td>Última Ordem = Data Desejada</td><td>Lead time 0 no fornecedor</td><td>Lead time de entrega no Fornecedor do Material de Compra</td><td>225</td></tr>
+      <tr><td>Requisição liberada sumiu na rodada seguinte</td><td>Usar Req. Compra liberada desligado</td><td>Site › Fabricação: ligar</td><td>24</td></tr>
+      <tr><td>Demanda Vencida de 1.000/500/600/800</td><td>Previsões e ordens de teste antigas</td><td>Limpar antes de rodar</td><td>64, 69</td></tr>
+      <tr><td>Itens da TSM caem em pedidos separados</td><td>Comprador “*”, moeda ou site diferentes</td><td>Igualar no Material de Compra</td><td>229</td></tr>
+    </tbody>
+  </table>
+
+  <h3>O ciclo de ajuste</h3>
+  <div class="fluxo"><div>Mudar um dado<span>Dados Planej ou Material de Compra</span></div><div>Rodar o MRP<span>para componentes</span></div><div>Conferir a tarefa<span>Tarefas em Background</span></div><div>Ver a requisição<span>Linhas Req. Compra</span></div><div>Ver o saldo<span>Disponibilidade</span></div></div>
+  <div class="card ok"><span class="t">Registro de cada teste</span><p>Data e hora da rodada · parâmetros usados · requisições × release, dia a dia · mensagens que apareceram e o que foi corrigido. Sem registro, o teste não ensina nada.</p></div>
+</section>
+
+<!-- MÓDULO 09 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>Revisar, liberar e autorizar a requisição</li><li>Converter em pedido com seleção automática</li><li>Liberar, imprimir e enviar</li><li>Status do pedido e filtros da rotina</li></ul></div>
+  <div class="num">09</div>
+  <div class="bloco"><div class="tag">MÓDULO 09 · FASE E</div><h1>Da requisição ao pedido: o release</h1><div class="resumo">Na prática, o pedido com todas as linhas da semana é o release do fornecedor.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">09 · PASSO A PASSO</span>Gerar e enviar o release</h2>
+  <div class="caminho">Compras › Requisição › Linhas Requisição Compra</div>
+  <ol class="passos">
+    <li><b>Filtrar</b>Status = Planejado, material ou fornecedor. Requisitante = MRP (ou MS) separa o que o sistema gerou do que foi digitado.</li>
+    <li><b>Revisar</b>Material, quantidade (múltiplo do SNP, caminhão), Data Recebimento Desejada, Data da Última Ordem e <b>fornecedor preenchido</b>. Ajuste manual (encher caminhão) é feito aqui, antes de liberar.</li>
+    <li><b>Liberar</b>Selecione as linhas › Liberar (Planejado → Liberado). Volta com Alterar para Planejado.</li>
+    <li><b>Autorizar (se houver regra)</b>Aba Autorização da Requisição ou tela Autorização de Linha da Requisição de Compra. Sem regra, o passo não existe.</li>
+    <li><b>Converter</b>Converter/Transferir › Requisição para Ordem › <b>Seleção automática</b> › OK. As linhas ficam Ord Compra Criada.</li>
+    <li><b>Conferir o pedido</b>Cabeçalho: fornecedor, site, moeda, comprador, coordenador, endereço de entrega, idioma. Linhas: uma por data de entrega.</li>
+    <li><b>Liberar o pedido</b>Ordem de Compra › Status › Liberar (Planejado → Liberado).</li>
+    <li><b>Enviar</b>Imprimir › Formato e Saída do Relatório › Enviar e-mail, ou Visualização (PDF).</li>
+  </ol>
+  <table>
+    <thead><tr><th>Opção de conversão</th><th>O que faz</th></tr></thead>
+    <tbody>
+      <tr><td>Seleção automática</td><td>Adiciona ao primeiro pedido disponível do fornecedor; se não houver, cria um novo</td></tr>
+      <tr><td>Adicionar ao pedido</td><td>Você escolhe o pedido aberto do mesmo fornecedor</td></tr>
+      <tr><td>Criar novo</td><td>Um pedido novo por fornecedor</td></tr>
+    </tbody>
+  </table>
+  <div class="card info"><span class="t">Por que os itens caem em pedidos separados</span><p>O IFS junta na mesma ordem as linhas com <b>mesmo fornecedor, site, moeda e comprador</b> (e mesmo “Usar Preço com Imposto”). Pré-requisitos: requisição liberada (e autorizada), fornecedor, coordenador e comprador cadastrados, parâmetros de cadeia de suprimento do fornecedor.</p></div>
+  <p class="fonte">docs.ifs.com – Convert Purchase Requisition to Purchase Order; Release Purchase Order (25R2).</p>
+
+  <h3>Status do pedido e o que o PCM faz</h3>
+  <table>
+    <thead><tr><th>Status</th><th>Significado</th><th>Ação do PCM</th></tr></thead>
+    <tbody>
+      <tr><td>Planejado</td><td>Criado, não enviado</td><td>Liberar no dia do release ou cancelar se for teste</td></tr>
+      <tr><td>Liberado</td><td>Enviado ao fornecedor</td><td>Esperar a confirmação</td></tr>
+      <tr><td>Confirmado</td><td>Fornecedor confirmou data e quantidade</td><td>Acompanhar a Entrega Planejada</td></tr>
+      <tr><td>Recebido / Fechado</td><td>Material entrou</td><td>Sai do cálculo</td></tr>
+      <tr><td>Cancelado</td><td>Não vale mais</td><td>As linhas de requisição voltam a ficar abertas</td></tr>
+    </tbody>
+  </table>
+  <div class="card alerta"><span class="t">A pior combinação</span><p>Pedido aberto com data vencida: o MRP conta com um material que não chegou. Antes de cada rodada, trate o filtro <b>Atrasados</b>.</p></div>
+
+  <h3>Quatro filtros salvos (Favoritos) em Linhas da Ordem de Compra</h3>
+  <table>
+    <thead><tr><th>Filtro</th><th>Condição</th><th>Quando</th></tr></thead>
+    <tbody>
+      <tr><td>Atrasados</td><td>Status aberto + Entrega Planejada &lt; hoje + sem recebimento</td><td>Diário</td></tr>
+      <tr><td>Em trânsito</td><td>Fornecedor importado + Liberado/Confirmado + Entrega Planejada próxima</td><td>Semanal</td></tr>
+      <tr><td>Do MRP</td><td>Requisitante = MRP</td><td>No release</td></tr>
+      <tr><td>Parados</td><td>Planejado há mais de X dias</td><td>Semanal</td></tr>
+    </tbody>
+  </table>
+  <p>Quando o fornecedor muda data ou quantidade: <b>Confirmar com Diferenças</b> (cabeçalho). Na entrega: <b>Registrar Recebimentos</b> com o número da NF como referência.</p>
+</section>

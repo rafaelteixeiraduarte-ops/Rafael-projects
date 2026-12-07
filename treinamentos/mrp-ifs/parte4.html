@@ -1,0 +1,229 @@
+<!-- MÓDULO 15 -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTE MÓDULO</h4><ul>
+    <li>12 exercícios com resolução passo a passo</li><li>Prova de 20 perguntas</li><li>Gabarito comentado</li></ul></div>
+  <div class="num">15</div>
+  <div class="bloco"><div class="tag">MÓDULO 15 · PRÁTICA</div><h1>Exercícios, prova e gabarito</h1><div class="resumo">Faça primeiro sem olhar a resposta. Errou? Volte ao módulo indicado.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">15 · CÁLCULO</span>Exercícios 1 a 3 — o MRP à mão</h2>
+  <div class="exercicio"><div class="cab"><b>EX. 1</b><span>Lote por lote com SNP</span></div>
+    <p>Peça comprada, método A, estoque inicial 50, SNP 12 (mín. 12, múltiplo 12), lead time 1 dia, sem estoque de segurança. Demanda: D1 = 120 · D2 = 95 · D3 = 0 · D4 = 140 · D5 = 60. Calcule os recebimentos planejados e o saldo final de cada dia.</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 01</span>
+    <table class="mrp"><thead><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th></tr></thead><tbody>
+      <tr><td>Bruta</td><td>120</td><td>95</td><td>0</td><td>140</td><td>60</td></tr>
+      <tr><td>Líquida</td><td>70</td><td>93</td><td>0</td><td>137</td><td>53</td></tr>
+      <tr class="ped"><td>Recebimento</td><td>72</td><td>96</td><td>–</td><td>144</td><td>60</td></tr>
+      <tr><td>Saldo final</td><td>2</td><td>3</td><td>3</td><td>7</td><td>7</td></tr>
+      <tr><td>Pedir em</td><td>D0</td><td>D1</td><td>–</td><td>D3</td><td>D4</td></tr></tbody></table>
+    <p>D1: 50 − 120 = −70 → 72. D3 não tem demanda e o saldo 3 cobre: nenhuma proposta. Soma dos recebimentos: 372.</p></div>
+
+  <div class="exercicio"><div class="cab"><b>EX. 2</b><span>Mesma peça com método G</span></div>
+    <p>Mesmos dados, agora método G com Tempo Abrang. Ordem = 5 dias. Quantas propostas e de quanto? Qual o efeito no estoque médio?</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 04</span>
+    <p>O G junta 5 dias de demanda: 120 + 95 + 0 + 140 + 60 = 415. Líquida = 415 − 50 = 365 → múltiplo de 12 = <b>372 em D1</b> (uma proposta só). Saldos: 302 · 207 · 207 · 67 · 7. Mesma quantidade total do ex. 1, mas uma entrega no lugar de quatro e estoque médio de ≈ 158 contra ≈ 4 no lote por lote. Menos frete e manuseio, mais capital parado.</p></div>
+
+  <div class="exercicio"><div class="cab"><b>EX. 3</b><span>Data do pedido de um importado</span></div>
+    <p>Necessidade em 15/03/2027. Lead time de segurança 5 dias, inspeção 1 dia, transporte interno 2, transporte externo marítimo 35, produção do fornecedor 20 (considere tudo em dias corridos). Qual a data de recebimento, chegada, embarque e pedido? Se hoje é 20/01/2027, o que o MRP mostra e o que fazer?</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 11</span>
+    <p>Recebimento = 15/03 − 5 = <b>10/03</b>. Chegada = 10/03 − 1 − 2 = <b>07/03</b>. Embarque (Entrega Planejada) = 07/03 − 35 = <b>31/01</b>. Pedido = 31/01 − 20 = <b>11/01/2027</b>. Total 63 dias. Em 20/01 o pedido está 9 dias atrasado: mensagem <b>Data Inicial Plano Atrasada</b>. Não encurte o lead time no cadastro: negocie produção mais rápida com o fornecedor, aceite chegar mais tarde (há estoque?), ou divida a linha com parte em aéreo (modal AER na matriz).</p></div>
+
+  <h2 class="nova"><span class="k">15 · DIAGNÓSTICO</span>Exercícios 4 a 8 — ache a causa</h2>
+  <div class="exercicio"><div class="cab"><b>EX. 4</b><span>A tarefa deu Erro</span></div>
+    <p>Tarefas em Background mostra “Erro ao gerar Req. de Compra para 126A5D51000000 … ORA-20110 (PRODTYPENULL)”. O que está errado e onde corrigir? Por que as outras peças também ficaram sem requisição?</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 08</span><p>Classificação Tipo Produto vazia em <b>Dados Mestres de Material › Material › Atributos Específicos do Brasil</b>: preencher Matéria-prima. Como “Parar MRP com Erro” estava ligado, o MRP parou nesse componente e não continuou. Depois de corrigir, rodar de novo e conferir a tarefa.</p></div>
+
+  <div class="exercicio"><div class="cab"><b>EX. 5</b><span>Calcula, mas não cria</span></div>
+    <p>A Disponibilidade mostra o projetado negativo a partir de 01/12 e a Proposta de Ação traz “Ordens Necessárias”. Mesmo assim a coluna Fornec continua 0 e Linhas Requisição Compra (filtro Requisitante = MRP) está vazia. Cite duas causas possíveis.</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULOS 04 E 08</span><p>(1) <b>Liberação Proposta = Não Liberar</b> nos Dados Planej: o MRP calcula, mas não gera a requisição. (2) <b>Tipo Fornec Padrão = Programação</b> sem contrato ativo. Também confira se faltam dados de compra (Bad Purchase Info). E atenção ao filtro: se a peça é do MS Nível 1, a requisição vem com Requisitante = MS.</p></div>
+
+  <div class="exercicio"><div class="cab"><b>EX. 6</b><span>O MS rodou e não gerou requisição</span></div>
+    <p>Depois de Executar MS – Um Material, a Programação de Produção Mestre do banco tem 2.665, 2.013 e 1.348, todas como Proposto e Dentro do PTF = Não. Requisições de Ordem de Fabricação: vazio. Por quê, e como resolver?</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 05</span><p>O Time Fence Planejamento estava 0: a data do PTF virou o próprio dia e todo o plano ficou fora, como Proposto. Com Criar Req. S/P, só linha Fixa dentro do PTF gera requisição. Aumentar o PTF (180 nos bancos SJP, limitado pelo calendário), rodar o MS de novo: linhas viram Fixo e saem as requisições com origem Progr. Mestre.</p></div>
+
+  <div class="exercicio"><div class="cab"><b>EX. 7</b><span>Escolher o PTF</span></div>
+    <p>Um importado tem lead time de 42 dias corridos. O calendário do site tem 5 dias úteis por semana. Qual PTF você usaria e o que acontece com PTF 0 e PTF 120?</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 05</span><p>42 corridos = 6 semanas ≈ <b>30 dias úteis</b>. Com PTF 0 as propostas saem nas datas certas mas nada fica Fixo a tempo: a requisição nasce no dia da entrega, já atrasada. Com PTF 120 a falta de dentro do PTF é rolada para depois dele: a requisição sai numa data errada (lição dos testes 180 e 90 da TSM).</p></div>
+
+  <div class="exercicio"><div class="cab"><b>EX. 8</b><span>Itens em pedidos separados</span></div>
+    <p>Você liberou as linhas de 5 materiais da TSM e converteu com Seleção automática, mas saíram 2 pedidos. Onde procurar a causa?</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 09</span><p>O IFS só junta linhas com o mesmo <b>fornecedor, site, moeda e comprador</b> (e Usar Preço com Imposto). No teste, a requisição 321 tinha comprador “*”. Igualar comprador, grupo de compras e moeda no Material de Compra de todos os itens.</p></div>
+
+  <h2 class="nova"><span class="k">15 · DECISÃO</span>Exercícios 9 a 12 — o que fazer</h2>
+  <div class="exercicio"><div class="cab"><b>EX. 9</b><span>Ordene as mensagens</span></div>
+    <p>Você tem 30 minutos e estas mensagens: Demanda está Vencida (40) · Ordens Atrasadas (6) · Não Existe Demanda (900) · Remover Ordem (3) · Estoque Negativo Projetado (4) · Ordens Adiantadas (12). Em que ordem trata?</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 07</span><p>1º Ordens Atrasadas e Estoque Negativo Projetado (grupo A: possível falta). 2º Ordens Adiantadas e Remover Ordem (grupo B). 3º Demanda está Vencida (grupo C, semanal). Não Existe Demanda é informativo: tratar em lote marcando peças sem uso como Demandas Não Permitidas. E comece pelos fabricados (nível mais alto) antes das compradas.</p></div>
+
+  <div class="exercicio"><div class="cab"><b>EX. 10</b><span>Estoque de segurança</span></div>
+    <p>Espuma com desvio padrão da demanda diária de 40 un, lead time total 9 dias, nível de serviço 98%, SNP 8. Calcule o estoque de segurança.</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 04</span><p>Fator 98% = 2,054. √9 = 3. 2,054 × 40 × 3 = 246,5 → múltiplo de 8 = <b>248 un</b>. Com 95% (1,645) seriam 197,4 → 200. Lembre: com lead time 0 o cálculo dá 0.</p></div>
+
+  <div class="exercicio"><div class="cab"><b>EX. 11</b><span>Zona congelada</span></div>
+    <p>Hoje é 01/02/2027. Lead time da TSM: 63 dias. O MRP acusa falta de 2.000 latches em 10/03. Criar requisição resolve?</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULOS 11 E 12</span><p>Não. Hoje + 63 = 05/04/2027: nada pedido hoje chega antes disso. Primeiro confira se os embarques em trânsito estão lançados como pedido e se o saldo está certo (falsa falta é o caso mais comum). Se a falta for real: frete aéreo (dividir a linha), antecipar carga com o fornecedor ou remanejar entre sites.</p></div>
+
+  <div class="exercicio"><div class="cab"><b>EX. 12</b><span>Atraso informado pelo fornecedor</span></div>
+    <p>O Comex soube que o navio atrasou 10 dias. Qual data mudar na linha do pedido, e por que não mexer na Desejada?</p></div>
+  <div class="resposta"><span class="t">RESOLUÇÃO · MÓDULO 11</span><p>Mudar a <b>Entrega Planejada</b> (as datas de chegada e recebimento se recalculam). A Desejada fica como estava para medir o atraso; a Prometida só muda por Confirmar com Diferenças. Se o atraso for recorrente, ajustar o transporte externo na matriz — não o lead time do fornecedor.</p></div>
+</section>
+
+<section>
+  <h2 class="nova"><span class="k">15 · PROVA</span>Autoavaliação: 20 perguntas</h2>
+  <p class="suave">Marque uma alternativa. Meta: 16 acertos (80%). Gabarito na página seguinte.</p>
+  <div class="dois-col" style="font-size:8.8pt">
+    <p><b>1.</b> O MRP calcula a demanda: <br>a) independente · b) dependente · c) só de previsão</p>
+    <p><b>2.</b> Peça sem MRP Control ligado: <br>a) gera erro · b) é ignorada sem aviso · c) usa método B</p>
+    <p><b>3.</b> Quais métodos o MRP não processa? <br>a) A, D, G · b) B, C, N · c) E, F, H</p>
+    <p><b>4.</b> Com fornecedor primário, o lead time de compra vem de: <br>a) Material de Estoque · b) Fornecedor do Material de Compra · c) Dados Planej</p>
+    <p><b>5.</b> Sem calendário do fornecedor, o lead time do fornecedor é contado em: <br>a) dias corridos · b) dias úteis · c) semanas</p>
+    <p><b>6.</b> O erro PRODTYPENULL se corrige em: <br>a) Dados Planej · b) Atributos Específicos do Brasil · c) Site › Fabricação</p>
+    <p><b>7.</b> Liberação Proposta = Não Liberar faz o MRP: <br>a) parar com erro · b) calcular sem criar requisição · c) apagar pedidos</p>
+    <p><b>8.</b> No MS com Criar Req. S/P, gera requisição a linha: <br>a) Proposta fora do PTF · b) Fixa dentro do PTF · c) qualquer linha</p>
+    <p><b>9.</b> O PTF é contado em: <br>a) dias corridos · b) dias úteis do calendário do site · c) semanas ISO</p>
+    <p><b>10.</b> Peça do MS Nível 1 recebe a requisição: <br>a) do MRP · b) do cálculo do MS · c) do ponto de pedido</p>
+    <p><b>11.</b> Onde se confirma que o MRP terminou sem erro? <br>a) Proposta de Ação · b) Tarefas em Background · c) Disponibilidade</p>
+    <p><b>12.</b> A mensagem de maior prioridade é: <br>a) Demanda está Vencida · b) Ordens Atrasadas · c) Não Existe Demanda</p>
+    <p><b>13.</b> Para descobrir de onde vem a demanda de um componente: <br>a) De Baixo para Cima · b) Materiais MRP · c) Filtro de Mensagem</p>
+    <p><b>14.</b> Requisição liberada não convertida é mantida pelo MRP se: <br>a) tiver fornecedor · b) o site tiver Usar Req. Compra liberada ligado · c) for do MS</p>
+    <p><b>15.</b> Tam Máx Lote 176 numa demanda de 184 gera: <br>a) 184 · b) 176 + 8 · c) 192</p>
+    <p><b>16.</b> O lead time de segurança protege contra: <br>a) variação de quantidade · b) variação de tempo · c) refugo</p>
+    <p><b>17.</b> Navio atrasou: qual data mudar? <br>a) Desejada · b) Entrega Planejada · c) Prometida</p>
+    <p><b>18.</b> Itens só caem no mesmo pedido com mesmo fornecedor, site, moeda e: <br>a) comprador · b) lead time · c) método</p>
+    <p><b>19.</b> Contrato de Fornecedor (preço) gera cronograma? <br>a) sim · b) não, é o Contrato de Programação · c) só com EDI</p>
+    <p><b>20.</b> Acurácia mínima de estrutura para o MRP funcionar: <br>a) 80% · b) 90% · c) 98%</p>
+  </div>
+  <div class="card ok" style="margin-top:5mm"><span class="t">Gabarito</span>
+    <p>1 b · 2 b · 3 b · 4 b · 5 a · 6 b · 7 b · 8 b · 9 b · 10 b · 11 b · 12 b · 13 a · 14 b · 15 b · 16 b · 17 b · 18 a · 19 b · 20 c</p>
+    <p class="pequeno">Errou a 4, 5 ou 16? Releia o módulo 04. Errou a 8, 9 ou 10? Módulo 05. Errou a 11–14? Módulos 06 e 07. Errou a 17–19? Módulos 09, 11 e 13.</p></div>
+
+  <h3>Prova prática (no TST)</h3>
+  <ul class="check">
+    <li>Cadastrar uma peça comprada nova do zero com o checklist do módulo 03</li>
+    <li>Colocar o banco no MS, lançar uma semana de EDI, rodar MS e MRP; log sem erro</li>
+    <li>Provocar e corrigir: Não Liberar, PTF 0 e lead time 0 — explicar cada efeito</li>
+    <li>Converter as requisições de um fornecedor num pedido único e gerar o PDF</li>
+    <li>Explicar, linha a linha, cada diferença entre o IFS e o release de uma semana</li>
+  </ul>
+</section>
+
+<!-- ANEXOS -->
+<section class="abertura">
+  <img class="logo" src="../../public/tachis-logo.png" alt="">
+  <div class="objetivos"><h4>NESTES ANEXOS</h4><ul>
+    <li>Glossário português × inglês</li><li>Mensagens adicionais do MRP</li><li>Estoque que o MRP não deveria contar</li><li>Pendências e fontes</li></ul></div>
+  <div class="num">A</div>
+  <div class="bloco"><div class="tag">ANEXOS · CONSULTA</div><h1>Anexos de consulta</h1><div class="resumo">Para ter aberto ao lado do IFS durante os testes e a rotina.</div></div>
+</section>
+
+<section>
+  <h2><span class="k">ANEXO 1</span>Glossário: nome na tela × documentação</h2>
+  <table>
+    <thead><tr><th>Nome na tela</th><th>Inglês</th><th>O que é</th></tr></thead>
+    <tbody>
+      <tr><td>Programação Mestre (MS)</td><td>Master Scheduling</td><td>Plano dos produtos finais: quanto e quando</td></tr>
+      <tr><td>Nível 1</td><td>MS Level 1</td><td>Onde o banco é cadastrado e recebe a previsão</td></tr>
+      <tr><td>Previsão</td><td>Forecast</td><td>Demanda esperada (EDI) lançada na grade</td></tr>
+      <tr><td>Time Fence Demanda / Planejamento</td><td>Demand / Planning Time Fence</td><td>Fronteiras do plano congelado e firme</td></tr>
+      <tr><td>Recebimento MS Proposto / Fixo</td><td>Proposed / Fixed MS Receipt</td><td>Sugestão variável / firme (não apagada)</td></tr>
+      <tr><td>Rolagem · Gerar MS Fixa</td><td>Rolling · Gen Fixed MS</td><td>Leva sobra/falta para depois do PTF · fixa ao entrar no PTF</td></tr>
+      <tr><td>Criar Req. S/P</td><td>Create S/P Req</td><td>Se o MS gera requisição (S = fabricação, P = compra)</td></tr>
+      <tr><td>Executar em Site – MRP · MRP Seletivo</td><td>Perform Site MRP · Selective MRP</td><td>Rodada do site · de alguns itens/níveis</td></tr>
+      <tr><td>Código de nível baixo</td><td>Low Level Code</td><td>Nível mais baixo da peça nas estruturas</td></tr>
+      <tr><td>Lead time acumulado</td><td>Cumulative Lead Time</td><td>Caminho mais longo da estrutura</td></tr>
+      <tr><td>Horizonte MRP</td><td>MRP Horizon</td><td>Até onde o MRP olha; vazio = tudo</td></tr>
+      <tr><td>Tarefa em Background</td><td>Background Job</td><td>Onde ver se a rodada terminou</td></tr>
+      <tr><td>Disponibilidade</td><td>Inventory Part Availability Planning</td><td>Saldo projetado dia a dia</td></tr>
+      <tr><td>Tipo de Material · Cód Lead Time</td><td>Part Type · Lead Time Code</td><td>Comprado ou fabricado</td></tr>
+      <tr><td>Método de planejamento</td><td>Planning Method</td><td>A regra de quanto pedir</td></tr>
+      <tr><td>Tempo Abrang. Ordem</td><td>Order Cover Time</td><td>Dias de demanda que o G junta</td></tr>
+      <tr><td>Tam. Mín / Máx / Múltiplo</td><td>Min / Max / Multiple Lot Size</td><td>Limites e arredondamento</td></tr>
+      <tr><td>Estq. / Lead Time Segurança</td><td>Safety Stock / Safety Lead Time</td><td>Proteção de quantidade / de tempo</td></tr>
+      <tr><td>Liberação Proposta</td><td>Proposal Release</td><td>Liberar: cria requisição. Não Liberar: só calcula</td></tr>
+      <tr><td>Tipo Fornec. Padrão</td><td>Default Supply Type</td><td>Requisição, ordem, programação ou DOP</td></tr>
+      <tr><td>Fornecedor primário</td><td>Primary Supplier</td><td>De onde vêm lead time e dados de compra</td></tr>
+      <tr><td>Matriz da Cadeia de Supr.</td><td>Supply Chain Matrix</td><td>Transporte entre fornecedor e site, por modal</td></tr>
+      <tr><td>Proposta de Ação MRP</td><td>MRP Action Proposals</td><td>Mensagens para o planejador agir</td></tr>
+      <tr><td>Follow Up · Ação para Ordem</td><td>Follow Up · Action for Order</td><td>Abre a tela certa · reprograma com nota</td></tr>
+      <tr><td>De Cima p/ Baixo · De Baixo p/ Cima</td><td>Pegging</td><td>Liga demanda do pai ao componente</td></tr>
+      <tr><td>Requisição de compra / fabricação</td><td>Purchase / Shop Order Requisition</td><td>Proposta de compra / de ordem</td></tr>
+      <tr><td>Ordem firme</td><td>Firm planned order</td><td>O MRP não apaga; só manda mensagem</td></tr>
+      <tr><td>Controle de disponibilidade</td><td>Availability Control</td><td>Diz se o estoque de um local conta</td></tr>
+      <tr><td>Cronograma de fornecedor</td><td>Supplier Schedule</td><td>Programa contínuo de entregas</td></tr>
+      <tr><td>Aviso de despacho</td><td>Dispatch Advice</td><td>O que o fornecedor já embarcou</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="nova"><span class="k">ANEXO 2</span>Mensagens adicionais e estoque não planejável</h2>
+  <table>
+    <thead><tr><th>Mensagem</th><th>Significado</th><th>O que fazer</th></tr></thead>
+    <tbody>
+      <tr><td>Bad Purchase Info</td><td>Sem dados de compra: requisição não gerada</td><td>Material de compra e fornecedor</td></tr>
+      <tr><td>Not Buildable</td><td>Estrutura não pode ser planejada</td><td>Status e revisão da estrutura</td></tr>
+      <tr><td>Order Cover Time is 0</td><td>Método G com tempo 0: virou lote por lote</td><td>Preencher Tempo Abrang. Ordem</td></tr>
+      <tr><td>Order &lt; Min Lot Size</td><td>Usou o mínimo</td><td>Informativo</td></tr>
+      <tr><td>Order &gt; Max Lot Size</td><td>Ordem firme maior que o máximo</td><td>Dividir ou rever o máximo</td></tr>
+      <tr><td>Order Not Multiple</td><td>Ordem firme fora do múltiplo</td><td>Ajustar a quantidade</td></tr>
+      <tr><td>Order After Horizon</td><td>Ordem depois do horizonte</td><td>Rever horizonte ou ordem</td></tr>
+      <tr><td>Over Supply</td><td>Mais ordens do que necessidade</td><td>Adiar ou reduzir</td></tr>
+      <tr><td>Safety Stock Increase / Decrease</td><td>Estoque de segurança por período mudou</td><td>Conferir a requisição criada</td></tr>
+    </tbody>
+  </table>
+  <div class="card info"><span class="t">Estoque que o MRP não deveria contar</span><p>Cada local pode ter um <b>Controle de Disponibilidade</b>. Se for <b>Não Planejável</b> (Not Nettable), o saldo fica fora do MRP. Locais de chegada e inspeção continuam contando, e pedido aberto também. Ação: listar os locais de quarentena, bloqueio e refugo em SJP e Resende, confirmar o controle com a Logística e conferir na Disponibilidade se o saldo bate com o utilizável.</p></div>
+
+  <h3>Pendências abertas do piloto</h3>
+  <table>
+    <thead><tr><th>Ponto</th><th>Status</th><th>Com quem</th></tr></thead>
+    <tbody>
+      <tr><td>Lead time real da espuma COPO e prazo formal</td><td>Parcial</td><td>Compras</td></tr>
+      <tr><td>Lote real do airbag com a ZF-TRW</td><td>Aberto</td><td>Compras</td></tr>
+      <tr><td>Critério dos time fences dos bancos (0 e 180)</td><td>Aberto</td><td>Consultor</td></tr>
+      <tr><td>Qual cenário de planejamento vale</td><td>Aberto</td><td>Consultor</td></tr>
+      <tr><td>Grupo de Compras MANUT em material produtivo</td><td>Aberto</td><td>Compras</td></tr>
+      <tr><td>Endereço de Resende em pedido do Site 0002</td><td>Aberto</td><td>Compras + TI</td></tr>
+      <tr><td>Executar MRP abre com o Site 0001</td><td>Aberto</td><td>TI</td></tr>
+      <tr><td>Estrutura de compra provisória do airbag</td><td>Aberto</td><td>Engenharia</td></tr>
+      <tr><td>Frequência do MRP agendado</td><td>Aberto</td><td>PCM + TI</td></tr>
+      <tr><td>Módulo de cronograma, EDI e e-mail do pedido</td><td>Aberto</td><td>TI + Compras</td></tr>
+      <tr><td>Regra de autorização de requisição/pedido</td><td>Aberto</td><td>Compras</td></tr>
+      <tr><td>Incoterm, BL e propriedade dos importados</td><td>Aberto</td><td>Comex + Fiscal</td></tr>
+      <tr><td>Numeração de semanas com a TSM (planilha × ISO)</td><td>Aberto</td><td>PCM + TSM</td></tr>
+      <tr><td>Classificação Tipo Produto em todas as compradas</td><td>Em andamento</td><td>Fiscal</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="nova"><span class="k">ANEXO 3</span>Fontes</h2>
+  <h4>Documentação oficial IFS Cloud (docs.ifs.com)</h4>
+  <ul class="pequeno" style="color:var(--texto)">
+    <li>Material Requirements Planning — ifsclouddocs/25r1/Planning/AboutMrp.htm</li>
+    <li>Planning Methods — ifsclouddocs/24r1/MaintainInventory/AboutMRPOrderCodes.htm</li>
+    <li>Master Production Schedule Level 1 — ifsclouddocs/25r1/MasterScheduling/AboutMasterScheduleProductionLevel1.htm</li>
+    <li>Time Fence Demand and Planning — MasterScheduling/AboutTimeFenceDemandAndPlanning.htm</li>
+    <li>Purchase Requisition; Convert Purchase Requisition to Purchase Order; Release Purchase Order (25R2)</li>
+    <li>Dates on the Purchase Order Line; Define Supplier to Site Supply Chain Parameters; Description of Receipt</li>
+    <li>Supplier Schedules: Agreement Header, Schedule Template, Tolerance Template, Approver, Schedule Line Type</li>
+    <li>Follow Up MRP Action Messages; About Messages from MRP; Enter Availability Control ID</li>
+  </ul>
+  <h4>IFS Community (community.ifs.com)</h4>
+  <ul class="pequeno" style="color:var(--texto)">
+    <li>MRP Action proposals and hierarchy (2022) · Master Scheduling 1 Parameters Explained</li>
+    <li>Why does MRP safety stock replenishment run late · “Consider lead time for Safety Stock” functionality</li>
+    <li>PMRP not generating requisitions for components · MRP system setup to drive a more efficient planned procurement process</li>
+    <li>Updating planning methods (fórmula de estoque de segurança) · Purchase lead time 5 or 7 days · Inbound shipment tracking (sea freight)</li>
+    <li>Explanation of planning method A and planning method B · Master schedule planning methods</li>
+  </ul>
+  <h4>Mercado e boas práticas</h4>
+  <ul class="pequeno" style="color:var(--texto)">
+    <li>Oliver Wight – ABCD Checklist; World Class Master Scheduling (acurácia de dados)</li>
+    <li>SAP Learning – Scheduling Agreement commitment zones; guias DELFOR (Volvo, Forvia, Lucid)</li>
+    <li>GEFEG – padrões ANFAVEA RND; guia Benteler RND 004</li>
+    <li>Int. J. Engng Ed. Vol. 14 (1998) – fatores de fracasso na implantação de MRP II</li>
+  </ul>
+  <h4>Material interno</h4>
+  <ul class="pequeno" style="color:var(--texto)">
+    <li>Treinamento_MRP.pptx (321 slides) — gravações de 15/10 e 28/10/2026 e testes de 24 e 25/11/2026 no ifstst</li>
+    <li>EDI_RENAULT_HJD_W46; RELEASE_COPO_HJD W47/W48; RELEASE_TSM_RES_W44</li>
+  </ul>
+  <div class="card info" style="margin-top:8mm"><span class="t">Sobre este manual</span><p>Os nomes de tela seguem o IFS em português do ambiente da Tachi-S e podem variar levemente entre versões. Sempre que a documentação e a prática divergirem, vale o teste no TST: rode, confira a requisição e registre.</p></div>
+</section>

@@ -1,0 +1,163 @@
+/* Manual MRP no IFS Cloud · identidade Tachi-S (cores de src/compositions/tachis/marca.ts) */
+:root {
+  --vermelho: #A11F24;
+  --vinho: #5E0F12;
+  --fundo: #ECE7E7;
+  --fundo2: #F6F2F2;
+  --texto: #1C1C1C;
+  --suave: #6E6A6A;
+  --linha: #D9D0D0;
+  --verde: #2E7D4F;
+  --ambar: #B7791F;
+}
+
+@page {
+  size: A4;
+  margin: 20mm 17mm 18mm 17mm;
+  @top-left { content: "TACHI-S BRASIL · PCM"; font: 700 7.5pt Inter, sans-serif; letter-spacing: 1.5pt; color: #A11F24; vertical-align: bottom; padding-bottom: 4mm; }
+  @top-right { content: "Programação Mestre e MRP no IFS Cloud"; font: 500 7.5pt Inter, sans-serif; color: #6E6A6A; vertical-align: bottom; padding-bottom: 4mm; }
+  @bottom-left { content: "Manual de treinamento · uso interno"; font: 500 7pt Inter, sans-serif; color: #9A9393; vertical-align: top; padding-top: 4mm; }
+  @bottom-right { content: counter(page); font: 800 9pt Inter, sans-serif; color: #A11F24; vertical-align: top; padding-top: 4mm; }
+}
+@page capa { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+@page abertura { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, sans-serif; font-size: 9.6pt; line-height: 1.5; color: var(--texto); margin: 0; }
+p { margin: 0 0 2.6mm; }
+b, strong { font-weight: 700; }
+.vermelho { color: var(--vermelho); }
+.suave { color: var(--suave); }
+small, .pequeno { font-size: 8pt; color: var(--suave); }
+
+/* ---------- Capa ---------- */
+.capa { page: capa; width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff; break-after: page; }
+.capa .topo { padding: 24mm 20mm 0; }
+.capa .topo img { width: 70mm; }
+.capa .faixa { position: absolute; left: 0; right: 0; top: 78mm; bottom: 0; background: var(--vermelho); color: #fff; padding: 22mm 20mm; }
+.capa .faixa::before { content: ""; position: absolute; left: 0; top: -6mm; width: 120mm; height: 6mm; background: var(--vinho); }
+.capa .kicker { font-weight: 800; letter-spacing: 3pt; font-size: 9pt; opacity: .85; }
+.capa h1 { font-family: "Inter Display", Inter, sans-serif; font-size: 40pt; line-height: 1.04; font-weight: 900; margin: 6mm 0 7mm; letter-spacing: -.5pt; }
+.capa .sub { font-size: 13pt; line-height: 1.4; max-width: 150mm; opacity: .95; }
+.capa .meta { position: absolute; left: 20mm; right: 20mm; bottom: 20mm; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8.5pt; border-top: 1px solid rgba(255,255,255,.4); padding-top: 5mm; }
+.capa .meta b { display: block; font-size: 10pt; }
+.capa .marca-dagua { position: absolute; right: -30mm; bottom: 40mm; width: 150mm; opacity: .08; filter: brightness(0) invert(1); }
+.capa .numeros { display: flex; gap: 9mm; margin-top: 14mm; }
+.capa .numeros div { border-left: 2px solid rgba(255,255,255,.6); padding-left: 4mm; }
+.capa .numeros b { display: block; font-size: 22pt; font-weight: 900; line-height: 1; }
+.capa .numeros span { font-size: 8pt; opacity: .85; }
+
+/* ---------- Abertura de módulo ---------- */
+.abertura { page: abertura; width: 210mm; height: 297mm; position: relative; background: var(--fundo); break-before: page; break-after: page; overflow: hidden; }
+.abertura .num { position: absolute; right: 14mm; top: 8mm; font-family: "Inter Display", Inter; font-weight: 900; font-size: 190pt; color: #fff; line-height: 1; letter-spacing: -8pt; }
+.abertura .bloco { position: absolute; left: 0; bottom: 0; width: 150mm; background: var(--vermelho); color: #fff; padding: 16mm 16mm 18mm 20mm; }
+.abertura .bloco::after { content: ""; position: absolute; right: -14mm; top: 0; width: 14mm; height: 40mm; background: var(--vinho); }
+.abertura .tag { font-weight: 800; letter-spacing: 3pt; font-size: 8.5pt; opacity: .85; }
+.abertura h1 { font-family: "Inter Display", Inter; font-size: 30pt; font-weight: 900; line-height: 1.05; margin: 4mm 0 5mm; }
+.abertura .resumo { font-size: 10.5pt; line-height: 1.45; opacity: .95; }
+.abertura .logo { position: absolute; left: 20mm; top: 18mm; width: 44mm; }
+.abertura .objetivos { position: absolute; left: 20mm; top: 52mm; width: 110mm; }
+.abertura .objetivos h4 { font-size: 8.5pt; letter-spacing: 2pt; color: var(--vermelho); margin: 0 0 3mm; }
+.abertura .objetivos li { margin-bottom: 2mm; font-size: 10pt; }
+.abertura .objetivos ul { padding-left: 5mm; margin: 0; }
+
+/* ---------- Títulos ---------- */
+h2 { font-family: "Inter Display", Inter; font-size: 17pt; font-weight: 900; color: var(--texto); margin: 2mm 0 4mm; line-height: 1.15; break-after: avoid; }
+h2 .k { display: block; font-family: Inter; font-size: 7.5pt; letter-spacing: 2.4pt; font-weight: 800; color: var(--vermelho); margin-bottom: 1.5mm; }
+h2.nova { break-before: page; }
+h3 { font-size: 11.5pt; font-weight: 800; margin: 6mm 0 2.5mm; color: var(--vinho); break-after: avoid; }
+h3::before { content: ""; display: inline-block; width: 3mm; height: 3mm; background: var(--vermelho); margin-right: 2.5mm; vertical-align: 0; }
+h4 { font-size: 9.6pt; margin: 3mm 0 1.5mm; break-after: avoid; }
+
+/* ---------- Componentes ---------- */
+.caminho { display: inline-block; background: var(--fundo2); border: 1px solid var(--linha); border-left: 3px solid var(--vermelho); padding: 1.4mm 3mm; font-size: 8.4pt; font-weight: 600; margin: 0 0 3mm; border-radius: 0 2px 2px 0; }
+.caminho::before { content: "CAMINHO  "; color: var(--vermelho); font-weight: 800; letter-spacing: 1pt; font-size: 7pt; }
+
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 8.5pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: var(--vinho); color: #fff; text-align: left; font-weight: 700; padding: 1.8mm 2.4mm; font-size: 8pt; }
+td { padding: 1.25mm 2.4mm; border-bottom: 1px solid var(--linha); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #FAF7F7; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.c, th.c { text-align: center; }
+tr.destaque td { background: #F7E3E4 !important; font-weight: 700; }
+table.mrp td, table.mrp th { text-align: center; font-variant-numeric: tabular-nums; }
+table.mrp td:first-child, table.mrp th:first-child { text-align: left; font-weight: 700; }
+table.mrp tr.ped td { color: var(--vermelho); font-weight: 800; }
+
+.card { border-radius: 3px; padding: 3.2mm 4mm 2.4mm; margin: 2mm 0 4mm; break-inside: avoid; border: 1px solid var(--linha); background: #fff; }
+.card .t { font-weight: 800; font-size: 8pt; letter-spacing: 1.4pt; text-transform: uppercase; margin-bottom: 1.4mm; display: block; }
+.card.info { background: var(--fundo2); border-left: 4px solid var(--vinho); }
+.card.info .t { color: var(--vinho); }
+.card.alerta { background: #FBEDED; border-left: 4px solid var(--vermelho); }
+.card.alerta .t { color: var(--vermelho); }
+.card.ok { background: #EEF6F1; border-left: 4px solid var(--verde); }
+.card.ok .t { color: var(--verde); }
+.card.dica { background: #FFF8EA; border-left: 4px solid var(--ambar); }
+.card.dica .t { color: var(--ambar); }
+.card.doc { background: #fff; border-left: 4px solid var(--suave); }
+.card.doc .t { color: var(--suave); }
+.card ul, .card ol { margin: 0 0 1mm; padding-left: 5mm; }
+.card p:last-child { margin-bottom: 1mm; }
+
+.passos { counter-reset: p; list-style: none; padding: 0; margin: 1mm 0 4mm; }
+.passos > li { counter-increment: p; position: relative; padding: 0 0 2.4mm 10mm; min-height: 7mm; break-inside: avoid; }
+.passos > li::before { content: counter(p); position: absolute; left: 0; top: -.4mm; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--vermelho); color: #fff; font-weight: 800; font-size: 8.4pt; text-align: center; line-height: 6.4mm; }
+.passos > li b:first-child { display: block; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
+.grid2 > .card, .grid3 > .card { margin: 0 0 1mm; }
+
+.fluxo { display: flex; margin: 2mm 0 5mm; break-inside: avoid; }
+.fluxo div { flex: 1; background: var(--vermelho); color: #fff; padding: 2.6mm 2mm 2.6mm 5mm; font-size: 8pt; font-weight: 700; line-height: 1.25; position: relative; clip-path: polygon(0 0, calc(100% - 3.5mm) 0, 100% 50%, calc(100% - 3.5mm) 100%, 0 100%, 3.5mm 50%); margin-right: -2mm; }
+.fluxo div:first-child { clip-path: polygon(0 0, calc(100% - 3.5mm) 0, 100% 50%, calc(100% - 3.5mm) 100%, 0 100%); padding-left: 3mm; }
+.fluxo div:nth-child(even) { background: var(--vinho); }
+.fluxo div span { display: block; font-weight: 400; font-size: 7pt; opacity: .85; margin-top: .6mm; }
+
+.formula { background: var(--vinho); color: #fff; padding: 3.5mm 5mm; font-weight: 700; font-size: 10.5pt; margin: 2mm 0 4mm; border-radius: 3px; break-inside: avoid; }
+.formula small { color: #F1D6D7; display: block; font-weight: 400; margin-top: 1mm; }
+
+.fonte { font-size: 7.4pt; color: var(--suave); margin: -2mm 0 4mm; }
+.fonte::before { content: "Fonte: "; font-weight: 700; }
+
+.chip { display: inline-block; font-size: 7pt; font-weight: 800; letter-spacing: .8pt; padding: .4mm 1.8mm; border-radius: 8px; background: var(--fundo); color: var(--vinho); vertical-align: 1px; }
+.chip.r { background: var(--vermelho); color: #fff; }
+.chip.v { background: var(--verde); color: #fff; }
+
+.exercicio { break-after: avoid; border: 1.5px solid var(--vermelho); border-radius: 4px; padding: 4mm 4.5mm 2mm; margin: 3mm 0 5mm; break-inside: avoid; }
+.exercicio .cab { display: flex; align-items: center; gap: 3mm; margin-bottom: 2.5mm; }
+.exercicio .cab b { background: var(--vermelho); color: #fff; padding: 1mm 3mm; font-size: 8pt; letter-spacing: 1pt; border-radius: 2px; }
+.exercicio .cab span { font-weight: 800; font-size: 10.5pt; }
+.resposta { border-left: 3px solid var(--verde); background: #F3F9F5; padding: 3mm 4mm 1.5mm; margin: 2mm 0 5mm; break-inside: avoid; font-size: 9pt; }
+.resposta .t { color: var(--verde); font-weight: 800; font-size: 8pt; letter-spacing: 1.2pt; display: block; margin-bottom: 1mm; }
+
+.sumario { list-style: none; padding: 0; margin: 0; }
+.sumario li { display: flex; align-items: baseline; padding: 1.5mm 0; border-bottom: 1px solid var(--linha); break-inside: avoid; }
+.sumario .n { font-family: "Inter Display"; font-weight: 900; color: var(--vermelho); width: 13mm; font-size: 13pt; }
+.sumario .tt { flex: 1; font-weight: 700; font-size: 10pt; }
+.sumario .tt small { display: block; font-weight: 400; }
+.sumario .pg { font-weight: 800; color: var(--vinho); width: 12mm; text-align: right; }
+
+.nivel { display: grid; grid-template-columns: 26mm 1fr; gap: 0; margin-bottom: 3mm; break-inside: avoid; border: 1px solid var(--linha); }
+.nivel .l { background: var(--vermelho); color: #fff; padding: 3mm; font-weight: 900; font-size: 10pt; line-height: 1.2; }
+.nivel .l small { color: #F5D9DA; display: block; font-weight: 500; font-size: 7.5pt; }
+.nivel:nth-child(even) .l { background: var(--vinho); }
+.nivel .r { padding: 2.6mm 4mm 1mm; font-size: 8.8pt; }
+.nivel .r ul { margin: 0; padding-left: 4.5mm; }
+
+.check { list-style: none; padding: 0; margin: 0 0 4mm; }
+.check li { padding: 1.2mm 0 1.2mm 7mm; position: relative; border-bottom: 1px dashed var(--linha); break-inside: avoid; }
+.check li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 3.4mm; height: 3.4mm; border: 1.5px solid var(--vermelho); border-radius: 1px; }
+
+.linha-tempo { display: flex; align-items: stretch; margin: 2mm 0 4mm; break-inside: avoid; }
+.linha-tempo div { flex: 1; text-align: center; padding: 2.4mm 1mm; font-size: 7.6pt; border-top: 4px solid var(--vermelho); background: var(--fundo2); margin-right: 1mm; }
+.linha-tempo div:nth-child(even) { border-top-color: var(--vinho); }
+.linha-tempo b { display: block; font-size: 9pt; }
+
+.manter { break-inside: avoid; }
+.quebra { break-before: page; }
+.dois-col { column-count: 2; column-gap: 7mm; }
+.dois-col .card, .dois-col table { break-inside: avoid; }
