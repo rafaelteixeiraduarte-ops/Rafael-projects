@@ -15,6 +15,7 @@ Ele trabalha pelo celular, então mensagens curtas e diretas.
 - `remotion-*`: oficiais do Remotion. Use para vídeos em React (como o vídeo Tachi-S).
 - `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `style-sampling`, `reverse-any-video`, `remotion-to-hyperframes`, `slideshow`, `figma`: oficiais da HeyGen (HyperFrames). Vídeos feitos em HTML, com cerca de 450 blocos prontos (transições, títulos, legendas). Rode com `npx hyperframes`.
 - `gsap-*`: oficiais da GreenSock. Animações GSAP, usadas junto com o HyperFrames.
+- Superpowers (obra/superpowers): `brainstorming`, `writing-plans`, `executing-plans`, `systematic-debugging`, `verification-before-completion` e outras. Método de trabalho: planejar, depurar e conferir antes de entregar.
 
 Os projetos do Remotion ficam em `src/`. Projetos HyperFrames ficam cada um na sua pasta dentro de `hyperframes/`.
 Antes de usar o HyperFrames, rode `npx hyperframes telemetry disable` para desligar o envio de estatísticas de uso.
