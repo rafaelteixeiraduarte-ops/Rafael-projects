@@ -7,7 +7,7 @@ SR = 44100
 BPM = 120
 Q = 60 / BPM
 INICIO = 0.6
-DUR_TOTAL = 24.5
+DUR_TOTAL = 29.5
 
 N = {"C4":261.63,"E4":329.63,"F4":349.23,"G4":392.0,"A4":440.0,"B3":246.94,
      "C5":523.25,"D5":587.33,"E5":659.25,"F5":698.46,"G5":783.99,"C3":130.81,"F3":174.61,"G3":196.0}
@@ -60,13 +60,37 @@ for k, a in enumerate(acordes):
 b = INICIO
 while b < fim_musica:
     soma(guizo(.09 if ((b-INICIO)/Q) % 1 == 0 else .05), b); b += Q/2
-# final: sininhos brilhando sobre um acorde (cena de Ano Novo)
-soma(pad([N["C3"],N["E4"],N["G4"]], 5.5, .04), fim_musica)
+# intervalo: sininhos brilhando (cena da van voando / mensagem)
+REPRISE = 21.5
+soma(pad([N["C3"],N["E4"],N["G4"]], REPRISE - fim_musica, .04), fim_musica)
 rng = np.random.default_rng(7)
 brilhos = [N["C5"]*2, N["E5"]*2, N["G5"]*2, N["G5"], N["E5"]]
 tb = fim_musica + 0.5
-while tb < DUR_TOTAL - 1.2:
+while tb < REPRISE - 0.3:
     soma(sino(brilhos[rng.integers(len(brilhos))], .5, .07), tb); tb += Q/2
+
+def whoosh(t0, dur, vol):
+    n = int(SR*dur); tt = np.arange(n)/SR
+    r = np.random.default_rng(int(t0*100)).standard_normal(n)
+    k = 30; r = np.convolve(r, np.ones(k)/k, mode="same")
+    env = np.sin(np.pi*tt/dur)**2
+    soma(r*env*vol*6, t0)
+whoosh(9.3, 1.6, .5)     # van voando na frente da lua
+whoosh(26.6, 1.2, .4)    # zoom da logo
+
+# reprise: últimos 4 compassos, terminando no zoom da logo
+reprise = [("F5",1),("F5",1),("F5",1.5),("F5",.5), ("F5",1),("E5",1),("E5",1),("E5",.5),("E5",.5),
+           ("G5",1),("G5",1),("F5",1),("D5",1), ("C5",4)]
+t = REPRISE
+for nota, d in reprise:
+    soma(sino(N[nota], d*Q, .32), t); t += d*Q
+for k, a in enumerate(["F","C","G","C"]):
+    soma(pad([N[x] for x in ACORDE[a]], 4*Q, .045), REPRISE + k*4*Q)
+    soma(sino(N[ACORDE[a][0]]*2, 1, .10), REPRISE + k*4*Q)
+b2 = REPRISE
+while b2 < REPRISE + 12*Q:
+    soma(guizo(.09 if ((b2-REPRISE)/Q) % 1 == 0 else .05), b2); b2 += Q/2
+fim_musica = REPRISE + 12*Q
 # acorde final brilhante
 for f in [N["C5"],N["E5"],N["G5"],N["C5"]*2]:
     soma(sino(f, 2, .12), fim_musica)
