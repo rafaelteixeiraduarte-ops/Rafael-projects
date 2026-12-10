@@ -7,7 +7,7 @@ SR = 44100
 BPM = 120
 Q = 60 / BPM
 INICIO = 0.6
-DUR_TOTAL = 18.0
+DUR_TOTAL = 23.0
 
 N = {"C4":261.63,"E4":329.63,"F4":349.23,"G4":392.0,"A4":440.0,"B3":246.94,
      "C5":523.25,"D5":587.33,"E5":659.25,"F5":698.46,"G5":783.99,"C3":130.81,"F3":174.61,"G3":196.0}
@@ -60,6 +60,13 @@ for k, a in enumerate(acordes):
 b = INICIO
 while b < fim_musica:
     soma(guizo(.09 if ((b-INICIO)/Q) % 1 == 0 else .05), b); b += Q/2
+# final: sininhos brilhando sobre um acorde (cena de Ano Novo)
+soma(pad([N["C3"],N["E4"],N["G4"]], 5.5, .04), fim_musica)
+rng = np.random.default_rng(7)
+brilhos = [N["C5"]*2, N["E5"]*2, N["G5"]*2, N["G5"], N["E5"]]
+tb = fim_musica + 0.5
+while tb < DUR_TOTAL - 1.2:
+    soma(sino(brilhos[rng.integers(len(brilhos))], .5, .07), tb); tb += Q/2
 # acorde final brilhante
 for f in [N["C5"],N["E5"],N["G5"],N["C5"]*2]:
     soma(sino(f, 2, .12), fim_musica)

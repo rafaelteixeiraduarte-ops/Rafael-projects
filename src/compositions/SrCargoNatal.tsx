@@ -12,7 +12,7 @@ import {
   Easing,
 } from "remotion";
 
-// Vídeo de Natal da SR Cargo — vertical 1080x1920, 18 s.
+// Vídeo de Natal e Ano Novo da SR Cargo — vertical 1080x1920, 23 s.
 // Cores tiradas da logo: laranja #E8650F e grafite #23262B.
 
 const cor = {
@@ -390,6 +390,130 @@ const CenaMensagem: React.FC = () => {
   );
 };
 
+const Fogos: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { width } = useVideoConfig();
+  const explosoes = [
+    { t: 5, x: 0.25, y: 520, c: cor.laranja },
+    { t: 18, x: 0.75, y: 440, c: cor.dourado },
+    { t: 34, x: 0.5, y: 330, c: cor.laranjaClaro },
+    { t: 52, x: 0.2, y: 1450, c: cor.dourado },
+    { t: 64, x: 0.8, y: 1400, c: cor.laranja },
+    { t: 85, x: 0.35, y: 420, c: cor.dourado },
+    { t: 98, x: 0.7, y: 1500, c: cor.laranjaClaro },
+  ];
+  return (
+    <AbsoluteFill>
+      {explosoes.map((e, k) => {
+        const f = frame - e.t;
+        if (f < 0 || f > 45) return null;
+        const raio = interpolate(f, [0, 30], [0, 230], {
+          ...clamp,
+          easing: Easing.out(Easing.cubic),
+        });
+        const op = interpolate(f, [0, 4, 25, 45], [0, 1, 1, 0], clamp);
+        return new Array(22).fill(0).map((_, i) => {
+          const ang = (i / 22) * Math.PI * 2 + k;
+          const x = e.x * width + Math.cos(ang) * raio;
+          const y = e.y + Math.sin(ang) * raio + f * f * 0.06;
+          return (
+            <div
+              key={`${k}-${i}`}
+              style={{
+                position: "absolute",
+                left: x - 6,
+                top: y - 6,
+                width: 12,
+                height: 12,
+                borderRadius: "50%",
+                background: e.c,
+                opacity: op,
+                boxShadow: `0 0 18px 6px ${e.c}`,
+              }}
+            />
+          );
+        });
+      })}
+    </AbsoluteFill>
+  );
+};
+
+const CenaAnoNovo: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const opacidade = useFade(150, 12, 14);
+  const titulo = spring({ frame: frame - 4, fps, config: { damping: 11 } });
+  // 2026 sobe e sai, 2027 entra no lugar
+  const troca = interpolate(frame, [40, 58], [0, 1], {
+    ...clamp,
+    easing: Easing.inOut(Easing.cubic),
+  });
+  const pulo = spring({ frame: frame - 58, fps, config: { damping: 8 } });
+  const ano = (txt: string, y: number, op: number, escala = 1) => (
+    <div
+      style={{
+        position: "absolute",
+        width: "100%",
+        textAlign: "center",
+        transform: `translateY(${y}px) scale(${escala})`,
+        opacity: op,
+        fontFamily: fonte,
+        fontWeight: 900,
+        fontStyle: "italic",
+        fontSize: 300,
+        lineHeight: 1,
+        color: cor.laranja,
+        textShadow: `0 0 60px ${cor.laranja}88`,
+      }}
+    >
+      {txt}
+    </div>
+  );
+  const sub = interpolate(frame, [70, 90], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: opacidade }}>
+      <Fogos />
+      <div
+        style={{
+          fontFamily: fonte,
+          fontWeight: 900,
+          fontStyle: "italic",
+          fontSize: 120,
+          lineHeight: 1.05,
+          textAlign: "center",
+          color: cor.branco,
+          transform: `scale(${titulo})`,
+          textShadow: "0 12px 40px rgba(0,0,0,0.6)",
+        }}
+      >
+        Próspero
+        <br />
+        Ano Novo!
+      </div>
+      <div style={{ position: "relative", width: "100%", height: 320, marginTop: 40, overflow: "hidden" }}>
+        {ano("2026", -troca * 320, 1 - troca)}
+        {ano("2027", (1 - troca) * 320, troca, 0.85 + 0.15 * pulo)}
+      </div>
+      <div
+        style={{
+          marginTop: 30,
+          fontFamily: fonte,
+          fontSize: 56,
+          fontWeight: 600,
+          lineHeight: 1.3,
+          textAlign: "center",
+          color: cor.branco,
+          opacity: sub,
+          transform: `translateY(${(1 - sub) * 30}px)`,
+        }}
+      >
+        Muita saúde, paz
+        <br />e sucesso para todos!
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const CenaFinal: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -416,7 +540,19 @@ const CenaFinal: React.FC = () => {
           transform: `translateY(${(1 - item(0)) * 40}px)`,
         }}
       >
-        Boas Festas!
+        Boas Festas
+      </div>
+      <div
+        style={{
+          fontFamily: fonte,
+          fontWeight: 800,
+          fontStyle: "italic",
+          fontSize: 64,
+          color: cor.laranja,
+          opacity: item(0),
+        }}
+      >
+        e Próspero 2027!
       </div>
       <div
         style={{
@@ -460,14 +596,17 @@ export const SrCargoNatal: React.FC = () => {
       <Sequence from={270} durationInFrames={165}>
         <CenaMensagem />
       </Sequence>
-      <Sequence from={425}>
+      <Sequence from={425} durationInFrames={150}>
+        <CenaAnoNovo />
+      </Sequence>
+      <Sequence from={565}>
         <CenaFinal />
       </Sequence>
       <Neve />
       <Luzes />
       <Audio
         src={staticFile("natal-jingle.wav")}
-        volume={(f) => interpolate(f, [500, 540], [1, 0], clamp)}
+        volume={(f) => interpolate(f, [650, 690], [1, 0], clamp)}
       />
     </AbsoluteFill>
   );
