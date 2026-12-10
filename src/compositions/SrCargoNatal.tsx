@@ -12,7 +12,7 @@ import {
   Easing,
 } from "remotion";
 
-// Vídeo de Natal e Ano Novo da SR Cargo — vertical 1080x1920, 23 s.
+// Vídeo de Natal e Ano Novo da SR Cargo — vertical 1080x1920, 24,5 s.
 // Cores tiradas da logo: laranja #E8650F e grafite #23262B.
 
 const cor = {
@@ -520,14 +520,36 @@ const CenaFinal: React.FC = () => {
   const opacidade = interpolate(frame, [0, 12], [0, 1], clamp);
   const s = spring({ frame, fps, config: { damping: 12 } });
   const item = (i: number) => interpolate(frame, [20 + i * 8, 36 + i * 8], [0, 1], clamp);
+  // Zoom final: o texto some e a logo cresce até o centro da tela.
+  const zoom = interpolate(frame, [100, 128], [0, 1], {
+    ...clamp,
+    easing: Easing.inOut(Easing.cubic),
+  });
+  const respira = interpolate(frame, [128, 170], [0, 0.04], clamp);
+  const brilho = interpolate(frame, [118, 128, 150], [0, 1, 0.35], clamp);
   const contatos = ["📞 (24) 97401-3219", "📞 (24) 99250-6766", "srcargo.com.br"];
   return (
     <AbsoluteFill
       style={{ alignItems: "center", justifyContent: "center", opacity: opacidade, paddingTop: 40 }}
     >
-      <div style={{ transform: `scale(${s})` }}>
+      <div
+        style={{
+          transform: `translateY(${zoom * 300}px) scale(${s * (1 + zoom * 0.4 + respira)})`,
+          filter: `drop-shadow(0 0 ${brilho * 70}px ${cor.laranja})`,
+          zIndex: 2,
+        }}
+      >
         <Logo largura={560} />
       </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          opacity: 1 - zoom,
+          transform: `translateY(${zoom * 120}px)`,
+        }}
+      >
       <div
         style={{
           marginTop: 80,
@@ -579,6 +601,7 @@ const CenaFinal: React.FC = () => {
           {c}
         </div>
       ))}
+      </div>
     </AbsoluteFill>
   );
 };
@@ -606,7 +629,7 @@ export const SrCargoNatal: React.FC = () => {
       <Luzes />
       <Audio
         src={staticFile("natal-jingle.wav")}
-        volume={(f) => interpolate(f, [650, 690], [1, 0], clamp)}
+        volume={(f) => interpolate(f, [695, 735], [1, 0], clamp)}
       />
     </AbsoluteFill>
   );
