@@ -16,7 +16,7 @@ import {
 import { ARQUIVO_LOGO, cores } from "../tachis/marca";
 
 // Convite do Café Natalino da Tachi-S (9:16).
-// Abre com o Papai Noel pendurando a bola (com uma foto da equipe dentro),
+// Abre com o Papai Noel pendurando a bola (com a logo da Tachi-S animada dentro),
 // depois as fotos e frases do ano, o convite, a brincadeira do chocolate e Boas Festas.
 
 const clamp = {
@@ -176,13 +176,172 @@ const FundoBolas: React.FC = () => (
   </AbsoluteFill>
 );
 
-// ---------- Cena 1: a bola com a foto da equipe ----------
+// ---------- Cena 1: a bola com a logo da Tachi-S ----------
+
+// Animação da logo da Tachi-S dentro da bola:
+// o símbolo gira e aparece, sobe, o nome é revelado, um brilho passa,
+// e depois tudo flutua com estrelinhas piscando e um anel dourado pulsando.
+const LogoNaBola: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame - BOLA_APARECE;
+
+  const fundo = interpolate(t, [0, 12], [0, 1], clamp);
+  const raios = t * 0.6; // giro lento dos raios dourados
+
+  // 1) símbolo aparece girando no centro
+  const simbolo = spring({ frame: t - 8, fps, config: { damping: 11, mass: 0.9 } });
+  const giro = interpolate(simbolo, [0, 1], [-200, 0]);
+  // 2) símbolo sobe para dar lugar ao nome
+  const sobe = spring({ frame: t - 42, fps, config: { damping: 16 } });
+  const simboloY = interpolate(sobe, [0, 1], [0, -70]);
+  const simboloEscala = interpolate(sobe, [0, 1], [1.35, 1]);
+  // 3) nome revelado da esquerda para a direita
+  const nome = interpolate(t, [52, 74], [0, 100], {
+    ...clamp,
+    easing: Easing.out(Easing.cubic),
+  });
+  const nomeY = interpolate(sobe, [0, 1], [30, 0]);
+  // 4) brilho passando por cima
+  const brilho = interpolate(t, [80, 108], [-60, 160], clamp);
+  // 5) depois: flutua e dá uma virada no símbolo
+  const flutua = t > 74 ? Math.sin((t - 74) / 14) * 6 : 0;
+  const virada = interpolate(t, [150, 175], [0, 360], {
+    ...clamp,
+    easing: Easing.inOut(Easing.cubic),
+  });
+  // anel dourado que pulsa quando o nome termina de aparecer
+  const pulso = interpolate(t, [70, 100], [0, 1], clamp);
+  const pulso2 = interpolate(t, [175, 205], [0, 1], clamp);
+
+  const estrelas = new Array(10).fill(0).map((_, i) => {
+    const ang = random(`a${i}`) * Math.PI * 2;
+    const dist = 150 + random(`d${i}`) * 80;
+    const fase = random(`f${i}`) * 40;
+    const pisca = Math.max(0, Math.sin((t - 60 + fase) / 9));
+    return {
+      x: BOLA.raio + Math.cos(ang) * dist,
+      y: BOLA.raio + Math.sin(ang) * dist,
+      tamanho: 14 + random(`s${i}`) * 16,
+      opacidade: t > 60 ? pisca : 0,
+    };
+  });
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: BOLA.x - BOLA.raio,
+        top: BOLA.y - BOLA.raio,
+        width: BOLA.raio * 2,
+        height: BOLA.raio * 2,
+        borderRadius: "50%",
+        overflow: "hidden",
+        opacity: fundo,
+        background: `radial-gradient(circle at 50% 45%, #FFFFFF 0%, ${creme} 55%, #EBD9B4 100%)`,
+      }}
+    >
+      {/* raios dourados girando devagar */}
+      <div
+        style={{
+          position: "absolute",
+          inset: -120,
+          background: `repeating-conic-gradient(from ${raios}deg, rgba(243,201,105,0.18) 0deg 10deg, rgba(243,201,105,0) 10deg 20deg)`,
+        }}
+      />
+      {/* anéis que pulsam */}
+      {[pulso, pulso2].map((p, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: BOLA.raio - 60 - p * 200,
+            top: BOLA.raio - 60 - p * 200,
+            width: 120 + p * 400,
+            height: 120 + p * 400,
+            borderRadius: "50%",
+            border: `6px solid ${dourado}`,
+            opacity: p > 0 && p < 1 ? 1 - p : 0,
+          }}
+        />
+      ))}
+      {/* estrelinhas */}
+      {estrelas.map((e, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: e.x - e.tamanho / 2,
+            top: e.y - e.tamanho / 2,
+            width: e.tamanho,
+            height: e.tamanho,
+            background: "#E3B341",
+            clipPath:
+              "polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%)",
+            opacity: e.opacidade,
+            transform: `scale(${0.5 + e.opacidade * 0.5})`,
+          }}
+        />
+      ))}
+      {/* logo */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          transform: `translateY(${flutua}px)`,
+        }}
+      >
+        <Img
+          src={staticFile("tachis-simbolo.png")}
+          style={{
+            height: 150,
+            transform: `translateY(${simboloY + 55}px) scale(${simbolo * simboloEscala}) rotate(${giro}deg) scaleX(${Math.cos((virada * Math.PI) / 180)})`,
+            opacity: Math.min(1, simbolo * 1.5),
+          }}
+        />
+        <div
+          style={{
+            marginTop: 26,
+            position: "relative",
+            transform: `translateY(${nomeY - 20}px)`,
+            clipPath: `inset(0 ${100 - nome}% 0 0)`,
+          }}
+        >
+          <Img src={staticFile("tachis-nome.png")} style={{ width: 360, display: "block" }} />
+        </div>
+      </div>
+      {/* brilho passando */}
+      <div
+        style={{
+          position: "absolute",
+          top: -40,
+          bottom: -40,
+          left: `${brilho}%`,
+          width: 110,
+          background:
+            "linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent)",
+          transform: "skewX(-20deg)",
+        }}
+      />
+      {/* reflexo do vidro */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(circle at 30% 26%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 32%)",
+        }}
+      />
+    </div>
+  );
+};
 
 const CenaBola: React.FC = () => {
   const frame = useCurrentFrame();
-  const entra = usePop(BOLA_APARECE + 4, 16);
-  const brilho = interpolate(frame, [BOLA_APARECE + 30, BOLA_APARECE + 75], [-50, 150], clamp);
-  const zoomFoto = interpolate(frame, [BOLA_APARECE, T_BOLA], [1.25, 1.05], clamp);
   const zoom = interpolate(frame, [T_BOLA - 45, T_BOLA], [1, 2.8], {
     ...clamp,
     easing: Easing.in(Easing.cubic),
@@ -193,51 +352,7 @@ const CenaBola: React.FC = () => {
       <AbsoluteFill
         style={{ transform: `scale(${zoom})`, transformOrigin: `${BOLA.x}px ${BOLA.y}px` }}
       >
-        <div
-          style={{
-            position: "absolute",
-            left: BOLA.x - BOLA.raio,
-            top: BOLA.y - BOLA.raio,
-            width: BOLA.raio * 2,
-            height: BOLA.raio * 2,
-            borderRadius: "50%",
-            overflow: "hidden",
-            opacity: entra,
-            background: creme,
-          }}
-        >
-          <Img
-            src={foto("foto2.jpg")}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "50% 35%",
-              transform: `scale(${zoomFoto})`,
-            }}
-          />
-          {/* reflexo do vidro */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 35%)",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              top: -40,
-              bottom: -40,
-              left: `${brilho}%`,
-              width: 90,
-              background:
-                "linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent)",
-              transform: "skewX(-20deg)",
-            }}
-          />
-        </div>
+        <LogoNaBola />
         <OffthreadVideo
           src={staticFile("cafe-2-alpha.webm")}
           transparent
