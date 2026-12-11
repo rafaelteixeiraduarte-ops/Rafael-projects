@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { Intro, introSchemaDefaults } from "./compositions/Intro";
 import { Teste8s } from "./compositions/Teste8s";
+import { Momento } from "./compositions/Momento";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
 // Cada <Composition> é um vídeo que pode ser renderizado.
@@ -38,6 +39,14 @@ export const RemotionRoot: React.FC = () => {
         id="Teste8s"
         component={Teste8s}
         durationInFrames={240}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Momento"
+        component={Momento}
+        durationInFrames={302}
         fps={30}
         width={1080}
         height={1920}
