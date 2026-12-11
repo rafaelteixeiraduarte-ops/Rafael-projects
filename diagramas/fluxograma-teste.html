@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como investigar consumo duplicado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-paper:#f5f5f5; --color-ink:#2d3142; --color-muted:#4f5d75; --color-accent:#bf4520;
+      --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
+    body { font-family:var(--font-sans); background:var(--color-paper); color:var(--color-ink); min-height:100vh;
+      display:flex; align-items:center; justify-content:center; padding:3rem 2rem; }
+    .frame { max-width:1200px; width:100%; }
+    .diagram-container { width:100%; overflow-x:auto; }
+    .eyebrow { font-family:var(--font-mono); font-size:0.66rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--color-muted); margin-bottom:0.5rem; }
+    h1 { font-family:var(--font-serif); font-size:clamp(1.5rem,2.4vw + 0.75rem,2rem); font-weight:400; letter-spacing:-0.02em; line-height:1.15; margin-bottom:1.5rem; }
+    svg { width:100%; min-width:960px; display:block; }
+    @media print { .diagram-container { overflow-x:visible; } svg { min-width:0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Fluxograma · teste</p>
+    <h1>Como investigar consumo duplicado</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fluxograma-teste-title fluxograma-teste-desc">
+        <title id="fluxograma-teste-title">Como investigar consumo duplicado</title>
+        <desc id="fluxograma-teste-desc">Passos para confirmar se uma divergência de estoque vem de baixa duplicada em retrabalho.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- arrows -->
+        <g fill="none" stroke-width="1.2">
+          <line x1="360" y1="88" x2="360" y2="128" stroke="#4f5d75" marker-end="url(#arrow)"/>
+          <line x1="360" y1="184" x2="360" y2="216" stroke="#4f5d75" marker-end="url(#arrow)"/>
+          <line x1="360" y1="304" x2="360" y2="344" stroke="#4f5d75" marker-end="url(#arrow)"/>
+          <line x1="460" y1="260" x2="560" y2="260" stroke="#4f5d75" marker-end="url(#arrow)"/>
+          <line x1="360" y1="400" x2="360" y2="432" stroke="#4f5d75" marker-end="url(#arrow)"/>
+          <line x1="360" y1="520" x2="360" y2="560" stroke="#bf4520" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+          <line x1="460" y1="476" x2="560" y2="476" stroke="#4f5d75" marker-end="url(#arrow)"/>
+          <line x1="360" y1="616" x2="360" y2="656" stroke="#4f5d75" marker-end="url(#arrow)"/>
+        </g>
+
+        <!-- arrow labels -->
+        <g font-family="Geist Mono, monospace" font-size="10" font-weight="500" letter-spacing="0.08em">
+          <rect x="372" y="316" width="32" height="16" fill="#f5f5f5"/><text x="388" y="328" text-anchor="middle" fill="#4f5d75">SIM</text>
+          <rect x="494" y="236" width="32" height="16" fill="#f5f5f5"/><text x="510" y="248" text-anchor="middle" fill="#4f5d75">NÃO</text>
+          <rect x="372" y="532" width="32" height="16" fill="#f5f5f5"/><text x="388" y="544" text-anchor="middle" fill="#bf4520">SIM</text>
+          <rect x="494" y="452" width="32" height="16" fill="#f5f5f5"/><text x="510" y="464" text-anchor="middle" fill="#4f5d75">NÃO</text>
+        </g>
+
+        <!-- nodes -->
+        <g font-family="Geist, sans-serif" text-anchor="middle">
+          <rect x="240" y="40" width="240" height="48" rx="24" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="360" y="61" font-size="14" font-weight="600" fill="#2d3142">Divergência detectada</text>
+          <text x="360" y="77" font-family="Geist Mono, monospace" font-size="10" fill="#4f5d75">estoque ≠ teórico</text>
+
+          <rect x="240" y="128" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="360" y="152" font-size="14" font-weight="600" fill="#2d3142">Puxar histórico do IFS</text>
+          <text x="360" y="169" font-family="Geist Mono, monospace" font-size="10" fill="#4f5d75">transações por material</text>
+
+          <polygon points="360,216 460,260 360,304 260,260" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="360" y="257" font-size="13" font-weight="600" fill="#2d3142">Consumo maior</text>
+          <text x="360" y="273" font-size="13" font-weight="600" fill="#2d3142">que a produção?</text>
+
+          <rect x="240" y="344" width="240" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="360" y="368" font-size="14" font-weight="600" fill="#2d3142">Parear consumo × produção</text>
+          <text x="360" y="385" font-family="Geist Mono, monospace" font-size="10" fill="#4f5d75">terminal · ordem · horário</text>
+
+          <polygon points="360,432 460,476 360,520 260,476" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="360" y="473" font-size="13" font-weight="600" fill="#2d3142">Teve retrabalho</text>
+          <text x="360" y="489" font-size="13" font-weight="600" fill="#2d3142">no período?</text>
+
+          <rect x="240" y="560" width="240" height="56" rx="6" fill="#f9ece8" stroke="#bf4520" stroke-width="1.4"/>
+          <text x="360" y="584" font-size="14" font-weight="600" fill="#bf4520">Baixa duplicada confirmada</text>
+          <text x="360" y="601" font-family="Geist Mono, monospace" font-size="10" fill="#4f5d75">componente consumido 2×</text>
+
+          <rect x="240" y="656" width="240" height="48" rx="24" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="360" y="677" font-size="14" font-weight="600" fill="#2d3142">Ajustar e avisar o PCP</text>
+          <text x="360" y="693" font-family="Geist Mono, monospace" font-size="10" fill="#4f5d75">evidência anexada</text>
+
+          <rect x="560" y="236" width="200" height="48" rx="24" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="660" y="257" font-size="14" font-weight="600" fill="#2d3142">Sem duplicidade</text>
+          <text x="660" y="273" font-family="Geist Mono, monospace" font-size="10" fill="#4f5d75">encerrar</text>
+
+          <rect x="560" y="448" width="200" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+          <text x="660" y="472" font-size="14" font-weight="600" fill="#2d3142">Buscar outra causa</text>
+          <text x="660" y="489" font-family="Geist Mono, monospace" font-size="10" fill="#4f5d75">MRB · COUNT-IN · perdas</text>
+        </g>
+
+        <!-- legend -->
+        <line x1="40" y1="736" x2="920" y2="736" stroke="rgba(45,49,66,0.15)"/>
+        <g font-family="Geist Mono, monospace" font-size="10" fill="#4f5d75" letter-spacing="0.06em">
+          <rect x="240" y="756" width="32" height="16" rx="8" fill="#ffffff" stroke="#2d3142"/><text x="280" y="768">INÍCIO / FIM</text>
+          <rect x="392" y="756" width="32" height="16" rx="3" fill="#ffffff" stroke="#2d3142"/><text x="432" y="768">ETAPA</text>
+          <polygon points="516,756 532,764 516,772 500,764" fill="#ffffff" stroke="#2d3142"/><text x="540" y="768">DECISÃO</text>
+          <rect x="624" y="756" width="32" height="16" rx="3" fill="#f9ece8" stroke="#bf4520"/><text x="664" y="768">PONTO-CHAVE</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
