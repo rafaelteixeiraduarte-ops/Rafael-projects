@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SR Cargo Transportes Urgentes | Coletas urgentes e cargas em geral</title>
+<meta name="description" content="Coletas urgentes e cargas em geral com Fiorino, Van e VUC. Há mais de 10 anos em Itatiaia-RJ, atendendo todo o Brasil. Peça sua cotação pelo WhatsApp.">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="SR Cargo Transportes Urgentes">
+<meta property="og:description" content="Sua carga urgente no destino certo. Coletas com Fiorino, Van e VUC em todo o Brasil. Cotação rápida pelo WhatsApp.">
+<meta property="og:image" content="img/logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --laranja:#EE6A12; --laranja2:#FF8A34; --grafite:#23262B; --noite:#111214;
+    --card:#1A1C20; --linha:#2A2D33; --texto:#F3F3F3; --suave:#A7ABB3; --verde:#25D366;
+    --raio:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--noite);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--laranja)}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,6vw,42px);font-weight:800;margin:10px 0 14px}
+  .lead{color:var(--suave);font-size:17px;max-width:640px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:17px;border-radius:999px;padding:16px 26px;transition:transform .15s,box-shadow .15s;cursor:pointer;border:0}
+  .btn:active{transform:scale(.97)}
+  .btn-wpp{background:var(--verde);color:#062b14;box-shadow:0 10px 30px rgba(37,211,102,.25)}
+  .btn-wpp:hover{box-shadow:0 14px 40px rgba(37,211,102,.4)}
+  .btn-sec{background:transparent;color:var(--texto);border:2px solid var(--linha)}
+  .btn-sec:hover{border-color:var(--laranja)}
+  .ico{width:22px;height:22px;flex:none}
+
+  /* topo */
+  header{position:sticky;top:0;z-index:50;background:rgba(17,18,20,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo-chip{background:#fff;border-radius:12px;padding:6px 12px}
+  .logo-chip img{height:34px;width:auto}
+  header nav{display:none;gap:26px;font-weight:600;color:var(--suave);font-size:15px}
+  header nav a:hover{color:var(--texto)}
+  header .btn{padding:10px 18px;font-size:15px}
+  @media(min-width:900px){header nav{display:flex}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:56px 0 0;background:radial-gradient(circle at 70% 20%,rgba(238,106,18,.22),transparent 55%)}
+  .hero h1{font-size:clamp(38px,9vw,66px);font-weight:900;margin:14px 0 18px}
+  .hero h1 em{font-style:italic;color:var(--laranja)}
+  .hero .lead{font-size:18px}
+  .hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}
+  .hero .nota{font-size:14px;color:var(--suave)}
+  .estrada{position:relative;height:190px;margin-top:40px}
+  .estrada::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;background:repeating-linear-gradient(90deg,#3a3d44 0 40px,transparent 40px 70px);animation:faixa 1s linear infinite}
+  @keyframes faixa{to{background-position:70px 0}}
+  .comboio{position:absolute;bottom:26px;display:flex;align-items:flex-end;gap:40px;animation:anda 14s linear infinite}
+  .comboio svg{height:auto}
+  @keyframes anda{from{transform:translateX(-110%)}to{transform:translateX(110vw)}}
+  .roda{transform-box:fill-box;transform-origin:center;animation:gira .5s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  /* números */
+  .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-10px}
+  .num{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);padding:20px 12px;text-align:center}
+  .num b{display:block;font-size:clamp(24px,6vw,38px);font-weight:900;color:var(--laranja)}
+  .num span{font-size:13px;color:var(--suave)}
+
+  /* cards */
+  .grid{display:grid;gap:16px;margin-top:32px}
+  @media(min-width:700px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+  .card{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);padding:26px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--laranja);transform:translateY(-3px)}
+  .card .n{font-size:13px;font-weight:800;color:var(--laranja)}
+  .card h3{font-size:21px;margin:8px 0 8px}
+  .card p{color:var(--suave);font-size:15.5px}
+  .card .emoji{font-size:34px}
+  .destaque{border-color:var(--laranja);background:linear-gradient(160deg,rgba(238,106,18,.16),var(--card) 60%)}
+  .selo{display:inline-block;background:var(--laranja);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+
+  /* frota */
+  .veic{text-align:center}
+  .veic .desenho{background:radial-gradient(circle at 50% 70%,rgba(238,106,18,.15),transparent 70%);border-radius:16px;padding:16px 6px 4px;margin-bottom:12px}
+  .veic ul{list-style:none;color:var(--suave);font-size:15px;margin-top:10px}
+  .veic li{padding:4px 0}
+  .veic li::before{content:"✓ ";color:var(--laranja);font-weight:800}
+
+  /* passos */
+  .passos{counter-reset:p}
+  .passo{display:flex;gap:16px;align-items:flex-start}
+  .passo .b{flex:none;width:48px;height:48px;border-radius:50%;background:var(--laranja);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+
+  /* formulário */
+  .cotacao{background:linear-gradient(180deg,#17181b,#121316);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  form{background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:24px;margin-top:28px;display:grid;gap:14px}
+  @media(min-width:700px){form{grid-template-columns:1fr 1fr;padding:32px}.full{grid-column:1/-1}}
+  label{font-size:14px;font-weight:600;color:var(--suave);display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--texto);background:#0f1012;border:1.5px solid var(--linha);border-radius:12px;padding:14px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--laranja)}
+  textarea{min-height:90px;resize:vertical}
+  .previa{font-size:14px;color:var(--suave);background:#0f1012;border:1px dashed var(--linha);border-radius:12px;padding:14px;white-space:pre-line}
+
+  /* regiões / parceiros */
+  .regioes{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .regioes span{background:var(--card);border:1px solid var(--linha);padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px}
+  .regioes span.br{border-color:var(--laranja);color:var(--laranja)}
+  .parceiros{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+  @media(min-width:800px){.parceiros{grid-template-columns:repeat(4,1fr)}}
+  .parceiros div{background:#fff;border-radius:16px;height:90px;display:grid;place-items:center;padding:14px 20px}
+  .parceiros img{max-height:48px;width:auto;object-fit:contain}
+
+  /* faq */
+  details{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:18px 20px;margin-top:12px}
+  summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";color:var(--laranja);font-size:24px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--suave);margin-top:10px}
+
+  /* chamada final + rodapé */
+  .final{text-align:center;background:radial-gradient(circle at 50% 0%,rgba(238,106,18,.25),transparent 60%)}
+  .final .lead{margin:0 auto 26px}
+  footer{border-top:4px solid var(--laranja);background:#0c0d0f;padding:48px 0 110px;color:var(--suave);font-size:15px}
+  footer .grid{margin-top:0}
+  footer h4{color:var(--laranja);font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+  footer a:hover{color:var(--texto)}
+  footer p{margin:4px 0}
+  .cnpj{margin-top:30px;font-size:13px;opacity:.7}
+
+  /* botão flutuante */
+  .flutuante{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:62px;height:62px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:pulso 2.2s infinite}
+  .flutuante svg{width:34px;height:34px;color:#fff}
+  @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  /* aparecer ao rolar */
+  .rev{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .rev.on{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}.comboio,.roda,.estrada::after,.flutuante{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#topo" class="logo-chip" aria-label="SR Cargo"><img src="img/logo.png" alt="SR Cargo"></a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#frota">Frota</a>
+      <a href="#como">Como funciona</a>
+      <a href="#cotacao">Cotação</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-wpp" data-wpp="Olá! Vim pelo site e gostaria de um atendimento." href="#">
+      <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">Transportes urgentes · Itatiaia – RJ</span>
+      <h1>Sua carga urgente,<br><em>no destino certo.</em></h1>
+      <p class="lead">Há mais de 10 anos fazendo coletas urgentes e transporte de cargas com <b>Fiorino, Van e VUC</b>, saindo do eixo Rio–São Paulo para todo o Brasil.</p>
+      <div class="acoes">
+        <a class="btn btn-wpp" data-wpp="Olá! Preciso de uma cotação de frete." href="#">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>Pedir cotação no WhatsApp
+        </a>
+        <a class="btn btn-sec" href="#servicos">Ver serviços</a>
+      </div>
+      <p class="nota">⚡ Resposta rápida em horário comercial</p>
+    </div>
+    <div class="estrada" aria-hidden="true">
+      <div class="comboio" id="comboio"></div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <div class="wrap">
+    <div class="numeros rev">
+      <div class="num"><b data-conta="10" data-pre="+">+10</b><span>anos de experiência</span></div>
+      <div class="num"><b data-conta="10000" data-pre="+">+10.000</b><span>operações realizadas</span></div>
+      <div class="num"><b>Brasil</b><span>atendimento nacional</span></div>
+    </div>
+  </div>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <span class="tag rev">Serviços</span>
+      <h2 class="rev">O que a SR Cargo faz por você</h2>
+      <p class="lead rev">Soluções para diferentes necessidades de transporte, com comunicação direta do começo ao fim.</p>
+      <div class="grid c4">
+        <div class="card destaque rev">
+          <span class="selo">Prioridade</span>
+          <div class="emoji">🚨</div>
+          <h3>Coletas urgentes</h3>
+          <p>Prazos curtos e resposta rápida. Alinhamos origem, destino e detalhes direto com você e acompanhamos cada etapa.</p>
+        </div>
+        <div class="card rev">
+          <span class="n">02</span>
+          <div class="emoji">📦</div>
+          <h3>Cargas dedicadas</h3>
+          <p>Veículo exclusivo para a sua carga, sem paradas para outros clientes. Mais agilidade e segurança.</p>
+        </div>
+        <div class="card rev">
+          <span class="n">03</span>
+          <div class="emoji">🛣️</div>
+          <h3>Rotas nacionais</h3>
+          <p>Fretes entre cidades e estados, com base no Sul Fluminense e atuação em todo o território nacional.</p>
+        </div>
+        <div class="card rev">
+          <span class="n">04</span>
+          <div class="emoji">🌱</div>
+          <h3>Operações sustentáveis</h3>
+          <p>Rotas planejadas e melhor aproveitamento dos veículos, para reduzir desperdício e deslocamento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FROTA -->
+  <section id="frota" style="padding-top:20px">
+    <div class="wrap">
+      <span class="tag rev">Frota</span>
+      <h2 class="rev">O veículo certo para cada carga</h2>
+      <p class="lead rev">Veículos leves de carga: mais rápidos para sair, mais fáceis de circular e ideais para urgências.</p>
+      <div class="grid c3">
+        <div class="card veic rev">
+          <div class="desenho" data-veic="fiorino"></div>
+          <h3>Fiorino</h3>
+          <p>Ágil e econômica para pequenos volumes.</p>
+          <ul><li>Documentos e peças</li><li>Entregas expressas</li><li>Centros urbanos</li></ul>
+        </div>
+        <div class="card veic rev">
+          <div class="desenho" data-veic="van"></div>
+          <h3>Van</h3>
+          <p>Volume médio com rapidez de carro.</p>
+          <ul><li>Coletas urgentes</li><li>Cargas fracionadas</li><li>Viagens entre estados</li></ul>
+        </div>
+        <div class="card veic rev">
+          <div class="desenho" data-veic="vuc"></div>
+          <h3>VUC</h3>
+          <p>Mais espaço, com acesso a áreas urbanas.</p>
+          <ul><li>Cargas maiores e paletizadas</li><li>Operações dedicadas</li><li>Abastecimento de fábricas</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como" style="padding-top:20px">
+    <div class="wrap">
+      <span class="tag rev">Como funciona</span>
+      <h2 class="rev">Simples assim</h2>
+      <div class="grid c3 passos">
+        <div class="card passo rev"><div class="b">1</div><div><h3>Você chama</h3><p>Mande origem, destino e o tipo de carga pelo WhatsApp ou pelo formulário abaixo.</p></div></div>
+        <div class="card passo rev"><div class="b">2</div><div><h3>Cotação rápida</h3><p>Indicamos o melhor veículo e passamos valor e prazo.</p></div></div>
+        <div class="card passo rev"><div class="b">3</div><div><h3>Coleta e entrega</h3><p>Coletamos e mantemos você informado até a entrega.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COTAÇÃO -->
+  <section id="cotacao" class="cotacao">
+    <div class="wrap">
+      <span class="tag rev">Cotação rápida</span>
+      <h2 class="rev">Peça seu frete em 30 segundos</h2>
+      <p class="lead rev">Preencha e toque em enviar: o WhatsApp abre com a mensagem pronta. É só mandar.</p>
+      <form id="form" class="rev" novalidate>
+        <div><label for="nome">Seu nome *</label><input id="nome" required placeholder="Ex.: Ana Souza" autocomplete="name"></div>
+        <div><label for="empresa">Empresa</label><input id="empresa" placeholder="Opcional" autocomplete="organization"></div>
+        <div><label for="origem">Origem (cidade) *</label><input id="origem" required placeholder="Ex.: Resende - RJ"></div>
+        <div><label for="destino">Destino (cidade) *</label><input id="destino" required placeholder="Ex.: São Paulo - SP"></div>
+        <div><label for="carga">O que vai transportar? *</label><input id="carga" required placeholder="Ex.: 3 caixas de peças, 200 kg"></div>
+        <div><label for="veiculo">Veículo</label>
+          <select id="veiculo"><option>Não sei, me indiquem</option><option>Fiorino</option><option>Van</option><option>VUC</option></select></div>
+        <div class="full"><label for="quando">Quando precisa?</label>
+          <select id="quando"><option>Urgente (hoje)</option><option>Amanhã</option><option>Nos próximos dias</option><option>Só quero saber o valor</option></select></div>
+        <div class="full"><label for="obs">Observações</label><textarea id="obs" placeholder="Medidas, horário de coleta, se precisa de ajudante..."></textarea></div>
+        <div class="full previa" id="previa">A prévia da sua mensagem aparece aqui.</div>
+        <div class="full"><button class="btn btn-wpp" style="width:100%" type="submit">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>Enviar pelo WhatsApp</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ABRANGÊNCIA -->
+  <section id="abrangencia">
+    <div class="wrap">
+      <span class="tag rev">Abrangência</span>
+      <h2 class="rev">No centro das principais rotas do Sudeste</h2>
+      <p class="lead rev">De Itatiaia, no eixo entre São Paulo e Rio de Janeiro, no coração do polo automotivo do Sul Fluminense.</p>
+      <div class="regioes rev">
+        <span>📍 Sul Fluminense – RJ</span>
+        <span>São Paulo e interior – SP</span>
+        <span>São José dos Pinhais / Curitiba – PR</span>
+        <span class="br">🇧🇷 Todo o Brasil</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCEIROS -->
+  <section id="parceiros" style="padding-top:10px">
+    <div class="wrap">
+      <span class="tag rev">Parceiros e fornecedores</span>
+      <h2 class="rev">Boas conexões, operação segura</h2>
+      <div class="parceiros rev">
+        <div><img src="img/partner-axa-seguradora.png" alt="AXA Seguros" loading="lazy"></div>
+        <div><img src="img/partner-buonny.png" alt="Buonny" loading="lazy"></div>
+        <div><img src="img/partner-bsoft-tms.png" alt="Bsoft TMS" loading="lazy"></div>
+        <div><img src="img/partner-truckpad.png" alt="TruckPad" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap" style="max-width:820px">
+      <span class="tag rev">Dúvidas</span>
+      <h2 class="rev">Perguntas frequentes</h2>
+      <details class="rev"><summary>O que preciso informar para a cotação?</summary><p>Origem, destino, o que vai ser transportado (peso, quantidade ou medidas) e para quando precisa. Com isso a gente indica o veículo e passa valor e prazo.</p></details>
+      <details class="rev"><summary>Vocês atendem fora do Rio de Janeiro?</summary><p>Sim. A base fica em Itatiaia–RJ, mas fazemos fretes entre cidades e estados em todo o Brasil.</p></details>
+      <details class="rev"><summary>Consigo acompanhar minha carga?</summary><p>Sim. Acompanhamos cada etapa da operação e mantemos você informado pelo WhatsApp até a entrega.</p></details>
+      <details class="rev"><summary>Tem algo que vocês não transportam?</summary><p>Não fazemos mudanças residenciais nem transporte de produtos perigosos. Para o resto, fale com a gente.</p></details>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <h2 class="rev">O que podemos levar para você hoje?</h2>
+      <p class="lead rev">Fale direto com a nossa equipe e receba sua cotação.</p>
+      <a class="btn btn-wpp rev" data-wpp="Olá! Preciso de uma cotação de frete." href="#">
+        <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="grid c3">
+      <div>
+        <div class="logo-chip" style="display:inline-block;margin-bottom:14px"><img src="img/logo.png" alt="SR Cargo" style="height:44px;width:auto"></div>
+        <p>Transportes urgentes e cargas em geral com foco em veículos leves de carga e atuação nacional.</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p><a data-wpp="Olá! Vim pelo site." href="#">WhatsApp: (24) 97401-3219</a></p>
+        <p><a href="tel:+5524992506766">Telefone: (24) 99250-6766</a></p>
+        <p><a href="mailto:contato@srcargo.com.br">contato@srcargo.com.br</a></p>
+        <p><a href="mailto:srcargo@outlook.com">srcargo@outlook.com</a></p>
+      </div>
+      <div>
+        <h4>Endereço</h4>
+        <p>Avenida dos Expedicionários, 373<br>Centro – Itatiaia – RJ<br>CEP 27580-000</p>
+        <p style="margin-top:8px"><a style="color:var(--laranja);font-weight:700" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenida+dos+Expedicion%C3%A1rios+373+Itatiaia+RJ">Abrir no mapa →</a></p>
+      </div>
+    </div>
+    <p class="cnpj">SR Cargo Transportes Urgentes e Com. em Geral Ltda · CNPJ 21.778.447/0001-66</p>
+  </div>
+</footer>
+
+<a class="flutuante" data-wpp="Olá! Vim pelo site e gostaria de um atendimento." href="#" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp" fill="#fff"/></svg>
+</a>
+
+<!-- ícone do WhatsApp -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wpp" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.3-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.4.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></symbol>
+</svg>
+
+<script>
+  // ===== Configuração: número do WhatsApp de atendimento (só números, com 55 e DDD) =====
+  const WHATSAPP = "5524974013219";
+
+  const linkWpp = (msg) => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  document.querySelectorAll("[data-wpp]").forEach((a) => {
+    a.href = linkWpp(a.dataset.wpp);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  // ===== Desenhos dos veículos (os mesmos do vídeo de Natal) =====
+  const C = { l: "#EE6A12", g: "#23262B", b: "#F4F4F4", v: "#7FB3D5", d: "#FFD27A" };
+  const roda = (cx, r) => `<g class="roda"><circle cx="${cx}" cy="${176 - r}" r="${r}" fill="#111"/><circle cx="${cx}" cy="${176 - r}" r="${r * 0.46}" fill="#9AA0A8"/><rect x="${cx - 2}" y="${180 - 2 * r}" width="4" height="${2 * r - 8}" fill="#555"/></g>`;
+  const marca = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-style="italic" font-size="${t}" fill="${C.g}">SR<tspan fill="${C.l}"> CARGO</tspan></text>`;
+  const VEIC = {
+    fiorino: `<path d="M30 152 L30 96 Q32 74 56 72 L232 72 L262 76 L302 110 L336 118 Q348 122 348 136 L348 152 Z" fill="${C.b}"/><path d="M240 84 L262 86 L292 112 L240 112 Z" fill="${C.v}"/><rect x="30" y="124" width="318" height="10" fill="${C.l}"/>${marca(130, 112, 30)}<rect x="340" y="134" width="10" height="8" rx="2" fill="${C.d}"/>${roda(86, 24)}${roda(284, 24)}`,
+    van: `<rect x="20" y="58" width="230" height="92" rx="10" fill="${C.b}"/><path d="M250 70 L300 70 L335 110 L340 150 L250 150 Z" fill="${C.b}"/><path d="M262 80 L296 80 L322 110 L262 110 Z" fill="${C.v}"/><rect x="20" y="118" width="320" height="12" fill="${C.l}"/>${marca(135, 106, 34)}<rect x="332" y="128" width="12" height="8" rx="2" fill="${C.d}"/>${roda(80, 26)}${roda(290, 26)}`,
+    vuc: `<rect x="8" y="6" width="246" height="140" rx="8" fill="${C.b}"/><rect x="8" y="118" width="246" height="10" fill="${C.l}"/>${marca(131, 78, 40)}<path d="M262 46 L318 46 Q340 48 344 80 L348 150 L262 150 Z" fill="#E9E9E9"/><path d="M274 58 L316 58 Q328 60 331 92 L274 92 Z" fill="${C.v}"/><rect x="262" y="118" width="86" height="10" fill="${C.l}"/><rect x="8" y="146" width="340" height="8" fill="#555"/><rect x="340" y="132" width="10" height="8" rx="2" fill="${C.d}"/>${roda(70, 24)}${roda(124, 24)}${roda(300, 24)}`,
+  };
+  const svg = (tipo, w) => `<svg viewBox="0 0 360 180" width="${w}" role="img" aria-label="${tipo}">${VEIC[tipo]}</svg>`;
+  document.getElementById("comboio").innerHTML = svg("fiorino", 190) + svg("van", 225) + svg("vuc", 260);
+  document.querySelectorAll("[data-veic]").forEach((el) => (el.innerHTML = svg(el.dataset.veic, "100%")));
+
+  // ===== Aparecer ao rolar + contador dos números =====
+  const conta = (el) => {
+    const alvo = +el.dataset.conta, ini = performance.now();
+    const passo = (t) => {
+      const p = Math.min(1, (t - ini) / 1400), v = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+      el.textContent = el.dataset.pre + v.toLocaleString("pt-BR");
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  const obs = new IntersectionObserver((itens) => itens.forEach((i) => {
+    if (!i.isIntersecting) return;
+    i.target.classList.add("on");
+    i.target.querySelectorAll("[data-conta]").forEach(conta);
+    obs.unobserve(i.target);
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".rev").forEach((el) => obs.observe(el));
+
+  // ===== Formulário de cotação -> WhatsApp =====
+  const form = document.getElementById("form");
+  const v = (id) => document.getElementById(id).value.trim();
+  const montar = () => {
+    let m = "Olá, SR Cargo! Quero uma cotação de frete.\n\n";
+    m += "👤 Nome: " + (v("nome") || "-") + (v("empresa") ? " (" + v("empresa") + ")" : "") + "\n";
+    m += "📍 Origem: " + (v("origem") || "-") + "\n";
+    m += "🏁 Destino: " + (v("destino") || "-") + "\n";
+    m += "📦 Carga: " + (v("carga") || "-") + "\n";
+    m += "🚐 Veículo: " + v("veiculo") + "\n";
+    m += "⏱️ Quando: " + v("quando");
+    if (v("obs")) m += "\n📝 Obs.: " + v("obs");
+    return m;
+  };
+  form.addEventListener("input", () => (document.getElementById("previa").textContent = montar()));
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const falta = ["nome", "origem", "destino", "carga"].find((id) => !v(id));
+    if (falta) { const el = document.getElementById(falta); el.focus(); el.style.borderColor = "#ff5a5a"; return; }
+    window.open(linkWpp(montar()), "_blank", "noopener");
+  });
+</script>
+</body>
+</html>
