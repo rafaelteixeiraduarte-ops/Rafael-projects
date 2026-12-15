@@ -30,7 +30,7 @@ import {
 // quem é sorteado pega um chocolate e sai; o último leva o último chocolate e todo o dinheiro.
 
 const VALOR = 20;
-const PESSOAS_EXEMPLO = 20;
+const PESSOAS_EXEMPLO = 12;
 
 const T_ABERTURA = 120;
 const T_COMO_TITULO = 30;
@@ -430,7 +430,7 @@ const CenaExemplo: React.FC = () => {
           opacity: titulo,
         }}
       >
-        Imagina só...
+        Somos {PESSOAS_EXEMPLO}!
       </div>
       <div
         style={{
@@ -467,8 +467,8 @@ const CenaExemplo: React.FC = () => {
         style={{
           marginTop: 60,
           display: "grid",
-          gridTemplateColumns: "repeat(5, 150px)",
-          gridAutoRows: "150px",
+          gridTemplateColumns: "repeat(4, 180px)",
+          gridAutoRows: "180px",
           gap: 22,
         }}
       >
@@ -482,13 +482,13 @@ const CenaExemplo: React.FC = () => {
             <div
               key={i}
               style={{
-                borderRadius: 75,
+                borderRadius: 90,
                 background: vencedor && destaque > 0.05 ? dourado : "rgba(255,255,255,0.14)",
                 border: `3px solid ${vencedor && destaque > 0.05 ? "white" : "rgba(255,255,255,0.3)"}`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 86,
+                fontSize: 104,
                 position: "relative",
                 opacity: entra * (1 - sai * 0.8),
                 transform: `scale(${entra * (1 - sai * 0.25) * (1 + destaque * 0.35)})`,
@@ -542,7 +542,7 @@ const CenaExemplo: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 1560,
+          top: 1330,
           width: "100%",
           textAlign: "center",
           fontFamily: serif,
@@ -602,7 +602,7 @@ const CenaInfo: React.FC = () => {
           transform: `translateY(${(1 - c) * 30}px)`,
         }}
       >
-        {INFO.semana.charAt(0).toUpperCase() + INFO.semana.slice(1)}, {INFO.dia}
+        <span style={{ fontSize: 110, fontFamily: serif, color: dourado }}>Amanhã!</span>
         <br />
         <span style={{ color: dourado }}>{INFO.hora}</span> · {INFO.local}
       </div>
