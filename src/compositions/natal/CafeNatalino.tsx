@@ -19,18 +19,18 @@ import { ARQUIVO_LOGO, cores } from "../tachis/marca";
 // Abre com o Papai Noel pendurando a bola (com a logo da Tachi-S animada dentro),
 // depois as fotos e frases do ano, o convite, a brincadeira do chocolate e Boas Festas.
 
-const clamp = {
+export const clamp = {
   extrapolateLeft: "clamp",
   extrapolateRight: "clamp",
 } as const;
 
-const fonte = "Inter, 'Helvetica Neue', Arial, sans-serif";
-const serif = "'Liberation Serif', 'DejaVu Serif', Georgia, serif";
-const dourado = "#F3C969";
-const creme = "#FBF5EA";
+export const fonte = "Inter, 'Helvetica Neue', Arial, sans-serif";
+export const serif = "'Liberation Serif', 'DejaVu Serif', Georgia, serif";
+export const dourado = "#F3C969";
+export const creme = "#FBF5EA";
 
 // ---- Informações do café (mude aqui se precisar) ----
-const INFO = {
+export const INFO = {
   dia: "16 de dezembro",
   semana: "quarta-feira",
   hora: "07:30",
@@ -77,12 +77,12 @@ const BOLA_APARECE = 125;
 
 // ---------- Peças reutilizáveis ----------
 
-const useEntradaSaida = (duracao: number, fade = 10) => {
+export const useEntradaSaida = (duracao: number, fade = 10) => {
   const frame = useCurrentFrame();
   return interpolate(frame, [0, fade, duracao - fade, duracao], [0, 1, 1, 0], clamp);
 };
 
-const usePop = (inicio: number, damping = 13) => {
+export const usePop = (inicio: number, damping = 13) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({ frame: frame - inicio, fps, config: { damping } });
@@ -119,7 +119,7 @@ const Brilhos: React.FC = () => {
   );
 };
 
-const Logo: React.FC<{ largura: number; style?: React.CSSProperties }> = ({
+export const Logo: React.FC<{ largura: number; style?: React.CSSProperties }> = ({
   largura,
   style,
 }) => (
@@ -136,7 +136,7 @@ const Logo: React.FC<{ largura: number; style?: React.CSSProperties }> = ({
   </div>
 );
 
-const Divisor: React.FC<{ largura: number; progresso: number }> = ({
+export const Divisor: React.FC<{ largura: number; progresso: number }> = ({
   largura,
   progresso,
 }) => (
@@ -157,7 +157,7 @@ const Divisor: React.FC<{ largura: number; progresso: number }> = ({
 );
 
 // Fundo de bolas de Natal (clipe do Pinterest), repetido e escurecido
-const FundoBolas: React.FC = () => (
+export const FundoBolas: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "black" }}>
     <Loop durationInFrames={300}>
       <OffthreadVideo
