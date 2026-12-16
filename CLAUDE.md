@@ -1,23 +1,39 @@
-# Rafael Projects: estúdio de vídeo
+# Rafael Projects: estúdio de projetos
 
-Este repositório é um estúdio para criar vídeos com o Claude Code.
+Este repositório é um estúdio para vários tipos de projeto com o Claude Code: sites e páginas,
+apresentações, diagramas, painéis, documentos, design e também vídeos. Vídeo é só uma das áreas:
+não trate todo pedido como vídeo nem puxe o assunto para vídeo.
 O dono fala português: responda sempre em português do Brasil, de forma simples e sem jargão.
 Ele trabalha pelo celular, então mensagens curtas e diretas.
 
 ## Ferramentas
 
+- **Node.js 22+** e **npm**: base de tudo (sites, scripts e vídeos).
+
+Ferramentas de vídeo (usadas só quando o projeto for vídeo):
+
 - **Remotion** (`remotion`, `@remotion/cli`): vídeos animados escritos em React. É a ferramenta principal.
 - **FFmpeg / ffprobe**: cortes, junção de clipes, música, legendas queimadas, conversão de formato e compressão.
-- **Node.js 22+** e **npm**.
 
 ## Skills instaladas (em `.claude/skills`)
 
-- `remotion-*`: oficiais do Remotion. Use para vídeos em React (como o vídeo Tachi-S).
-- `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `style-sampling`, `reverse-any-video`, `remotion-to-hyperframes`, `slideshow`, `figma`: oficiais da HeyGen (HyperFrames). Vídeos feitos em HTML, com cerca de 450 blocos prontos (transições, títulos, legendas). Rode com `npx hyperframes`.
-- `gsap-*`: oficiais da GreenSock. Animações GSAP, usadas junto com o HyperFrames.
-- `diagram-design` (cathrynlavery/diagram-design, MIT): diagramas e fluxos bonitos (processos, fluxogramas, organogramas, linhas do tempo, gráficos) em HTML/SVG/PNG. Use para apresentações do dia a dia.
+Sites, páginas e design:
+
 - `design-taste-frontend` (Leonxlnx/taste-skill, MIT): "taste skill". Cria e refina sites e páginas com visual de empresa de verdade (sem cara de template), e confere o resultado num navegador real.
 - `unslop` (heydamir/unslop, CC BY 4.0, crédito a Damir Sokolovsky): tira a "cara de IA" de painéis, páginas e telas, dando um visual profissional.
+
+Apresentações e diagramas:
+
+- `diagram-design` (cathrynlavery/diagram-design, MIT): diagramas e fluxos bonitos (processos, fluxogramas, organogramas, linhas do tempo, gráficos) em HTML/SVG/PNG. Use para apresentações do dia a dia.
+- `slideshow`: apresentações em HTML para mostrar ao vivo.
+
+Vídeo:
+
+- `remotion-*`: oficiais do Remotion. Use para vídeos em React (como o vídeo Tachi-S).
+- `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `style-sampling`, `reverse-any-video`, `remotion-to-hyperframes`, `figma`: oficiais da HeyGen (HyperFrames). Vídeos feitos em HTML, com cerca de 450 blocos prontos (transições, títulos, legendas). Rode com `npx hyperframes`.
+- `gsap-*`: oficiais da GreenSock. Animações GSAP, usadas no HyperFrames e também em sites e páginas.
+
+Ao instalar uma skill nova, coloque-a no grupo certo acima (ou crie um grupo novo).
 
 Os projetos do Remotion ficam em `src/`. Projetos HyperFrames ficam cada um na sua pasta dentro de `hyperframes/`.
 Antes de usar o HyperFrames, rode `npx hyperframes telemetry disable` para desligar o envio de estatísticas de uso.
@@ -26,7 +42,7 @@ Algumas funções do `media-use` (voz, música gerada, avatar) precisam de chave
 Se `node_modules` não existir, rode `npm install` antes de tudo.
 Se `ffmpeg` não estiver instalado, rode `bash scripts/setup.sh`.
 
-## Estrutura
+## Estrutura (projetos de vídeo)
 
 - `src/index.ts`: ponto de entrada do Remotion.
 - `src/Root.tsx`: lista de vídeos (cada `<Composition>` é um vídeo).
@@ -60,6 +76,10 @@ O dono não tem computador aberto. Depois de renderizar:
 
 - Faça commit do código (não do vídeo, `out/` está no `.gitignore`).
 - Para ele assistir, copie o `.mp4` final para `videos/` (se tiver menos de 50 MB) e faça commit, ou explique onde baixar.
+
+## Entregando outros projetos
+
+Sites, páginas e apresentações: faça commit dos arquivos e, quando der, publique uma página para ele abrir pelo celular.
 
 ## Licença do Remotion
 
