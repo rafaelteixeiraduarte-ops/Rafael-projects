@@ -40,8 +40,9 @@ Se `ffmpeg` não estiver instalado, rode `bash scripts/setup.sh`.
 3. Formatos: 1920x1080 para YouTube; 1080x1920 para Reels, Shorts e TikTok; 1080x1080 para feed.
 4. Rode `npx tsc --noEmit` para checar erros.
 5. Renderize: `npx remotion render src/index.ts NomeDoVideo out/nome-do-video.mp4`.
-   Se o render falhar ao baixar o Chrome (rede bloqueada), procure um Chrome já instalado
-   (`which google-chrome chromium`, ou `ls /opt/pw-browsers`) e passe `--browser-executable=CAMINHO`.
+   Se o render falhar ao baixar o Chrome (rede bloqueada), use o navegador "headless shell" já instalado:
+   `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
+   Não use o Chromium completo (`chrome-linux64/chrome`): ele gera quadros quebrados/piscando em cenas pesadas.
 6. Confira o resultado: extraia alguns quadros com `npx remotion still src/index.ts NomeDoVideo out/quadro.png --frame=N`
    ou `ffmpeg -ss 2 -i out/video.mp4 -frames:v 1 out/quadro.png`, e olhe as imagens antes de dizer que está pronto.
 

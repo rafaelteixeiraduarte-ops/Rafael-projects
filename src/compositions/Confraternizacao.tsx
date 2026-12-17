@@ -107,10 +107,10 @@ const Raios: React.FC<{ cor?: string; opacidade?: number }> = ({
       <div
         style={{
           position: "absolute",
-          left: W / 2 - 1400,
-          top: H / 2 - 1400,
-          width: 2800,
-          height: 2800,
+          left: W / 2 - 1100,
+          top: H / 2 - 1100,
+          width: 2200,
+          height: 2200,
           background: `repeating-conic-gradient(${cor} 0deg 9deg, transparent 9deg 22.5deg)`,
           transform: `rotate(${frame * 0.6}deg)`,
           WebkitMaskImage:
@@ -124,15 +124,15 @@ const Raios: React.FC<{ cor?: string; opacidade?: number }> = ({
 const FundoDesfocado: React.FC<{ arquivo: string }> = ({ arquivo }) => (
   <AbsoluteFill style={{ overflow: "hidden" }}>
     <Img
-      src={foto(arquivo)}
+      src={staticFile(`confra/blur/${arquivo}.jpg`)}
       style={{
         width: "100%",
         height: "100%",
         objectFit: "cover",
-        filter: "blur(40px) brightness(0.4) saturate(1.3)",
-        transform: "scale(1.3)",
+        transform: "scale(1.1)",
       }}
     />
+    <AbsoluteFill style={{ background: "rgba(0,0,0,0.4)" }} />
   </AbsoluteFill>
 );
 
@@ -560,15 +560,14 @@ const CenaPilha: React.FC = () => {
   const pulso = usePulso(0.015);
   return (
     <AbsoluteFill>
-      <FundoDesfocado arquivo={PARTICIPANTES[atual]} />
-      <Raios opacidade={0.08} />
+      <FundoFesta />
       <Neve quantidade={35} />
       <AbsoluteFill
         style={{ justifyContent: "center", alignItems: "center", transform: `scale(${pulso})` }}
       >
         {PARTICIPANTES.map((p, i) => {
           const inicio = i * POR_FOTO;
-          if (frame < inicio || i < atual - 3) return null;
+          if (frame < inicio) return null;
           const s = spring({ frame: frame - inicio, fps, config: { damping: 15, mass: 0.7 } });
           const lado = i % 2 ? 1 : -1;
           const giroFinal = lado * (3 + ((i * 5) % 6));
@@ -580,7 +579,6 @@ const CenaPilha: React.FC = () => {
               style={{
                 position: "absolute",
                 transform: `translate(${interpolate(s, [0, 1], [lado * -1100, dx])}px, ${interpolate(s, [0, 1], [-200, 70])}px) rotate(${interpolate(s, [0, 1], [lado * -35, giroFinal])}deg) scale(${interpolate(s, [0, 1], [1.25, 1])})`,
-                filter: i < atual ? `brightness(${0.75})` : undefined,
               }}
             >
               <Polaroid arquivo={p} larguraMax={780} alturaMax={1160} zoom={zoom} />
