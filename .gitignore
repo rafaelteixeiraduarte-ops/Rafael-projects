@@ -2,3 +2,6 @@ node_modules/
 out/
 .DS_Store
 *.log
+
+# Fotos da equipe (repositório é público)
+public/confra/
