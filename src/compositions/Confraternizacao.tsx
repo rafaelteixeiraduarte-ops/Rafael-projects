@@ -298,6 +298,35 @@ const Confete: React.FC = () => {
   );
 };
 
+const ChuvaDeNotas: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {new Array(18).fill(0).map((_, i) => {
+        const atraso = 10 + ((i * 11) % 70);
+        const t = frame - atraso;
+        if (t < 0) return null;
+        const x = ((i * 7) % 18) * ((W - 120) / 17) + Math.sin((t + i * 13) / 12) * 60;
+        const y = -150 + t * (9 + (i % 5) * 1.5);
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x,
+              top: y,
+              fontSize: 80 + (i % 3) * 16,
+              transform: `rotate(${Math.sin((t + i * 7) / 10) * 35}deg) rotateY(${t * 8}deg)`,
+            }}
+          >
+            💵
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- Cenas ----------
 
 const Abertura: React.FC = () => {
@@ -508,7 +537,7 @@ const CenaRegra: React.FC = () => {
           <AbsoluteFill
             style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 230 }}
           >
-            <Carimbo texto={"LEVA A\nCAIXA TODA!"} atraso={100} />
+            <Carimbo texto={"LEVA O DINHEIRO\nDA CAIXA! 💰"} atraso={100} />
           </AbsoluteFill>
         </>
       ) : null}
@@ -801,8 +830,18 @@ const CenaVencedor: React.FC = () => {
           <Polaroid arquivo="vencedor" larguraMax={520} alturaMax={1150} zoom={zoom} />
         </div>
       </AbsoluteFill>
+      <ChuvaDeNotas />
       <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", padding: "110px 50px 0" }}>
         <TextoCinetico texto="O ÚLTIMO CHOCÓLATRA!" tamanho={100} atraso={6} />
+        <div style={{ marginTop: 14 }}>
+          <TextoCinetico
+            texto="Levou todo o dinheiro da caixa!"
+            tamanho={50}
+            peso={800}
+            cor={cores.dourado}
+            atraso={24}
+          />
+        </div>
       </AbsoluteFill>
       <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-end" }}>
         <div
@@ -827,8 +866,8 @@ const CenaVencedor: React.FC = () => {
             border: "8px solid white",
           }}
         >
-          <span style={{ fontSize: 80 }}>🏆</span>
-          LEVOU A<br />CAIXA!
+          <span style={{ fontSize: 80 }}>💰</span>
+          LEVOU A<br />GRANA!
         </div>
       </AbsoluteFill>
       <Confete />
