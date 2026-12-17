@@ -613,7 +613,7 @@ const CenaPilha: React.FC = () => {
             transform: `scale(${1 + 0.25 * Math.exp(-(frame % POR_FOTO) / 4)})`,
           }}
         >
-          {String(atual + 1).padStart(2, "0")} / {PARTICIPANTES.length}
+          Nº {String(atual + 1).padStart(2, "0")}
         </div>
       </AbsoluteFill>
       {PARTICIPANTES.map((_, i) => (
@@ -629,17 +629,24 @@ const CenaMosaico: React.FC = () => {
   const { fps } = useVideoConfig();
   const colunas = 3;
   const lw = W / colunas;
-  const lh = H / 4;
+  const lh = H / 5;
+  // 12 participantes + última linha: finalista, troféu, finalista
+  const celulas: { arquivo: string | null; finalista: boolean }[] = [
+    ...PARTICIPANTES.map((p) => ({ arquivo: p, finalista: false })),
+    { arquivo: "fin1", finalista: true },
+    { arquivo: null, finalista: false },
+    { arquivo: "fin2", finalista: true },
+  ];
   const titulo = spring({ frame: frame - 30, fps, config: { damping: 10 } });
   return (
     <AbsoluteFill style={{ background: cores.vinho }}>
-      {PARTICIPANTES.map((p, i) => {
+      {celulas.map(({ arquivo, finalista }, i) => {
         const s = spring({ frame: frame - i * 2, fps, config: { damping: 14 } });
         const c = i % colunas;
         const l = Math.floor(i / colunas);
         return (
           <div
-            key={p}
+            key={i}
             style={{
               position: "absolute",
               left: c * lw,
@@ -650,17 +657,51 @@ const CenaMosaico: React.FC = () => {
               transform: `scale(${s})`,
             }}
           >
-            <Img
-              src={foto(p)}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                objectPosition: "50% 30%",
-                borderRadius: 10,
-                transform: `scale(${1.15 + 0.1 * Math.sin((frame + i * 10) / 25)})`,
-              }}
-            />
+            {arquivo ? (
+              <div
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  overflow: "hidden",
+                  borderRadius: 10,
+                  border: finalista ? `7px solid ${cores.dourado}` : undefined,
+                  boxSizing: "border-box",
+                }}
+              >
+                <Img
+                  src={foto(arquivo)}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: finalista ? "50% 20%" : "50% 30%",
+                    transform: `scale(${(finalista ? 1.0 : 1.15) + 0.08 * Math.sin((frame + i * 10) / 25)})`,
+                  }}
+                />
+              </div>
+            ) : (
+              <div
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: 10,
+                  background: cores.vermelho,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  fontFamily: fonte,
+                  fontWeight: 900,
+                  fontSize: 44,
+                  color: cores.dourado,
+                  lineHeight: 1.1,
+                  textAlign: "center",
+                }}
+              >
+                <span style={{ fontSize: 110 }}>🏆</span>
+                FINAL
+              </div>
+            )}
           </div>
         );
       })}
@@ -682,7 +723,7 @@ const CenaMosaico: React.FC = () => {
             textShadow: "0 8px 30px rgba(0,0,0,0.7)",
           }}
         >
-          12 NA
+          14 NA
           <br />
           <span style={{ color: cores.dourado, fontSize: 150 }}>DISPUTA!</span>
         </div>
