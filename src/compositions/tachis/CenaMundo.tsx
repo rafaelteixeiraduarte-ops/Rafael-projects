@@ -189,9 +189,6 @@ export const CenaMundo: React.FC<{ duracao: number }> = ({ duracao }) => {
           transform: `translateY(${(1 - titulo) * 30}px)`,
         }}
       >
-        <div style={{ color: cores.principal, fontSize: 30, fontWeight: 700, letterSpacing: 8 }}>
-          TACHI-S
-        </div>
         <div style={{ color: cores.texto, fontSize: 64, fontWeight: 900, lineHeight: 1.05 }}>
           Do Japão
           <br />

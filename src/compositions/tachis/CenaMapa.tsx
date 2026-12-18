@@ -211,9 +211,6 @@ export const CenaMapa: React.FC<{ duracao: number }> = ({ duracao }) => {
           transform: `translateY(${(1 - titulo) * -30}px)`,
         }}
       >
-        <div style={{ color: cores.principal, fontSize: 30, fontWeight: 700, letterSpacing: 8 }}>
-          TACHI-S
-        </div>
         <div style={{ color: cores.texto, fontSize: 68, fontWeight: 900 }}>
           Plantas no Brasil
         </div>

@@ -1,3 +1,6 @@
+import { loadFont } from "@remotion/fonts";
+import { staticFile } from "remotion";
+
 // Identidade visual do vídeo Tachi-S.
 // Logo: public/tachis-logo.png (fundo transparente).
 // Cor da marca tirada da logo oficial: vermelho #A11F24.
@@ -15,4 +18,13 @@ export const cores = {
   sobreVermelho: "#FFFFFF",
 };
 
-export const fonte = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+// Fonte Barlow (licença OFL), guardada em public/fonts para o vídeo sair igual em qualquer computador.
+for (const peso of ["600", "700", "800", "900"]) {
+  loadFont({
+    family: "Barlow",
+    url: staticFile(`fonts/barlow-${peso}-latin.woff2`),
+    weight: peso,
+  });
+}
+
+export const fonte = "Barlow, sans-serif";

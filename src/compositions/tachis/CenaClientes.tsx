@@ -129,10 +129,9 @@ export const CenaClientes: React.FC<{ duracao: number }> = ({ duracao }) => {
           transform: `translateY(${(1 - titulo) * -30}px)`,
         }}
       >
-        <div style={{ color: cores.principal, fontSize: 30, fontWeight: 700, letterSpacing: 8 }}>
-          TACHI-S NO BRASIL
+        <div style={{ color: cores.texto, fontSize: 66, fontWeight: 900 }}>
+          Bancos para grandes montadoras no Brasil
         </div>
-        <div style={{ color: cores.texto, fontSize: 66, fontWeight: 900 }}>Bancos para grandes montadoras</div>
       </div>
       <AbsoluteFill
         style={{

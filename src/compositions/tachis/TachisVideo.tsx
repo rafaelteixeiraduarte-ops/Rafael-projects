@@ -10,7 +10,6 @@ import {
   Easing,
   Audio,
 } from "remotion";
-import { Legendas } from "./Legendas";
 import { CenaMapa } from "./CenaMapa";
 import { CenaMundo } from "./CenaMundo";
 import { CenaClientes } from "./CenaClientes";
@@ -186,7 +185,7 @@ const CenaHistoria: React.FC<{ duracao: number }> = ({ duracao }) => {
           opacity: desde,
         }}
       >
-        DESDE
+        NO JAPÃO, DESDE
       </div>
       <div
         style={{
@@ -436,7 +435,6 @@ export const TachisVideo: React.FC = () => {
       <Sequence from={810} durationInFrames={90}>
         <CenaFinal duracao={90} />
       </Sequence>
-      <Legendas />
     </AbsoluteFill>
   );
 };
