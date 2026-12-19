@@ -83,7 +83,7 @@
   .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(242,118,46,.25)}
   [aria-invalid="true"]{border-color:var(--erro) !important;box-shadow:0 0 0 3px rgba(180,35,24,.15)}
   input::placeholder,textarea::placeholder{color:var(--dica-campo)}
-  .erro{font-size:13px;font-weight:600;color:var(--erro)}
+  .erro,.campo > span.erro{font-size:13px;font-weight:600;color:var(--erro)}
   .maiusc{text-transform:uppercase}
   .maiusc::placeholder{text-transform:none}
   .grade{display:grid;gap:14px}
@@ -240,8 +240,12 @@
   .aviso-toast button{background:none;border:1px solid #6A6A73;color:#FFB27F;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer}
   .aviso-toast button:hover{background:#26262B}
 
-  dialog{border:0;border-radius:14px;padding:0;max-width:min(92vw,980px);background:#000}
+  dialog{margin:auto;border:0;border-radius:14px;padding:0;max-width:min(92vw,980px);background:#000}
   dialog::backdrop{background:rgba(18,18,20,.75)}
+  dialog.escolha{background:var(--painel);color:var(--texto);padding:22px 24px;max-width:460px;width:calc(100vw - 40px)}
+  .escolha h2{font-size:18px;margin-bottom:6px}
+  .escolha p{color:var(--suave);margin-bottom:18px}
+  .escolha .acoes{justify-content:flex-end}
   dialog img{max-height:84vh;width:auto}
   dialog form{position:absolute;top:8px;right:8px}
 
@@ -309,6 +313,10 @@
 <dialog id="foto-grande" aria-label="Foto ampliada">
   <img alt="Foto da entrada ampliada" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
   <form method="dialog"><button class="btn btn-tinta btn-peq" autofocus>Fechar</button></form>
+</dialog>
+<dialog id="escolha" class="escolha" aria-labelledby="escolha-t" aria-describedby="escolha-x">
+  <h2 id="escolha-t"></h2><p id="escolha-x"></p>
+  <div class="acoes"><button class="btn btn-fantasma" type="button" data-r="0"></button><button class="btn btn-laranja" type="button" data-r="1"></button></div>
 </dialog>
 <div class="aviso-toast" id="toast" role="status" hidden><span></span><button type="button" hidden></button></div>
 
@@ -381,12 +389,12 @@ const MSGS = {
   aguardando: "Olá, {nome}! A avaliação da sua TV {aparelho} (OS {os}) ficou pronta.\n\n{laudo_linha}{itens}\nValor total: {total}\nPrazo do conserto: {prazo}\nGarantia: {garantia} dias.\n\nEste orçamento vale até {validade}. Podemos fazer o conserto?",
   conserto: "Combinado, {nome}! Já começamos o conserto da sua TV (OS {os}). Te avisamos por aqui assim que ficar pronta.",
   peca: "Olá, {nome}! O conserto da sua TV (OS {os}) está aguardando a chegada de uma peça. Assim que ela chegar, continuamos e te avisamos.",
-  pronta: "Boa notícia, {nome}! Sua TV {aparelho} está pronta e testada.\nValor: {total}\nPode retirar{onde}. Traga a via da OS {os}.",
+  pronta: "Boa notícia, {nome}! Sua TV {aparelho} está pronta e testada.\nValor: {total}\nPode retirar{onde}. Traga a via da OS {os}.\nVocê tem até {retirada_ate} ({retirada} dias) para retirar. Depois disso pode ser cobrada taxa de armazenagem.",
   entregue: "Obrigado pela confiança, {nome}! Sua TV tem garantia até {garantia_ate}. Qualquer coisa, é só chamar aqui.\nSe puder, deixe uma avaliação pra gente: isso ajuda muito a loja!",
-  recusada: "Tudo bem, {nome}! Sua TV {aparelho} (OS {os}) já está disponível para retirada{onde}. Traga a via da OS.",
-  semconserto: "Olá, {nome}. Avaliamos sua TV {aparelho} (OS {os}) e, infelizmente, o conserto não é viável: {laudo}\nA TV está disponível para retirada{onde}. Traga a via da OS.",
+  recusada: "Tudo bem, {nome}! Sua TV {aparelho} (OS {os}) já está disponível para retirada{onde}. Traga a via da OS.\nVocê tem até {retirada_ate} ({retirada} dias) para retirar. Depois disso pode ser cobrada taxa de armazenagem.",
+  semconserto: "Olá, {nome}. Avaliamos sua TV {aparelho} (OS {os}) e, infelizmente, o conserto não é viável: {laudo}\nA TV está disponível para retirada{onde}. Traga a via da OS.\nVocê tem até {retirada_ate} ({retirada} dias) para retirar. Depois disso pode ser cobrada taxa de armazenagem.",
   devolvida: "Obrigado, {nome}! Registramos a devolução da sua TV {aparelho} (OS {os}). Se precisar de algo, é só chamar aqui.",
-  lembrete: "Olá, {nome}! Passando para lembrar que sua TV {aparelho} (OS {os}) está te esperando aqui no {loja}{onde}.",
+  lembrete: "Olá, {nome}! Passando para lembrar que sua TV {aparelho} (OS {os}) está te esperando{onde}.\nO prazo para retirar vai até {retirada_ate}. Depois disso pode ser cobrada taxa de armazenagem.",
 };
 const ROTULO_MSG = (k) => (k === "lembrete" ? "Lembrete de retirada" : STATUS[k].nome);
 
@@ -426,6 +434,16 @@ const por = (obj, cam, v) => { const ks = cam.split("."); const ult = ks.pop(); 
 const maiorNumero = () => ORDENS.reduce((m, o) => Math.max(m, o.numero || 0), 0);
 const termos = (o) => (CONFIG.termos || "").replace(/\{garantia\}/g, garantia(o)).replace(/\{validade\}/g, CONFIG.validadeDias).replace(/\{retirada\}/g, CONFIG.retiradaDias);
 
+// Pergunta com dois botões de nome claro (no lugar do OK / Cancelar do navegador)
+const escolher = (titulo, texto, nao, sim) => new Promise((ok) => {
+  const d = $("#escolha");
+  $("#escolha-t").textContent = titulo; $("#escolha-x").textContent = texto;
+  const [bn, bs] = $$("button", d); bn.textContent = nao; bs.textContent = sim;
+  const fim = (v) => { d.close(); ok(v); };
+  bn.onclick = () => fim(false); bs.onclick = () => fim(true);
+  d.oncancel = (e) => { e.preventDefault(); fim(null); };
+  d.showModal(); bs.focus();
+});
 const toast = (texto, acao) => {
   const el = $("#toast"), b = $("button", el);
   $("span", el).textContent = texto; el.hidden = false;
@@ -455,7 +473,7 @@ const BD = {
 
 let ORDENS = [];
 let CONFIG = { ...CONFIG_PADRAO };
-let filtro = "abertas";
+let filtro = localStorage.getItem("os-filtro") || "abertas";
 
 const salvarOS = async (o) => { o.atualizada = hojeISO(); await BD.gravar(o); };
 const salvarConfig = () => BD.gravarConfig(CONFIG);
@@ -497,7 +515,7 @@ const rotear = () => {
   const [, rota, id] = h.split("/");
   document.title = "Ordens de serviço · " + CONFIG.loja;
   if (rota === "nova") telaNova();
-  else if (rota === "os" && id) telaOS(id);
+  else if (rota === "os" && id) { $("#busca").value = ""; telaOS(id); }
   else if (rota === "config") telaConfig();
   else telaLista();
   scrollTo(0, 0);
@@ -515,9 +533,10 @@ const FILTROS = [
   ["todas", "Todas", () => true],
 ];
 const filtroAtual = () => FILTROS.find((f) => f[0] === filtro) || (STATUS[filtro] ? [filtro, STATUS[filtro].nome, (o) => o.status === filtro] : FILTROS[0]);
-const textoBusca = (o) => [numOS(o.numero), o.cliente.nome, digitos(o.cliente.whatsapp), o.cliente.whatsapp, o.tv.marca, o.tv.modelo, o.tv.serie, o.entrada.defeito].join(" ").toLowerCase();
+const semAcento = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const textoBusca = (o) => [numOS(o.numero), o.cliente.nome, digitos(o.cliente.whatsapp), o.cliente.whatsapp, o.tv.marca, o.tv.modelo, o.tv.serie, o.entrada.defeito].map(semAcento).join(" ").toLowerCase();
 const telaLista = () => {
-  const bruto = $("#busca").value.trim(), termo = bruto.toLowerCase();
+  const bruto = $("#busca").value.trim(), termo = semAcento(bruto).toLowerCase();
   const tdig = digitos(termo);
   const ativo = filtroAtual();
   let lista = termo ? ORDENS.filter((o) => textoBusca(o).includes(termo) || (tdig.length >= 3 && digitos(o.cliente.whatsapp).includes(tdig))) : ORDENS.filter(ativo[2]);
@@ -571,8 +590,8 @@ const telaLista = () => {
           <p>Quando uma TV chegar no balcão, abra uma OS: anote o cliente, o aparelho, os acessórios, o estado da TV e o defeito. Depois imprima a via do cliente.</p>
           <div class="acoes"><a class="btn btn-laranja" href="#/nova"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mais"/></svg>Abrir a primeira OS</a><button class="btn btn-fantasma" type="button" data-acao="exemplos">Testar com exemplos</button></div></div>`}
     </section>`;
-  $$("[data-filtro]").forEach((b) => b.addEventListener("click", () => { filtro = b.dataset.filtro; telaLista(); $(`[data-filtro="${filtro}"]`).focus(); }));
-  $("#filtro-etapa")?.addEventListener("change", (e) => { filtro = e.target.value || "abertas"; telaLista(); $("#filtro-etapa").focus(); });
+  $$("[data-filtro]").forEach((b) => b.addEventListener("click", () => { filtro = b.dataset.filtro; localStorage.setItem("os-filtro", filtro); telaLista(); $(`[data-filtro="${filtro}"]`).focus(); }));
+  $("#filtro-etapa")?.addEventListener("change", (e) => { filtro = e.target.value || "abertas"; localStorage.setItem("os-filtro", filtro); telaLista(); $("#filtro-etapa").focus(); });
   $$(".lista tbody tr[data-id]").forEach((tr) => tr.addEventListener("click", (e) => { if (!e.target.closest("a")) location.hash = "#/os/" + tr.dataset.id; }));
   $("#limpar-busca")?.addEventListener("click", () => { $("#busca").value = ""; telaLista(); $("#busca").focus(); });
   $("[data-acao=backup]")?.addEventListener("click", fazerBackup);
@@ -800,10 +819,11 @@ const telaOS = (id, opcoes = {}) => {
   const painelOrc = `
     <section class="painel${noOrcamento || ["conserto", "peca"].includes(o.status) ? " etapa-atual" : ""}" id="p-orcamento"><header><h2>Laudo e orçamento</h2><span class="nota" style="margin:0">Vale ${CONFIG.validadeDias} dias depois de enviado</span></header>
       <div class="corpo grade">
-        ${campo("laudo", "Laudo técnico (o que o técnico encontrou)", o, { tipo: "area", ph: "Ex.: fonte com capacitores estufados; barras de LED queimadas (2 de 6)." })}
+        ${campo("laudo", "Laudo técnico (o que o técnico encontrou)", o, { tipo: "area", ph: "Ex.: fonte com capacitores estufados; barras de LED queimadas (2 de 6)." }).replace("</label>", `<span class="erro" id="erro-laudo" hidden>Escreva no laudo por que não tem conserto: o cliente recebe esse texto.</span></label>`)}
         <div><span class="rot">Peças e serviços</span>
         <table class="itens" style="margin-top:6px"><thead><tr><th scope="col">Descrição</th><th scope="col" class="t">Tipo</th><th scope="col" class="q">Qtd.</th><th scope="col" class="v">Valor un. (R$)</th><th scope="col" class="x"><span class="so-leitor">Remover</span></th></tr></thead>
           <tbody id="itens">${itensHTML(o)}</tbody></table>
+        <p class="erro" id="erro-itens" role="alert" hidden>Adicione as peças e a mão de obra, com valor, antes de enviar o orçamento.</p>
         <div class="acoes" style="margin-top:8px"><button class="btn btn-fantasma btn-peq" type="button" data-novo-item="Peça"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mais"/></svg>Peça</button><button class="btn btn-fantasma btn-peq" type="button" data-novo-item="Mão de obra"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mais"/></svg>Mão de obra</button></div>
         <dl class="totais">
           <dt>Subtotal</dt><dd class="num" id="subtotal">${dinheiro(subtotal(o))}</dd>
@@ -916,7 +936,7 @@ const telaOS = (id, opcoes = {}) => {
     await salvarOS(o);
     indicador.textContent = "Salvo às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); indicador.classList.add("ok");
   };
-  ligar($("#form-os"), o, mudou);
+  ligar($("#form-os"), o, (t) => { if (t && t.id === "c-laudo") $("#erro-laudo").hidden = true; mudou(t); });
   ligar($("#form-entrada"), o, mudou);
   $("#form-entrada").addEventListener("focusout", (e) => { if (!$("#form-entrada").contains(e.relatedTarget)) { registrarMudancas(); mudou(); } });
 
@@ -950,6 +970,7 @@ const telaOS = (id, opcoes = {}) => {
     if (k === "valor" || k === "qtd") { const ok = k === "valor" ? valorOk(e.target.value) : /^\d*$/.test(e.target.value.trim()); marcarValor(e.target, ok); if (!ok) return; }
     o.itens[i][k] = k === "valor" ? lerValor(e.target.value) : k === "qtd" ? Math.max(0, Number(e.target.value) || 0) : e.target.value;
     recalc(); mudou();
+    if (o.itens.some((x) => x.qtd * x.valor > 0)) $("#erro-itens").hidden = true;
   });
   $("#itens").addEventListener("focusout", (e) => {
     const k = e.target.dataset.item, tr = e.target.closest("tr");
@@ -974,8 +995,9 @@ const telaOS = (id, opcoes = {}) => {
   // ----- Etapas (com Desfazer)
   const mudarStatus = async (novo) => {
     if (novo === "aguardando" && !o.itens.some((i) => i.qtd * i.valor > 0)) {
-      toast("Adicione as peças e a mão de obra com valor antes de enviar o orçamento."); $("[data-novo-item]").focus(); return;
+      $("#erro-itens").hidden = false; $("#erro-itens").scrollIntoView({ block: "center" }); $("[data-novo-item]").focus(); return;
     }
+    if (novo === "semconserto" && !o.laudo.trim()) { $("#erro-laudo").hidden = false; $("#c-laudo").setAttribute("aria-invalid", "true"); $("#c-laudo").focus(); return; }
     if (novo === "aguardando" && !o.laudo.trim() && !confirm("O laudo está vazio. Enviar o orçamento sem dizer o que a TV tem?")) { $("#c-laudo").focus(); return; }
     if (novo === "entregue" && !o.entrega.pagamento) {
       mostrarEntrega();
@@ -985,7 +1007,8 @@ const telaOS = (id, opcoes = {}) => {
       return;
     }
     if (novo === "entregue" && !o.entrega.pago) {
-      var pagoAgora = confirm("O pagamento de " + dinheiro(total(o)) + " foi recebido agora?\n\nOK: sim, foi pago.\nCancelar: entregar com pagamento pendente.");
+      var pagoAgora = await escolher("O pagamento foi recebido?", "Valor da OS: " + dinheiro(total(o)) + ".", "Fica pendente", "Sim, foi pago");
+      if (pagoAgora === null) return;
     }
     registrarMudancas();
     const n0 = o.historico.length;
@@ -1021,7 +1044,7 @@ const telaOS = (id, opcoes = {}) => {
     const m = modelo || (avisosDe(o).some((a) => a.lembrete) ? "lembrete" : o.status);
     $("#msg-modelo").value = MSGS[m] ? m : "recebida";
     preencherMsg();
-    p.scrollIntoView({ block: "nearest" }); $("#msg-texto").focus();
+    p.scrollIntoView({ block: "nearest" }); $("#enviar-msg").focus();
   };
   const fecharMsg = () => { $("#painel-msg").hidden = true; $("#abrir-msg").focus(); };
   const preencherMsg = () => { const t = $("#msg-texto"); t.value = montarMsg(o, $("#msg-modelo").value); t.style.height = "auto"; t.style.height = Math.min(420, t.scrollHeight + 4) + "px"; t.setSelectionRange(0, 0); t.scrollTop = 0; atualizarLink(); };
@@ -1049,7 +1072,7 @@ const telaOS = (id, opcoes = {}) => {
     registrarMudancas(); await salvarAgora(); imprimirEntrega(o);
   });
   $("#apagar").addEventListener("click", async () => {
-    if (!confirm("Apagar a OS " + numOS(o.numero) + " de " + o.cliente.nome + "?")) return;
+    if (!(await escolher("Apagar a OS " + numOS(o.numero) + "?", o.cliente.nome + " · " + (aparelho(o) || o.tv.tipo) + ". Dá para desfazer logo depois.", "Não apagar", "Apagar OS"))) return;
     await BD.apagar(o.id); ORDENS = ORDENS.filter((x) => x !== o); location.hash = "#/";
     setTimeout(() => toast("OS " + numOS(o.numero) + " apagada", { rotulo: "Desfazer", fn: async () => { await BD.gravar(o); ORDENS.push(o); location.hash = "#/os/" + o.id; toast("OS recuperada"); } }), 50);
   });
@@ -1070,7 +1093,8 @@ const montarMsg = (o, m) => {
     laudo: o.laudo || "(laudo a preencher)", laudo_linha: o.laudo.trim() ? "O que tem: " + o.laudo.trim() + "\n" : "", itens: itens ? itens + (o.desconto ? "\n• Desconto: -" + dinheiro(o.desconto) : "") : "",
     total: dinheiro(total(o)), prazo: o.prazo || "a combinar", garantia: garantia(o),
     validade: data(somaDias(o.datas.orcamento || hojeISO(), CONFIG.validadeDias)),
-    garantia_ate: data(somaDias(o.datas.entregue || hojeISO(), garantia(o))), onde,
+    garantia_ate: data(somaDias(o.datas.entregue || hojeISO(), garantia(o))), onde, retirada: CONFIG.retiradaDias,
+    retirada_ate: data(somaDias(o.datas.pronta && o.status === "pronta" ? o.datas.pronta : o.datas[o.status] && ["recusada", "semconserto"].includes(o.status) ? o.datas[o.status] : hojeISO(), CONFIG.retiradaDias)),
   };
   return (MSGS[m] || "").replace(/\{(\w+)\}/g, (_, k) => val[k] ?? "").replace(/\n{3,}/g, "\n\n");
 };
@@ -1135,7 +1159,7 @@ const imprimirEntrega = (o) => {
         ? `<div class="lin d2" style="margin-top:6px"><div><b>Entregue em:</b> ${dataHora(o.datas.entregue)}</div><div><b>Pagamento:</b> ${esc(o.entrega.pagamento || "—")}${o.entrega.pago ? " (pago)" : ""}</div>
            <div><b>Garantia:</b> ${garantia(o)} dias</div><div><b>Garantia até:</b> ${garantiaAte}</div></div>`
         : `<p style="margin-top:6px"><b>Prazo do conserto:</b> ${esc(o.prazo || "a combinar")} · <b>Garantia:</b> ${garantia(o)} dias · <b>Orçamento válido até:</b> ${data(somaDias(o.datas.orcamento || hojeISO(), CONFIG.validadeDias))}</p>`}
-      <h3>Condições</h3><div class="termos">${esc(termos(o))}</div>
+      <h3>Condições</h3><div class="termos">${esc(entregue ? termos(o).split("\n").filter((l) => /garantia|peças/i.test(l)).join("\n") : termos(o))}</div>
       <div class="assin"><div>${entregue ? "Recebi a TV funcionando" : "Cliente: aprovo o orçamento"}</div><div>${esc(CONFIG.loja)}</div></div>
     </div>`);
 };
@@ -1214,8 +1238,9 @@ const restaurar = async (e) => {
     if (d.sistema !== "mestre-das-tvs-os" || !Array.isArray(d.ordens)) throw new Error("arquivo");
     const ids = new Set(ORDENS.map((o) => o.id));
     const iguais = d.ordens.filter((o) => ids.has(o.id)).length;
-    if (!confirm("Backup de " + dataHora(d.gerado) + " com " + d.ordens.length + " OS.\n\n" + (d.ordens.length - iguais) + " OS novas serão adicionadas e " + iguais + " serão atualizadas com a versão do backup. As outras OS deste computador continuam. Continuar?")) { e.target.value = ""; return; }
-    const usarConfig = d.config && confirm("Usar também os dados da loja, prazos e condições que estão no backup?\n\nOK: usar os do backup.\nCancelar: manter os deste computador.");
+    if (!(await escolher("Restaurar o backup de " + dataHora(d.gerado) + "?", (d.ordens.length - iguais) + " OS novas serão adicionadas e " + iguais + " atualizadas com a versão do backup. As outras OS deste computador continuam.", "Cancelar", "Restaurar"))) { e.target.value = ""; return; }
+    const usarConfig = d.config ? await escolher("Dados da loja", "Usar o nome, prazos e condições que estão no backup ou manter os deste computador?", "Manter os daqui", "Usar os do backup") : false;
+    if (usarConfig === null) { e.target.value = ""; return; }
     for (const o of d.ordens) await BD.gravar(o);
     ORDENS = await BD.todas();
     const ultimo = CONFIG.ultimoBackup;
@@ -1223,7 +1248,7 @@ const restaurar = async (e) => {
     CONFIG.proximoNumero = Math.max(Number(d.config?.proximoNumero) || 1, maiorNumero() + 1);
     await salvarConfig();
     toast("Backup restaurado: " + d.ordens.length + " OS"); location.hash = "#/"; rotear();
-  } catch (err) { alert("Este arquivo não é um backup do sistema de OS."); }
+  } catch (err) { toast("Este arquivo não é um backup do sistema de OS. Escolha o arquivo “backup-ordens-de-servico-…json”."); }
   e.target.value = "";
 };
 
