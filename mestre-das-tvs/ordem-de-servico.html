@@ -1177,7 +1177,7 @@ const telaConfig = () => {
       <div class="pilha">
         <section class="painel"><header><h2>Condições impressas na OS</h2><button class="link" type="button" id="termos-padrao">Voltar ao texto padrão</button></header><div class="corpo">
           ${campo("termos", "Texto das condições", CONFIG, { tipo: "area" })}
-          <p class="nota">Use {garantia}, {validade} e {retirada}: eles viram os números de dias na hora de imprimir (a garantia usa a de cada OS). Revise o texto com seu contador ou advogado.</p>
+          <p class="nota">Use {garantia}, {validade} e {retirada}: eles viram os números de dias na hora de imprimir (a garantia usa a de cada OS).</p>
         </div></section>
         ${ORDENS.some((o) => o.exemplo) ? `<section class="painel"><header><h2>Exemplos</h2></header><div class="corpo"><p>Há OS de exemplo no sistema.</p><div class="acoes" style="margin-top:10px"><button class="btn btn-perigo" type="button" id="apagar-exemplos">Apagar os exemplos</button></div></div></section>` : ""}
       </div>

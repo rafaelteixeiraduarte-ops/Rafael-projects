@@ -76,8 +76,8 @@ Também dá para usar o backup para passar as OS para outro computador.
 
 ---
 
-## 5. Antes de usar de verdade: confirme com a loja
+## 5. Antes de usar de verdade
 
-- **Texto das condições** (Configurações): orçamento grátis? garantia de 90 dias? prazo de 90 dias para retirar e taxa de armazenagem? Ajuste o texto e, se puder, mostre para um contador ou advogado.
-- **Endereço, horário e CNPJ/CPF.**
+- **Condições já definidas pela loja:** orçamento grátis (sem taxa de avaliação), garantia de 90 dias, 90 dias para retirar a TV e taxa de armazenagem depois disso. Se um dia mudar, ajuste em Configurações.
+- **Preencha em Configurações:** endereço, horário e CNPJ/CPF.
 - Não use o modo anônimo do navegador e não limpe os "dados de sites" do Chrome: isso apaga as OS.
