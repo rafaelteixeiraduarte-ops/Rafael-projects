@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordens de serviço · Mestre das TV's</title>
+<meta name="theme-color" content="#121214">
+<link rel="icon" href="img/mascote.png">
+<style>
+  @font-face{font-family:"Bevan";font-weight:400;font-display:swap;src:url(fonts/Bevan-400.woff2) format("woff2")}
+  @font-face{font-family:"Lexend";font-weight:400;font-display:swap;src:url(fonts/Lexend-400.woff2) format("woff2")}
+  @font-face{font-family:"Lexend";font-weight:600;font-display:swap;src:url(fonts/Lexend-600.woff2) format("woff2")}
+  @font-face{font-family:"Lexend";font-weight:700;font-display:swap;src:url(fonts/Lexend-700.woff2) format("woff2")}
+
+  /* Balcão de dia, computador e impressora: área de trabalho clara, barra preta como a placa da loja */
+  :root{
+    --tinta:#121214;
+    --fundo:#EDEDF0; --painel:#FFFFFF; --painel-2:#F6F6F8;
+    --linha:#DEDEE3; --linha-forte:#8E8E96;
+    --texto:#17171A; --suave:#55555C; --fraco:#606068; --dica-campo:#6E6E76;
+    --laranja:#F2762E; --laranja-2:#FF9A57; --sobre-laranja:#1A0E06; --laranja-texto:#A84B0C;
+    --verde:#1A7A43; --verde-2:#146536;
+    --erro:#B42318; --ok:#1D6B3A;
+    --raio:12px;
+    --ui:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  *{margin:0;padding:0}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{font:15px/1.5 var(--ui);color:var(--texto);background:var(--fundo);-webkit-font-smoothing:antialiased;caret-color:var(--laranja)}
+  ::selection{background:var(--laranja);color:var(--sobre-laranja)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  a{color:var(--laranja-texto);text-underline-offset:.2em}
+  :focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+  h1:focus{outline:none}
+  img{display:block;max-width:100%}
+  fieldset{border:0;min-width:0}
+  .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .num{font-variant-numeric:tabular-nums}
+  kbd{font:600 12px var(--ui);border:1px solid var(--linha-forte);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--painel)}
+
+  /* ===== Barra do topo ===== */
+  .topo{position:sticky;top:0;z-index:30;background:var(--tinta);color:#F6F3EF}
+  .topo-in{display:flex;align-items:center;gap:16px;height:60px;padding:0 20px;max-width:1480px;margin:0 auto}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:none;min-height:44px}
+  .marca img{width:40px}
+  .marca b{font:400 17px/1 "Bevan",Georgia,serif;white-space:nowrap}
+  .marca b i{font-style:normal;color:var(--laranja)}
+  .marca small{display:block;font-size:12px;color:#BDB6AE;margin-top:3px}
+  .busca{flex:1;max-width:520px;margin-left:auto;position:relative}
+  .busca input{width:100%;height:40px;border-radius:10px;border:1px solid #3A3A42;background:#1F1F23;color:#F6F3EF;padding:0 40px 0 38px}
+  .busca input::placeholder{color:#A39C95}
+  .busca input:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(242,118,46,.35)}
+  .busca svg{position:absolute;left:11px;top:10px;width:20px;height:20px;color:#A39C95}
+  .busca kbd{position:absolute;right:10px;top:9px;color:#A39C95;border-color:#3A3A42;background:transparent}
+  .topo .btn-fantasma{color:#F6F3EF;border-color:#55555C}
+  .topo .btn-fantasma:hover{background:#26262B}
+
+  /* ===== Botões e campos ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-laranja{background:var(--laranja);color:var(--sobre-laranja)}
+  .btn-laranja:hover{background:var(--laranja-2)}
+  .btn-tinta{background:var(--tinta);color:#F6F3EF}
+  .btn-tinta:hover{background:#2A2A30}
+  .btn-fantasma{background:transparent;border-color:var(--linha-forte);color:var(--texto)}
+  .btn-fantasma:hover{background:var(--painel-2)}
+  .btn-verde{background:var(--verde);color:#fff}
+  .btn-verde:hover{background:var(--verde-2)}
+  .btn-perigo{background:transparent;border-color:#E4A39C;color:var(--erro)}
+  .btn-perigo:hover{background:#FDF0EE}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn-peq{min-height:34px;padding:0 12px;font-size:14px}
+  .btn-peq svg{width:16px;height:16px}
+  .link{background:none;border:0;padding:6px 0;color:var(--laranja-texto);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+
+  .campo{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .campo > span,.rot{font-size:13px;font-weight:600;color:var(--suave)}
+  .campo > span em,.rot em{font-style:normal;font-weight:400;color:var(--fraco)}
+  .campo input,.campo select,.campo textarea{width:100%;min-height:40px;border:1px solid var(--linha-forte);border-radius:9px;background:var(--painel);padding:0 11px}
+  .campo textarea{padding:9px 11px;min-height:76px;resize:vertical;line-height:1.45}
+  .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(242,118,46,.25)}
+  [aria-invalid="true"]{border-color:var(--erro) !important;box-shadow:0 0 0 3px rgba(180,35,24,.15)}
+  input::placeholder,textarea::placeholder{color:var(--dica-campo)}
+  .erro{font-size:13px;font-weight:600;color:var(--erro)}
+  .maiusc{text-transform:uppercase}
+  .maiusc::placeholder{text-transform:none}
+  .grade{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .larga{grid-column:1/-1}
+  .marcas{display:flex;flex-wrap:wrap;gap:8px}
+  .marcas label{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid var(--linha-forte);border-radius:999px;background:var(--painel);font-size:14px;cursor:pointer;user-select:none}
+  .marcas label:hover{border-color:var(--tinta)}
+  .marcas input{accent-color:var(--laranja);width:16px;height:16px}
+  .marcas label:has(input:checked){background:#FFF1E7;border-color:var(--laranja);font-weight:600}
+  .marcas label:has(input:focus-visible){outline:3px solid var(--laranja);outline-offset:2px}
+  fieldset[aria-invalid="true"]{box-shadow:none;border:0 !important}
+  fieldset[aria-invalid="true"] .marcas label{border-color:var(--erro)}
+
+  /* ===== Estrutura ===== */
+  main{max-width:1480px;margin:0 auto;padding:22px 20px 60px}
+  .cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+  h1{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+  h2{font-size:16px;font-weight:700;line-height:1.3}
+  .cab p{color:var(--suave)}
+  .painel{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio)}
+  .painel > header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--linha);flex-wrap:wrap}
+  .painel > .corpo{padding:16px 18px}
+  .voltar{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--suave);text-decoration:none;margin-bottom:10px;min-height:32px}
+  .voltar:hover{color:var(--texto)}
+  .voltar svg{width:18px;height:18px}
+  .estreito{max-width:1080px}
+
+  /* ===== Lista ===== */
+  .filtros{display:flex;gap:4px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--linha);padding:0 8px}
+  .filtros button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 10px 9px;font-weight:600;color:var(--suave);cursor:pointer;white-space:nowrap;display:flex;gap:7px;align-items:center}
+  .filtros button:hover{color:var(--texto)}
+  .filtros button:focus-visible{outline-offset:-3px;border-radius:8px}
+  .filtros button[aria-pressed="true"]{color:var(--texto);border-bottom-color:var(--laranja)}
+  .filtros .qtd{font-size:12px;min-width:22px;padding:1px 6px;border-radius:999px;background:var(--painel-2);border:1px solid var(--linha);text-align:center}
+  .filtros button[aria-pressed="true"] .qtd{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  .filtros select{margin-left:auto;min-height:36px;border:1px solid var(--linha-forte);border-radius:9px;background:var(--painel);padding:0 10px;margin-block:6px}
+  .filtros select.ativo{border-color:var(--laranja);box-shadow:0 0 0 2px rgba(242,118,46,.25);font-weight:600}
+  .avisos{list-style:none;display:grid;gap:6px;margin-bottom:14px}
+  .avisos li > a,.avisos li > div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:#FFF6E5;border:1px solid #F0D49A;color:#5C3D00;font-size:14px;text-decoration:none}
+  .avisos li > a:hover{background:#FFEFCF}
+  .avisos li.forte > a,.avisos li.forte > div{background:#FDECEA;border-color:#F1B5AE;color:#7A1F16}
+  .avisos li.forte > a:hover{background:#FBDDD9}
+  .avisos svg{width:18px;height:18px;flex:none}
+  .avisos .ir{margin-left:auto;font-weight:700;text-decoration:underline;white-space:nowrap}
+  .avisos button{margin-left:auto;background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0;white-space:nowrap}
+  .tabela-caixa{overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:12px;font-weight:600;color:var(--suave);text-align:left;padding:10px 14px;background:var(--painel-2);border-bottom:1px solid var(--linha);white-space:nowrap}
+  td{padding:11px 14px;border-bottom:1px solid var(--linha);vertical-align:top}
+  .lista tbody tr{cursor:pointer}
+  .lista tbody tr:hover td{background:#FAFAFB}
+  tbody tr:last-child td{border-bottom:0}
+  td .sub{display:block;color:var(--fraco);font-size:13px}
+  td.os a{font-weight:700;color:var(--texto);text-decoration:none;display:inline-block;padding:2px 0}
+  td.os a:hover{text-decoration:underline}
+  td.def{max-width:280px}
+  td.def span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dir{text-align:right}
+  .atraso{color:var(--erro) !important;font-weight:600}
+  .vazio{text-align:center;padding:48px 20px}
+  .vazio img{width:110px;margin:0 auto 14px}
+  .vazio h2{font-size:19px;margin-bottom:6px}
+  .vazio p{color:var(--suave);max-width:52ch;margin:0 auto 18px}
+  .vazio .acoes{justify-content:center}
+
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;white-space:nowrap}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .st-recebida{background:#E5EDF7;color:#1F4A7A}
+  .st-avaliacao{background:#ECE8FA;color:#4A3A99}
+  .st-aguardando{background:#FFF0D1;color:#7A4F00}
+  .st-conserto{background:#FDE5D6;color:#93400B}
+  .st-peca{background:#F4E4F6;color:#74297F}
+  .st-pronta{background:#DCF3E3;color:#1D6B3A}
+  .st-entregue,.st-devolvida{background:#E8E8EC;color:#3A3A40}
+  .st-recusada,.st-semconserto{background:#FBE2DF;color:#962A20}
+
+  /* ===== OS aberta ===== */
+  .os-cab{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+  .os-cab h1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .os-cab .meta{color:var(--suave);margin-top:4px}
+  .acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .fluxo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px;border-radius:var(--raio);background:var(--tinta);color:#F6F3EF}
+  .fluxo p{flex:1;min-width:240px}
+  .fluxo p b{display:block;font-size:16px}
+  .fluxo p span{color:#C9C3BC;font-size:14px}
+  .fluxo p .vencido{color:#FFB4A8;font-weight:600}
+  .fluxo .btn-fantasma{color:#F6F3EF;border-color:#6A6A73}
+  .fluxo .btn-fantasma:hover{background:#26262B}
+  .fluxo select{min-height:40px;border-radius:10px;border:1px solid #6A6A73;background:#1F1F23;color:#F6F3EF;padding:0 10px}
+  .colunas{display:grid;gap:16px;align-items:start}
+  @media(min-width:1100px){.colunas{grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr)}}
+  .pilha{display:grid;gap:16px;align-content:start}
+  .salvo{font-size:13px;color:var(--fraco);min-height:20px}
+  .salvo.ok{color:var(--ok)}
+  .etapa-atual{border-color:var(--laranja);box-shadow:0 0 0 1px var(--laranja)}
+  .etapa-atual > header h2::after{content:"Etapa atual";margin-left:10px;font-size:12px;font-weight:600;color:var(--laranja-texto);background:#FFF1E7;border-radius:999px;padding:2px 8px;vertical-align:2px}
+
+  .resumo dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+  .resumo dt{color:var(--fraco)}
+  .resumo dd{overflow-wrap:anywhere}
+  .resumo .fotos{margin-top:12px}
+  .resumo .fotos figure{width:72px;height:72px}
+  .trava{font-size:13px;color:var(--suave);background:var(--painel-2);border:1px solid var(--linha);border-radius:9px;padding:8px 10px;margin-bottom:14px}
+
+  .itens td,.itens th{padding:8px 8px}
+  .itens td:first-child,.itens th:first-child{padding-left:0}
+  .itens input,.itens select{width:100%;min-height:36px;border:1px solid var(--linha-forte);border-radius:8px;padding:0 8px;background:var(--painel)}
+  .itens input:focus,.itens select:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(242,118,46,.25)}
+  .itens .q{width:70px}.itens .v{width:120px}.itens .t{width:150px}.itens .x{width:36px}
+  .itens .v input,.totais input{text-align:right}
+  .remover{width:34px;height:34px;border-radius:8px;border:1px solid transparent;background:none;cursor:pointer;color:var(--fraco);display:grid;place-items:center}
+  .remover:hover{border-color:#E4A39C;color:var(--erro)}
+  .remover svg{width:16px;height:16px}
+  .totais{display:grid;grid-template-columns:1fr auto;gap:6px 18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--linha);max-width:320px;margin-left:auto;align-items:center}
+  .totais dt{color:var(--suave)}
+  .totais dd{text-align:right;font-weight:600}
+  .totais .total{font-size:20px;font-weight:700;color:var(--texto)}
+  .totais input{width:120px;min-height:34px;border:1px solid var(--linha-forte);border-radius:8px;padding:0 8px}
+  .nota{font-size:13px;color:var(--fraco);margin-top:8px}
+
+  .fotos{display:flex;flex-wrap:wrap;gap:10px}
+  .fotos figure{position:relative;width:104px;height:104px;border-radius:10px;overflow:hidden;border:1px solid var(--linha);background:var(--painel-2)}
+  .fotos figure button.ver{display:block;width:100%;height:100%;border:0;padding:0;cursor:zoom-in;background:none}
+  .fotos img{width:100%;height:100%;object-fit:cover}
+  .fotos .tirar{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:7px;border:0;background:rgba(18,18,20,.85);color:#fff;cursor:pointer;display:grid;place-items:center}
+  .fotos .tirar svg{width:14px;height:14px}
+  .add-foto{position:relative;width:104px;height:104px;border:1.5px dashed var(--linha-forte);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:13px;font-weight:600;color:var(--suave);cursor:pointer;padding:8px;background:var(--painel)}
+  .add-foto:hover{border-color:var(--laranja);color:var(--texto)}
+  .add-foto:focus-within{outline:3px solid var(--laranja);outline-offset:2px}
+  .add-foto svg{width:24px;height:24px;margin:0 auto 4px}
+  .add-foto input{position:absolute;opacity:0;width:1px;height:1px}
+
+  .historico{list-style:none}
+  .historico li{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--linha);font-size:14px}
+  .historico li:last-child{border-bottom:0}
+  .historico time{color:var(--fraco)}
+  .anotar{display:flex;gap:8px;margin-top:12px}
+  .anotar input{flex:1;min-width:0;min-height:38px;border:1px solid var(--linha-forte);border-radius:9px;padding:0 11px}
+  .anotar input:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(242,118,46,.25)}
+
+  .msg-wpp{border:1.5px solid var(--verde);background:#F1FAF4}
+  .msg-wpp > header{border-bottom-color:#CFE9D8}
+  .msg-wpp textarea{min-height:150px}
+  .cliente-antigo{font-size:13px;color:var(--ok);font-weight:600}
+
+  .rodape-form{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .rodape-form .dica{margin-right:auto;color:var(--fraco);font-size:14px}
+  .rodape-fixo{position:sticky;bottom:0;z-index:10;margin:0 -20px;padding:12px 20px;background:rgba(237,237,240,.96);backdrop-filter:blur(6px);border-top:1px solid var(--linha)}
+
+  .aviso-toast{position:fixed;left:20px;bottom:84px;max-width:min(560px,calc(100vw - 40px));z-index:60;display:flex;align-items:center;gap:14px;background:var(--tinta);color:#F6F3EF;padding:10px 12px 10px 18px;border-radius:10px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+  .aviso-toast button{background:none;border:1px solid #6A6A73;color:#FFB27F;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer}
+  .aviso-toast button:hover{background:#26262B}
+
+  dialog{border:0;border-radius:14px;padding:0;max-width:min(92vw,980px);background:#000}
+  dialog::backdrop{background:rgba(18,18,20,.75)}
+  dialog img{max-height:84vh;width:auto}
+  dialog form{position:absolute;top:8px;right:8px}
+
+  .ajuda ol{padding-left:20px;display:grid;gap:6px}
+  .ajuda li{padding-left:2px}
+  .ajuda .atalhos{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:12px;font-size:14px}
+
+  @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.busca kbd{display:none}.marca small{display:none}}
+  @media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}.topo-in{gap:10px;padding:0 12px}.marca b{display:none}}
+  @media(prefers-reduced-motion:reduce){*{transition:none !important}}
+
+  /* ===== Impressão ===== */
+  #impressao{display:none}
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff}
+    .app,.aviso-toast,dialog{display:none !important}
+    #impressao{display:block;font:10pt/1.4 var(--ui);color:#000}
+  }
+  .via{border:1px solid #000;border-radius:6px;padding:10px 12px;margin-bottom:6mm;break-inside:avoid}
+  .via-cab{display:flex;align-items:center;gap:10px;border-bottom:1px solid #000;padding-bottom:8px;margin-bottom:8px}
+  .via-cab img{width:46px}
+  .via-cab .loja{flex:1}
+  .via-cab .loja b{font:400 14pt "Bevan",Georgia,serif}
+  .via-cab .loja span{display:block;font-size:8.5pt}
+  .via-cab .n{text-align:right}
+  .via-cab .n b{display:block;font-size:15pt}
+  .via-cab .n span{font-size:8.5pt}
+  .via h3{font-size:9pt;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 3px;border-bottom:1px solid #999}
+  .via .lin{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 12px}
+  .via .lin.d2{grid-template-columns:repeat(2,1fr)}
+  .via .lin div b{font-weight:600}
+  .via p{margin:2px 0}
+  .via table{width:100%;border-collapse:collapse;font-size:9pt}
+  .via th,.via td{border-bottom:1px solid #bbb;padding:3px 4px;text-align:left;background:none;color:#000}
+  .via .termos{font-size:7.8pt;line-height:1.35;margin-top:6px;white-space:pre-line}
+  .via .assin{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+  .via .assin div{border-top:1px solid #000;padding-top:3px;font-size:8.5pt;text-align:center}
+  .corte{display:flex;align-items:center;gap:8px;margin:0 0 6mm;font-size:8pt}
+  .corte::before,.corte::after{content:"";flex:1;border-top:1.5px dashed #000}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="#/" aria-label="Mestre das TV's, ordens de serviço">
+        <img src="img/mascote.png" alt="" width="40" height="29">
+        <div><b>Mestre das <i>TV's</i></b><small>Ordens de serviço</small></div>
+      </a>
+      <div class="busca" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lupa"/></svg>
+        <label class="so-leitor" for="busca">Buscar OS</label>
+        <input id="busca" type="search" placeholder="Buscar por nome, telefone, nº da OS, modelo ou série" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <a class="btn btn-laranja" href="#/nova" title="Atalho: tecla N"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mais"/></svg>Nova OS</a>
+      <a class="btn btn-fantasma" href="#/config" title="Configurações, backup e ajuda"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-engrenagem"/></svg><span class="so-leitor">Configurações, backup e ajuda</span></a>
+    </div>
+  </header>
+  <main id="tela"></main>
+</div>
+
+<div id="impressao" aria-hidden="true"></div>
+<dialog id="foto-grande" aria-label="Foto ampliada">
+  <img alt="Foto da entrada ampliada" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+  <form method="dialog"><button class="btn btn-tinta btn-peq" autofocus>Fechar</button></form>
+</dialog>
+<div class="aviso-toast" id="toast" role="status" hidden><span></span><button type="button" hidden></button></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lupa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></g></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-engrenagem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></symbol>
+  <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wpp" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.3-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.4.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></symbol>
+  <symbol id="i-impressora" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></g></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></g></symbol>
+  <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script>
+"use strict";
+/* ================================================================
+   Sistema de ordens de serviço · Mestre das TV's
+   Tudo fica salvo neste computador (no navegador). Faça backup.
+   ================================================================ */
+
+// ---------- Dados fixos ----------
+const STATUS = {
+  recebida:    { nome: "Recebida",               dica: "TV deu entrada. Próximo passo: avaliar." },
+  avaliacao:   { nome: "Em avaliação",            dica: "Técnico fazendo o diagnóstico. Preencha o laudo e o orçamento." },
+  aguardando:  { nome: "Aguardando aprovação",    dica: "Orçamento enviado. Esperando o cliente responder." },
+  conserto:    { nome: "Em conserto",             dica: "Cliente aprovou. Conserto em andamento." },
+  peca:        { nome: "Aguardando peça",         dica: "Conserto parado até a peça chegar." },
+  pronta:      { nome: "Pronta p/ retirada",      dica: "Testada e pronta. Na retirada, registre o pagamento." },
+  entregue:    { nome: "Entregue",                dica: "TV consertada e devolvida ao cliente." },
+  recusada:    { nome: "Não aprovada",            dica: "Cliente não aprovou o orçamento. Avise e devolva a TV." },
+  semconserto: { nome: "Sem conserto",            dica: "Conserto inviável. Avise e devolva a TV." },
+  devolvida:   { nome: "Devolvida sem conserto",  dica: "TV devolvida ao cliente sem conserto. Sem garantia." },
+};
+const ABERTAS = ["recebida", "avaliacao", "aguardando", "conserto", "peca", "pronta", "recusada", "semconserto"];
+const FINAIS = ["entregue", "devolvida"];
+// Próximo passo de cada etapa: [status, texto do botão]
+const PASSOS = {
+  recebida:    [["avaliacao", "Começar avaliação"]],
+  avaliacao:   [["aguardando", "Enviar orçamento"], ["semconserto", "Sem conserto"]],
+  aguardando:  [["conserto", "Cliente aprovou"], ["recusada", "Cliente não aprovou"]],
+  conserto:    [["pronta", "Conserto pronto"], ["peca", "Aguardando peça"]],
+  peca:        [["conserto", "A peça chegou"]],
+  pronta:      [["entregue", "Registrar entrega"]],
+  recusada:    [["devolvida", "Registrar devolução"]],
+  semconserto: [["devolvida", "Registrar devolução"]],
+  entregue:    [], devolvida: [],
+};
+const ACESSORIOS = ["Controle remoto", "Base / pés", "Suporte de parede", "Cabo de força", "Parafusos", "Caixa"];
+const SEM_AVARIAS = "Sem avarias aparentes";
+const ESTADO = [SEM_AVARIAS, "Tela trincada", "Tela riscada", "Carcaça quebrada", "Carcaça riscada", "Faltando parafusos", "Sinais de queda", "Sinais de umidade", "Já aberta por outro técnico"];
+const MARCAS = ["Samsung", "LG", "Philco", "TCL", "AOC", "Philips", "Sony", "Semp", "Multilaser", "Panasonic", "Toshiba", "Britânia", "HQ"];
+const PAGAMENTOS = ["Pix", "Dinheiro", "Cartão de débito", "Cartão de crédito"];
+const TERMOS_PADRAO =
+`1. O orçamento é gratuito e vale por {validade} dias a partir do envio (art. 40 do Código de Defesa do Consumidor). Nenhum conserto é feito sem a aprovação do cliente.
+2. O serviço executado e as peças trocadas têm garantia de {garantia} dias a partir da entrega (art. 26 do CDC). A garantia não cobre queda, umidade, descarga elétrica ou aparelho aberto por terceiros.
+3. Peças substituídas ficam à disposição do cliente na retirada, se ele quiser.
+4. Ao ser avisado de que a TV está pronta ou sem conserto, o cliente tem até {retirada} dias para retirá-la. Depois disso poderá ser cobrada taxa de armazenagem.
+5. Para retirar a TV, apresente esta via ou um documento com foto.`;
+const CONFIG_PADRAO = {
+  loja: "Mestre das TV's", whatsapp: "(24) 98154-9445", endereco: "", horario: "", documento: "",
+  garantiaDias: 90, validadeDias: 10, retiradaDias: 90, termos: TERMOS_PADRAO,
+  proximoNumero: 1, ultimoBackup: null,
+};
+const MSGS = {
+  recebida: "Olá, {nome}! Aqui é do {loja}. Recebemos sua TV {aparelho}.\nO número da sua ordem de serviço é {os}.\nAssim que o técnico avaliar, te mandamos o orçamento por aqui.",
+  avaliacao: "Olá, {nome}! O técnico já está avaliando sua TV {aparelho} (OS {os}). Logo te mandamos o orçamento.",
+  aguardando: "Olá, {nome}! A avaliação da sua TV {aparelho} (OS {os}) ficou pronta.\n\n{laudo_linha}{itens}\nValor total: {total}\nPrazo do conserto: {prazo}\nGarantia: {garantia} dias.\n\nEste orçamento vale até {validade}. Podemos fazer o conserto?",
+  conserto: "Combinado, {nome}! Já começamos o conserto da sua TV (OS {os}). Te avisamos por aqui assim que ficar pronta.",
+  peca: "Olá, {nome}! O conserto da sua TV (OS {os}) está aguardando a chegada de uma peça. Assim que ela chegar, continuamos e te avisamos.",
+  pronta: "Boa notícia, {nome}! Sua TV {aparelho} está pronta e testada.\nValor: {total}\nPode retirar{onde}. Traga a via da OS {os}.",
+  entregue: "Obrigado pela confiança, {nome}! Sua TV tem garantia até {garantia_ate}. Qualquer coisa, é só chamar aqui.\nSe puder, deixe uma avaliação pra gente: isso ajuda muito a loja!",
+  recusada: "Tudo bem, {nome}! Sua TV {aparelho} (OS {os}) já está disponível para retirada{onde}. Traga a via da OS.",
+  semconserto: "Olá, {nome}. Avaliamos sua TV {aparelho} (OS {os}) e, infelizmente, o conserto não é viável: {laudo}\nA TV está disponível para retirada{onde}. Traga a via da OS.",
+  devolvida: "Obrigado, {nome}! Registramos a devolução da sua TV {aparelho} (OS {os}). Se precisar de algo, é só chamar aqui.",
+  lembrete: "Olá, {nome}! Passando para lembrar que sua TV {aparelho} (OS {os}) está te esperando aqui no {loja}{onde}.",
+};
+const ROTULO_MSG = (k) => (k === "lembrete" ? "Lembrete de retirada" : STATUS[k].nome);
+
+// ---------- Utilidades ----------
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dinheiro = (v) => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const valorCampo = (v) => (v ? Number(v).toFixed(2).replace(".", ",") : "");
+// Aceita 210,50 · 210.50 · 1.234,56 · 1234 (o ponto do teclado numérico não multiplica o preço)
+const lerValor = (t) => {
+  let s = String(t ?? "").replace(/[R$\s]/g, "");
+  if (!s) return 0;
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (!/^\d+\.\d{1,2}$/.test(s)) s = s.replace(/\./g, "");
+  return Math.max(0, Math.round((Number(s) || 0) * 100) / 100);
+};
+const valorOk = (t) => !String(t ?? "").trim() || /^(R\$)?\s*\d[\d.,]*$/.test(String(t).trim());
+const hojeISO = () => new Date().toISOString();
+const somaDias = (iso, d) => { const x = new Date(iso); x.setDate(x.getDate() + Number(d || 0)); return x.toISOString(); };
+const data = (iso) => (iso ? new Date(iso).toLocaleDateString("pt-BR") : "");
+const dataHora = (iso) => (iso ? new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "");
+const diasDesde = (iso) => Math.floor((Date.now() - new Date(iso)) / 864e5);
+const pl = (n, um, varios) => n + " " + (n === 1 ? um : varios);
+const numOS = (n) => String(n).padStart(4, "0");
+const digitos = (t) => String(t || "").replace(/\D/g, "");
+const foneWpp = (t) => { const d = digitos(t); return d.length <= 11 ? "55" + d : d; };
+const fone = (t) => { const d = digitos(t).replace(/^55(?=\d{10,11}$)/, ""); return d.length === 11 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}` : t || ""; };
+const aparelho = (o) => [o.tv.marca, o.tv.polegadas ? o.tv.polegadas + '"' : "", (o.tv.modelo || "").toUpperCase()].filter(Boolean).join(" ");
+const subtotal = (o) => (o.itens || []).reduce((s, i) => s + (Number(i.qtd) || 0) * (Number(i.valor) || 0), 0);
+const total = (o) => Math.max(0, subtotal(o) - (Number(o.desconto) || 0));
+const garantia = (o) => (o.garantiaDias === "" || o.garantiaDias == null || isNaN(o.garantiaDias) ? CONFIG.garantiaDias : Number(o.garantiaDias));
+const validadeOrc = (o) => (o.datas.orcamento ? somaDias(o.datas.orcamento, CONFIG.validadeDias) : null);
+const orcVencido = (o) => o.status === "aguardando" && validadeOrc(o) && new Date(validadeOrc(o)) < new Date();
+const pegar = (obj, cam) => cam.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+const por = (obj, cam, v) => { const ks = cam.split("."); const ult = ks.pop(); ks.reduce((o, k) => (o[k] ??= {}), obj)[ult] = v; };
+const maiorNumero = () => ORDENS.reduce((m, o) => Math.max(m, o.numero || 0), 0);
+const termos = (o) => (CONFIG.termos || "").replace(/\{garantia\}/g, garantia(o)).replace(/\{validade\}/g, CONFIG.validadeDias).replace(/\{retirada\}/g, CONFIG.retiradaDias);
+
+const toast = (texto, acao) => {
+  const el = $("#toast"), b = $("button", el);
+  $("span", el).textContent = texto; el.hidden = false;
+  b.hidden = !acao;
+  if (acao) { b.textContent = acao.rotulo + " (Ctrl+Z)"; b.onclick = () => { el.hidden = true; acao.fn(); }; }
+  clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), acao ? 8000 : 2800);
+};
+
+// ---------- Banco de dados (IndexedDB, neste computador) ----------
+const BD = {
+  db: null,
+  abrir() {
+    return new Promise((ok, falha) => {
+      const r = indexedDB.open("mestre-das-tvs-os", 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore("os", { keyPath: "id" }); r.result.createObjectStore("config"); };
+      r.onsuccess = () => { this.db = r.result; ok(); };
+      r.onerror = () => falha(r.error);
+    });
+  },
+  tx(loja, modo = "readonly") { return this.db.transaction(loja, modo).objectStore(loja); },
+  todas() { return new Promise((ok, f) => { const r = this.tx("os").getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => f(r.error); }); },
+  gravar(o) { return new Promise((ok, f) => { const r = this.tx("os", "readwrite").put(o); r.onsuccess = ok; r.onerror = () => f(r.error); }); },
+  apagar(id) { return new Promise((ok, f) => { const r = this.tx("os", "readwrite").delete(id); r.onsuccess = ok; r.onerror = () => f(r.error); }); },
+  lerConfig() { return new Promise((ok) => { const r = this.tx("config").get("loja"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }); },
+  gravarConfig(c) { return new Promise((ok, f) => { const r = this.tx("config", "readwrite").put(c, "loja"); r.onsuccess = ok; r.onerror = () => f(r.error); }); },
+};
+
+let ORDENS = [];
+let CONFIG = { ...CONFIG_PADRAO };
+let filtro = "abertas";
+
+const salvarOS = async (o) => { o.atualizada = hojeISO(); await BD.gravar(o); };
+const salvarConfig = () => BD.gravarConfig(CONFIG);
+
+const novaOS = () => ({
+  id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random(),
+  numero: 0, status: "recebida", criada: hojeISO(), atualizada: hojeISO(),
+  cliente: { nome: "", whatsapp: "", documento: "", endereco: "" },
+  tv: { tipo: "Smart TV", marca: "", modelo: "", serie: "", polegadas: "" },
+  entrada: { acessorios: [], estado: [], liga: "Não testado", defeito: "", obs: "", fotos: [] },
+  laudo: "", itens: [], desconto: 0, prazo: "", garantiaDias: CONFIG.garantiaDias,
+  datas: {}, aprovacao: { forma: "", obs: "" }, entrega: { pagamento: "", pago: false, obs: "" },
+  historico: [],
+});
+
+// Avisos que pedem atenção do balcão
+const avisosDe = (o) => {
+  const a = [];
+  if (o.status === "aguardando" && o.datas.orcamento) {
+    const vence = validadeOrc(o);
+    const falta = Math.ceil((new Date(vence) - Date.now()) / 864e5);
+    if (falta < 0) a.push({ forte: true, texto: "orçamento vencido em " + data(vence) + ". Confirme o valor com o cliente." });
+    else if (falta <= 2) a.push({ texto: "orçamento vence " + (falta === 0 ? "hoje" : falta === 1 ? "amanhã" : "em " + falta + " dias") + "." });
+  }
+  if (["pronta", "recusada", "semconserto"].includes(o.status)) {
+    const desde = o.datas[o.status] || o.atualizada;
+    const d = diasDesde(desde);
+    if (d >= CONFIG.retiradaDias) a.push({ forte: true, texto: "esperando retirada há " + d + " dias (prazo de " + CONFIG.retiradaDias + " dias).", lembrete: true });
+    else if (d >= 7) a.push({ texto: "esperando retirada há " + d + " dias. Mande um lembrete.", lembrete: true });
+  }
+  if (o.status === "recebida" && diasDesde(o.criada) >= 3) a.push({ texto: "recebida há " + diasDesde(o.criada) + " dias e ainda não avaliada." });
+  return a;
+};
+
+// ---------- Rotas ----------
+const tela = $("#tela");
+const rotear = () => {
+  const h = location.hash.slice(1) || "/";
+  const [, rota, id] = h.split("/");
+  document.title = "Ordens de serviço · " + CONFIG.loja;
+  if (rota === "nova") telaNova();
+  else if (rota === "os" && id) telaOS(id);
+  else if (rota === "config") telaConfig();
+  else telaLista();
+  scrollTo(0, 0);
+  // Leitor de tela anuncia a tela nova (sem tirar o foco da busca nem do formulário)
+  if (rota !== "nova" && document.activeElement !== $("#busca")) { const t = $("h1", tela); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
+};
+addEventListener("hashchange", () => { if (!$("#toast button").hidden) $("#toast").hidden = true; rotear(); });
+
+// ---------- Tela: lista ----------
+const FILTROS = [
+  ["abertas", "Em andamento", (o) => ABERTAS.includes(o.status)],
+  ["aguardando", "Aguardando aprovação", (o) => o.status === "aguardando"],
+  ["retirada", "Esperando retirada", (o) => ["pronta", "recusada", "semconserto"].includes(o.status)],
+  ["finalizadas", "Finalizadas", (o) => FINAIS.includes(o.status)],
+  ["todas", "Todas", () => true],
+];
+const filtroAtual = () => FILTROS.find((f) => f[0] === filtro) || (STATUS[filtro] ? [filtro, STATUS[filtro].nome, (o) => o.status === filtro] : FILTROS[0]);
+const textoBusca = (o) => [numOS(o.numero), o.cliente.nome, digitos(o.cliente.whatsapp), o.cliente.whatsapp, o.tv.marca, o.tv.modelo, o.tv.serie, o.entrada.defeito].join(" ").toLowerCase();
+const telaLista = () => {
+  const bruto = $("#busca").value.trim(), termo = bruto.toLowerCase();
+  const tdig = digitos(termo);
+  const ativo = filtroAtual();
+  let lista = termo ? ORDENS.filter((o) => textoBusca(o).includes(termo) || (tdig.length >= 3 && digitos(o.cliente.whatsapp).includes(tdig))) : ORDENS.filter(ativo[2]);
+  // Busca pelo número exato da OS vem primeiro
+  const exato = /^\d{1,6}$/.test(termo) ? Number(termo) : null;
+  lista.sort((a, b) => (exato !== null ? (b.numero === exato) - (a.numero === exato) : 0) || b.numero - a.numero);
+
+  const avisos = [];
+  ORDENS.forEach((o) => avisosDe(o).forEach((a) => avisos.push({ ...a, o })));
+  avisos.sort((a, b) => (b.forte ? 1 : 0) - (a.forte ? 1 : 0));
+  const semBackup = ORDENS.length && (!CONFIG.ultimoBackup || diasDesde(CONFIG.ultimoBackup) >= 7);
+  const icone = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alerta"/></svg>`;
+  const outros = Object.keys(STATUS);
+
+  tela.innerHTML = `
+    <div class="cab">
+      <div><h1>${termo ? "Resultado da busca" : "Ordens de serviço"}</h1>
+      <p>${termo ? (lista.length === 1 ? "1 OS encontrada" : lista.length + " OS encontradas") + " para “" + esc(bruto) + "”" : ORDENS.length ? "Clique numa OS para ver e atualizar." : ""}</p></div>
+      ${termo ? `<button class="btn btn-fantasma" id="limpar-busca">Limpar busca</button>` : ""}
+    </div>
+    ${!termo && (avisos.length || semBackup) ? `<ul class="avisos" aria-label="Avisos">
+      ${semBackup ? `<li class="forte"><div>${icone}<span>${CONFIG.ultimoBackup ? "Último backup há " + diasDesde(CONFIG.ultimoBackup) + " dias." : "Você ainda não fez nenhum backup."} Se o computador der problema, as OS se perdem.</span><button type="button" data-acao="backup">Fazer backup agora</button></div></li>` : ""}
+      ${avisos.slice(0, 6).map((a) => `<li class="${a.forte ? "forte" : ""}"><a href="#/os/${a.o.id}">${icone}<span><b>OS ${numOS(a.o.numero)}</b> · ${esc(a.o.cliente.nome)}: ${esc(a.texto)}</span><span class="ir">Abrir</span></a></li>`).join("")}
+      ${avisos.length > 6 ? `<li><div><span>E mais ${pl(avisos.length - 6, "aviso", "avisos")} nas OS abertas.</span></div></li>` : ""}
+    </ul>` : ""}
+    <section class="painel">
+      ${termo || !ORDENS.length ? "" : `<div class="filtros" role="group" aria-label="Filtrar ordens de serviço">
+        ${FILTROS.map((f) => `<button type="button" data-filtro="${f[0]}" aria-pressed="${f[0] === ativo[0]}">${esc(f[1])}<span class="qtd num">${ORDENS.filter(f[2]).length}</span></button>`).join("")}
+        <label class="so-leitor" for="filtro-etapa">Filtrar por uma etapa</label>
+        <select id="filtro-etapa" class="${STATUS[filtro] && !FILTROS.some((f) => f[0] === filtro) ? "ativo" : ""}">
+          <option value="">Filtrar por etapa…</option>
+          ${outros.map((k) => `<option value="${k}"${filtro === k && !FILTROS.some((f) => f[0] === k) ? " selected" : ""}>${STATUS[k].nome} (${ORDENS.filter((o) => o.status === k).length})</option>`).join("")}
+        </select>
+      </div>`}
+      ${lista.length ? `<div class="tabela-caixa"><table class="lista">
+        <caption class="so-leitor">${esc(termo ? "Resultado da busca" : ativo[1])}</caption>
+        <thead><tr><th scope="col">Nº</th><th scope="col">Entrada</th><th scope="col">Cliente</th><th scope="col">Aparelho</th><th scope="col">Defeito relatado</th><th scope="col">Etapa</th><th scope="col" class="dir">Valor</th></tr></thead>
+        <tbody>${lista.map((o) => {
+          const av = avisosDe(o);
+          return `<tr data-id="${o.id}">
+            <td class="os num"><a href="#/os/${o.id}">${numOS(o.numero)}</a></td>
+            <td class="num">${data(o.criada)}<span class="sub">${diasDesde(o.criada) === 0 ? "hoje" : "há " + pl(diasDesde(o.criada), "dia", "dias")}</span></td>
+            <td>${esc(o.cliente.nome)}<span class="sub num">${esc(fone(o.cliente.whatsapp))}</span></td>
+            <td>${esc(aparelho(o) || o.tv.tipo)}<span class="sub">${esc(o.tv.serie ? "Série " + o.tv.serie.toUpperCase() : o.tv.tipo)}</span></td>
+            <td class="def"><span>${esc(o.entrada.defeito)}</span></td>
+            <td><span class="status st-${o.status}">${STATUS[o.status].nome}</span>${av.length ? `<span class="sub ${av.some((x) => x.forte) ? "atraso" : ""}">${esc(av[0].texto)}</span>` : ""}</td>
+            <td class="dir num">${o.itens.length ? dinheiro(total(o)) : "—"}</td>
+          </tr>`; }).join("")}</tbody></table></div>`
+      : ORDENS.length ? `<div class="vazio"><h2>${termo ? "Nada encontrado" : "Nenhuma OS em “" + esc(ativo[1]) + "”"}</h2><p>${termo ? "Confira a grafia ou busque pelo telefone ou pelo número da OS." : "Quando uma OS chegar nesta etapa, ela aparece aqui."}</p></div>`
+      : `<div class="vazio"><img src="img/mascote.png" alt="" width="110" height="80"><h2>Nenhuma ordem de serviço ainda</h2>
+          <p>Quando uma TV chegar no balcão, abra uma OS: anote o cliente, o aparelho, os acessórios, o estado da TV e o defeito. Depois imprima a via do cliente.</p>
+          <div class="acoes"><a class="btn btn-laranja" href="#/nova"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mais"/></svg>Abrir a primeira OS</a><button class="btn btn-fantasma" type="button" data-acao="exemplos">Testar com exemplos</button></div></div>`}
+    </section>`;
+  $$("[data-filtro]").forEach((b) => b.addEventListener("click", () => { filtro = b.dataset.filtro; telaLista(); $(`[data-filtro="${filtro}"]`).focus(); }));
+  $("#filtro-etapa")?.addEventListener("change", (e) => { filtro = e.target.value || "abertas"; telaLista(); $("#filtro-etapa").focus(); });
+  $$(".lista tbody tr[data-id]").forEach((tr) => tr.addEventListener("click", (e) => { if (!e.target.closest("a")) location.hash = "#/os/" + tr.dataset.id; }));
+  $("#limpar-busca")?.addEventListener("click", () => { $("#busca").value = ""; telaLista(); $("#busca").focus(); });
+  $("[data-acao=backup]")?.addEventListener("click", fazerBackup);
+  $("[data-acao=exemplos]")?.addEventListener("click", carregarExemplos);
+};
+let tBusca;
+$("#busca").addEventListener("input", () => { clearTimeout(tBusca); tBusca = setTimeout(() => { if (location.hash && location.hash !== "#/") location.hash = "#/"; else telaLista(); }, 150); });
+$("#busca").addEventListener("keydown", (e) => { if (e.key === "Enter") { const l = $(".lista tbody tr[data-id]"); if (l) location.hash = "#/os/" + l.dataset.id; } });
+
+// Atalhos de teclado
+const digitando = (el) => el.closest("input, textarea, select, [contenteditable]");
+addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z") && !digitando(e.target)) { const b = $("#toast button"); if (!$("#toast").hidden && !b.hidden) { e.preventDefault(); b.click(); } return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "/" && !digitando(e.target)) { e.preventDefault(); $("#busca").focus(); }
+  else if ((e.key === "n" || e.key === "N") && !digitando(e.target)) { e.preventDefault(); location.hash = "#/nova"; }
+});
+
+// ---------- Blocos de formulário ----------
+const campo = (cam, rot, o, extra = {}) => {
+  let v = pegar(o, cam) ?? "";
+  if (extra.tipo === "tel") v = fone(v);
+  const id = "c-" + cam.replace(/\./g, "-");
+  const opc = extra.opcional ? ` <em>(opcional)</em>` : "";
+  const err = extra.erro ? `<span class="erro" id="${id}-erro" hidden>${esc(extra.erro)}</span>` : "";
+  const desc = extra.erro ? ` aria-describedby="${id}-erro"` : "";
+  let ctl;
+  if (extra.tipo === "area") ctl = `<textarea id="${id}" data-cam="${cam}" placeholder="${esc(extra.ph || "")}"${desc}${extra.obrig ? " required" : ""}>${esc(v)}</textarea>`;
+  else if (extra.opcoes) ctl = `<select id="${id}" data-cam="${cam}"${desc}>${extra.opcoes.map((x) => `<option value="${esc(x)}"${x === v ? " selected" : ""}>${esc(x || "Escolha…")}</option>`).join("")}</select>`;
+  else ctl = `<input id="${id}" data-cam="${cam}" value="${esc(v)}" type="${extra.tipo || "text"}"${extra.tipo === "number" ? ' min="0" step="1"' : ""} placeholder="${esc(extra.ph || "")}"${extra.lista ? ` list="${extra.lista}"` : ""}${extra.auto ? ` autocomplete="${extra.auto}"` : ' autocomplete="off"'}${extra.maiusc ? ' class="maiusc" spellcheck="false"' : ""}${extra.mode ? ` inputmode="${extra.mode}"` : ""}${desc}${extra.obrig ? " required" : ""}>`;
+  return `<label class="campo${extra.larga ? " larga" : ""}" for="${id}"><span>${esc(rot)}${opc}</span>${ctl}${err}</label>`;
+};
+const marcas = (cam, lista, o, rot, erro) => {
+  const id = "g-" + cam.replace(/\./g, "-");
+  return `<fieldset class="larga" id="${id}"${erro ? ` aria-describedby="${id}-erro"` : ""}><legend class="rot">${esc(rot)}</legend><div class="marcas" style="margin-top:6px">
+  ${lista.map((x) => `<label><input type="checkbox" data-lista="${cam}" value="${esc(x)}"${(pegar(o, cam) || []).includes(x) ? " checked" : ""}>${esc(x)}</label>`).join("")}</div>
+  ${erro ? `<span class="erro" id="${id}-erro" hidden>${esc(erro)}</span>` : ""}</fieldset>`;
+};
+const radios = (cam, lista, o, rot) => `<fieldset class="larga"><legend class="rot">${esc(rot)}</legend><div class="marcas" style="margin-top:6px">
+  ${lista.map((x) => `<label><input type="radio" name="${cam}" data-cam="${cam}" value="${esc(x)}"${pegar(o, cam) === x ? " checked" : ""}>${esc(x)}</label>`).join("")}</div></fieldset>`;
+
+const blocoCliente = (o, novo) => `
+  <section class="painel"><header><h2>Cliente</h2>${novo ? `<span class="cliente-antigo" id="cliente-antigo" aria-live="polite"></span>` : ""}</header>
+  <div class="corpo grade g2">
+    ${campo("cliente.whatsapp", "WhatsApp", o, { tipo: "tel", ph: "(24) 99999-9999", auto: "tel", mode: "tel", obrig: true, erro: "Informe o WhatsApp com DDD para avisar o cliente." })}
+    ${campo("cliente.nome", "Nome", o, { ph: "Nome do cliente", auto: "name", obrig: true, erro: "Informe o nome do cliente." })}
+    ${campo("cliente.documento", "CPF ou RG", o, { opcional: true, mode: "numeric" })}
+    ${campo("cliente.endereco", "Endereço ou bairro", o, { opcional: true, auto: "street-address" })}
+  </div></section>`;
+
+const blocoAparelho = (o) => `
+  <section class="painel"><header><h2>Aparelho</h2></header>
+  <div class="corpo grade g4">
+    ${campo("tv.tipo", "Tipo", o, { opcoes: ["Smart TV", "TV LED / LCD", "TV OLED / QLED", "TV de tubo", "Monitor", "Outro"] })}
+    ${campo("tv.marca", "Marca", o, { lista: "lista-marcas", ph: "Ex.: Samsung", obrig: true, erro: "Informe a marca." })}
+    ${campo("tv.modelo", "Modelo", o, { maiusc: true, ph: "Etiqueta atrás da TV", opcional: true })}
+    ${campo("tv.polegadas", "Polegadas", o, { mode: "numeric", ph: "Ex.: 50", opcional: true })}
+    ${campo("tv.serie", "Número de série", o, { maiusc: true, ph: "S/N na etiqueta", opcional: true })}
+  </div>
+  <datalist id="lista-marcas">${MARCAS.map((m) => `<option value="${m}">`).join("")}</datalist></section>`;
+
+const blocoEntrada = (o) => `
+  <section class="painel"><header><h2>Entrada no balcão</h2></header>
+  <div class="corpo grade g2">
+    ${campo("entrada.defeito", "Defeito relatado pelo cliente", o, { tipo: "area", larga: true, ph: "Com as palavras do cliente. Ex.: liga, mas a tela fica preta e o som sai normal.", obrig: true, erro: "Descreva o defeito relatado." })}
+    ${radios("entrada.liga", ["Liga", "Não liga", "Não testado"], o, "A TV liga ao receber?")}
+    ${marcas("entrada.acessorios", ACESSORIOS, o, "Acessórios que ficaram na loja (deixe vazio se nenhum)")}
+    ${marcas("entrada.estado", ESTADO, o, "Estado físico na entrada (olhe a TV com o cliente e marque)", "Marque o estado da TV. Se não tiver nada, marque “Sem avarias aparentes”.")}
+    ${campo("entrada.obs", "Observações da entrada", o, { tipo: "area", larga: true, opcional: true, ph: "Ex.: risco no canto inferior direito; cliente pediu urgência." })}
+    <div class="larga"><span class="rot">Fotos da entrada <em>(tela, carcaça e etiqueta: protegem a loja e o cliente)</em></span>
+      <div class="fotos" id="fotos" style="margin-top:8px">${fotosHTML(o, true)}</div></div>
+  </div></section>`;
+
+const fotosHTML = (o, editar) => (o.entrada.fotos || []).map((f, i) => `<figure><button type="button" class="ver" data-foto="${i}" aria-label="Ampliar foto ${i + 1}"><img src="${f}" alt=""></button>${editar ? `<button type="button" class="tirar" data-tirar="${i}" aria-label="Remover foto ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>` : ""}</figure>`).join("")
+  + (editar ? `<label class="add-foto"><input type="file" accept="image/*" multiple data-add-foto><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg>Adicionar fotos</span></label>` : "");
+
+// Reduz a foto para não pesar no computador
+const reduzirFoto = (arq) => new Promise((ok) => {
+  const img = new Image();
+  img.onload = () => {
+    const m = 1280, k = Math.min(1, m / Math.max(img.width, img.height));
+    const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(img.src); ok(c.toDataURL("image/jpeg", .78));
+  };
+  img.onerror = () => ok(null);
+  img.src = URL.createObjectURL(arq);
+});
+const verFoto = (src) => { const d = $("#foto-grande"); $("img", d).src = src; d.showModal(); };
+const limparErro = (el) => { el.removeAttribute("aria-invalid"); const er = document.getElementById(el.id + "-erro"); if (er) er.hidden = true; };
+
+// Liga os campos ao objeto (OS ou configurações)
+const ligar = (raiz, o, aoMudar) => {
+  raiz.addEventListener("input", (e) => {
+    const t = e.target;
+    if (!t.dataset.cam || t.type === "radio") return;
+    por(o, t.dataset.cam, t.type === "number" ? (t.value === "" ? "" : Math.max(0, Number(t.value))) : t.value);
+    limparErro(t); aoMudar(t);
+  });
+  raiz.addEventListener("focusout", (e) => { const t = e.target; if (t.type === "tel" && t.dataset.cam && t.value) { t.value = fone(t.value); por(o, t.dataset.cam, t.value); } });
+  raiz.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.dataset.lista) {
+      const grupo = $$(`[data-lista="${t.dataset.lista}"]`, raiz);
+      // "Sem avarias aparentes" exclui as outras marcações, e vice-versa
+      if (t.dataset.lista === "entrada.estado" && t.checked) grupo.forEach((x) => { if (x !== t && ((t.value === SEM_AVARIAS) !== (x.value === SEM_AVARIAS))) x.checked = false; });
+      por(o, t.dataset.lista, grupo.filter((x) => x.checked).map((x) => x.value));
+      const fs = t.closest("fieldset"); if (fs) limparErro(fs);
+      aoMudar(t);
+    }
+    else if (t.type === "radio" && t.dataset.cam) { por(o, t.dataset.cam, t.value); aoMudar(t); }
+    else if (t.matches("[data-add-foto]")) {
+      Promise.all([...t.files].map(reduzirFoto)).then((fs) => {
+        o.entrada.fotos = [...(o.entrada.fotos || []), ...fs.filter(Boolean)];
+        $("#fotos", raiz).innerHTML = fotosHTML(o, true); aoMudar(t);
+        { const q = fs.filter(Boolean).length; toast(q === 1 ? "1 foto adicionada" : q + " fotos adicionadas"); }
+      });
+    }
+  });
+  raiz.addEventListener("click", (e) => {
+    const ver = e.target.closest("[data-foto]"), tirar = e.target.closest("[data-tirar]");
+    if (ver) verFoto(o.entrada.fotos[+ver.dataset.foto]);
+    if (tirar && confirm("Remover esta foto?")) { o.entrada.fotos.splice(+tirar.dataset.tirar, 1); $("#fotos", raiz).innerHTML = fotosHTML(o, true); aoMudar(tirar); }
+  });
+};
+
+const validar = (raiz) => {
+  let primeiro = null;
+  $$("[required]", raiz).forEach((el) => {
+    const vazio = !el.value.trim() || (el.type === "tel" && digitos(el.value).length < 10);
+    if (vazio) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+    const er = document.getElementById(el.id + "-erro"); if (er) er.hidden = !vazio;
+    if (vazio && !primeiro) primeiro = el;
+  });
+  const est = $("#g-entrada-estado", raiz);
+  if (est) {
+    const vazio = !$$("input:checked", est).length;
+    if (vazio) est.setAttribute("aria-invalid", "true"); else est.removeAttribute("aria-invalid");
+    $("#g-entrada-estado-erro").hidden = !vazio;
+    if (vazio && !primeiro) primeiro = $("input", est);
+  }
+  if (primeiro) { primeiro.focus(); primeiro.scrollIntoView({ block: "center" }); }
+  return !primeiro;
+};
+
+// ---------- Tela: nova OS ----------
+const telaNova = () => {
+  const o = novaOS();
+  const prox = Math.max(CONFIG.proximoNumero, maiorNumero() + 1);
+  tela.innerHTML = `
+    <div class="estreito">
+    <a class="voltar" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voltar"/></svg>Ordens de serviço</a>
+    <div class="cab"><div><h1>Nova ordem de serviço</h1><p>Preencha com o cliente no balcão. Os campos sem “opcional” são obrigatórios.</p></div></div>
+    <form id="form-nova" novalidate class="pilha">
+      ${blocoCliente(o, true)}${blocoAparelho(o)}${blocoEntrada(o)}
+      <div class="rodape-form rodape-fixo"><span class="dica">Vai receber o nº ${numOS(prox)} · <kbd>Ctrl</kbd> + <kbd>Enter</kbd> abre a OS</span>
+        <a class="btn btn-fantasma" href="#/">Cancelar</a>
+        <button class="btn btn-tinta" type="submit" value="salvar">Abrir OS</button>
+        <button class="btn btn-laranja" type="submit" value="imprimir"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-impressora"/></svg>Abrir OS e imprimir via</button>
+      </div>
+    </form></div>`;
+  const f = $("#form-nova");
+  ligar(f, o, (t) => { if (t.id === "c-cliente-whatsapp") procurarCliente(o, f); });
+  $("#c-cliente-whatsapp").addEventListener("blur", () => procurarCliente(o, f, true));
+  $("#c-cliente-whatsapp").focus();
+  f.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); f.requestSubmit($('button[value="salvar"]', f)); } });
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!validar(f)) return;
+    o.numero = Math.max(CONFIG.proximoNumero, maiorNumero() + 1);
+    CONFIG.proximoNumero = o.numero + 1;
+    o.historico.push({ data: hojeISO(), texto: "OS aberta: TV recebida no balcão." });
+    o.datas.recebida = o.criada;
+    ORDENS.push(o);
+    await salvarOS(o); await salvarConfig();
+    location.hash = "#/os/" + o.id;
+    toast("OS " + numOS(o.numero) + " aberta");
+    if (e.submitter && e.submitter.value === "imprimir") setTimeout(() => imprimirEntrada(o), 300);
+  });
+};
+// Cliente que já veio antes: preenche sozinho
+const procurarCliente = (o, raiz, completar = false) => {
+  const d = digitos(o.cliente.whatsapp);
+  const aviso = $("#cliente-antigo");
+  if (d.length < 10) { aviso.textContent = ""; return; }
+  const anteriores = ORDENS.filter((x) => digitos(x.cliente.whatsapp).endsWith(d.slice(-9)));
+  if (!anteriores.length) { aviso.textContent = ""; return; }
+  const ult = [...anteriores].sort((a, b) => b.numero - a.numero)[0];
+  aviso.textContent = "Cliente já atendido: " + pl(anteriores.length, "OS anterior", "OS anteriores") + ", última nº " + numOS(ult.numero) + ".";
+  if (completar) ["nome", "documento", "endereco"].forEach((k) => {
+    const el = $("#c-cliente-" + k, raiz);
+    if (!o.cliente[k] && ult.cliente[k]) { o.cliente[k] = ult.cliente[k]; el.value = ult.cliente[k]; limparErro(el); }
+  });
+};
+
+// ---------- Tela: OS aberta ----------
+const resumoEntrada = (o) => `
+  <dl>
+    <dt>Cliente</dt><dd>${esc(o.cliente.nome)}${o.cliente.documento ? " · " + esc(o.cliente.documento) : ""}</dd>
+    <dt>WhatsApp</dt><dd class="num">${esc(fone(o.cliente.whatsapp))}</dd>
+    ${o.cliente.endereco ? `<dt>Endereço</dt><dd>${esc(o.cliente.endereco)}</dd>` : ""}
+    <dt>Aparelho</dt><dd>${esc(o.tv.tipo)} · ${esc(aparelho(o) || "—")}${o.tv.serie ? " · S/N " + esc(o.tv.serie.toUpperCase()) : ""}</dd>
+    <dt>Defeito</dt><dd>${esc(o.entrada.defeito)}</dd>
+    <dt>Liga?</dt><dd>${esc(o.entrada.liga)}</dd>
+    <dt>Acessórios</dt><dd>${esc(o.entrada.acessorios.join(", ") || "Nenhum")}</dd>
+    <dt>Estado</dt><dd>${esc(o.entrada.estado.join(", ") || "Não informado")}</dd>
+    ${o.entrada.obs ? `<dt>Obs.</dt><dd>${esc(o.entrada.obs)}</dd>` : ""}
+  </dl>
+  ${o.entrada.fotos?.length ? `<div class="fotos">${fotosHTML(o, false)}</div>` : ""}`;
+
+const ROT_CAMPOS = { "cliente.nome": "nome", "cliente.whatsapp": "WhatsApp", "cliente.documento": "CPF/RG", "cliente.endereco": "endereço", "tv.tipo": "tipo", "tv.marca": "marca", "tv.modelo": "modelo", "tv.polegadas": "polegadas", "tv.serie": "nº de série", "entrada.defeito": "defeito relatado", "entrada.liga": "liga ao receber", "entrada.acessorios": "acessórios", "entrada.estado": "estado físico", "entrada.obs": "observações", "entrada.fotos": "fotos" };
+
+const telaOS = (id, opcoes = {}) => {
+  const o = ORDENS.find((x) => x.id === id);
+  if (!o) { tela.innerHTML = `<a class="voltar" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voltar"/></svg>Ordens de serviço</a><div class="painel vazio"><h1>OS não encontrada</h1><p>Ela pode ter sido apagada.</p></div>`; return; }
+  const passos = PASSOS[o.status];
+  const validade = validadeOrc(o);
+  const vencido = orcVencido(o);
+  const garantiaAte = o.status === "entregue" && o.datas.entregue ? somaDias(o.datas.entregue, garantia(o)) : null;
+  const naEntrega = ["pronta", "recusada", "semconserto", "entregue", "devolvida"].includes(o.status);
+  const noOrcamento = ["recebida", "avaliacao", "aguardando"].includes(o.status);
+  const rotImpr = o.status === "entregue" ? "Comprovante e garantia" : o.status === "devolvida" ? "Comprovante de devolução" : "Orçamento";
+  const podeImprimir = o.status === "devolvida" || o.status === "entregue" || o.itens.length > 0;
+
+  const painelOrc = `
+    <section class="painel${noOrcamento || ["conserto", "peca"].includes(o.status) ? " etapa-atual" : ""}" id="p-orcamento"><header><h2>Laudo e orçamento</h2><span class="nota" style="margin:0">Vale ${CONFIG.validadeDias} dias depois de enviado</span></header>
+      <div class="corpo grade">
+        ${campo("laudo", "Laudo técnico (o que o técnico encontrou)", o, { tipo: "area", ph: "Ex.: fonte com capacitores estufados; barras de LED queimadas (2 de 6)." })}
+        <div><span class="rot">Peças e serviços</span>
+        <table class="itens" style="margin-top:6px"><thead><tr><th scope="col">Descrição</th><th scope="col" class="t">Tipo</th><th scope="col" class="q">Qtd.</th><th scope="col" class="v">Valor un. (R$)</th><th scope="col" class="x"><span class="so-leitor">Remover</span></th></tr></thead>
+          <tbody id="itens">${itensHTML(o)}</tbody></table>
+        <div class="acoes" style="margin-top:8px"><button class="btn btn-fantasma btn-peq" type="button" data-novo-item="Peça"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mais"/></svg>Peça</button><button class="btn btn-fantasma btn-peq" type="button" data-novo-item="Mão de obra"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mais"/></svg>Mão de obra</button></div>
+        <dl class="totais">
+          <dt>Subtotal</dt><dd class="num" id="subtotal">${dinheiro(subtotal(o))}</dd>
+          <dt><label for="desconto">Desconto (R$)</label></dt><dd><input id="desconto" class="num" inputmode="decimal" value="${valorCampo(o.desconto)}" placeholder="0,00"></dd>
+          <dd class="erro" id="erro-valor" role="alert" hidden style="grid-column:1/-1;text-align:right">Valor inválido. Use só números, como 210,50.</dd>
+          <dt class="total">Total</dt><dd class="total num" id="total">${dinheiro(total(o))}</dd>
+        </dl></div>
+        <div class="grade g2">
+          ${campo("prazo", "Prazo do conserto", o, { ph: "Ex.: 3 dias úteis após aprovação" })}
+          ${campo("garantiaDias", "Garantia (dias)", o, { tipo: "number", mode: "numeric", ph: String(CONFIG.garantiaDias) })}
+        </div>
+      </div></section>`;
+  const cedo = ["recebida", "avaliacao"].includes(o.status) && !o.aprovacao.forma && !o.entrega.pagamento;
+  const painelEntrega = `
+    <section class="painel${naEntrega && !FINAIS.includes(o.status) ? " etapa-atual" : ""}" id="p-entrega"><header><h2>Aprovação e entrega</h2>${cedo ? `<button class="link" type="button" id="mostrar-entrega">Preencher agora</button>` : ""}</header>
+      ${cedo ? `<p class="corpo nota" id="entrega-cedo" style="margin:0">Fica para depois: preencha quando o cliente aprovar o orçamento e na retirada da TV.</p>` : ""}
+      <div class="corpo grade g2" id="entrega-campos"${cedo ? " hidden" : ""}>
+        ${campo("aprovacao.forma", "Como o cliente aprovou", o, { opcoes: ["", "WhatsApp", "Presencial", "Telefone"] })}
+        ${campo("aprovacao.obs", "Observação da aprovação", o, { opcional: true, ph: "Ex.: aprovou só a fonte" })}
+        ${campo("entrega.pagamento", "Forma de pagamento", o, { opcoes: ["", ...PAGAMENTOS], erro: "Escolha a forma de pagamento para registrar a entrega." })}
+        <fieldset class="campo"><legend class="rot">Pagamento</legend><span class="marcas" style="margin-top:5px"><label><input type="checkbox" id="c-pago" ${o.entrega.pago ? "checked" : ""}>Já foi pago</label></span></fieldset>
+        ${campo("entrega.obs", "Observação da entrega", o, { tipo: "area", larga: true, opcional: true, ph: "Ex.: cliente levou as peças trocadas." })}
+      </div></section>`;
+
+  tela.innerHTML = `
+    <a class="voltar" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voltar"/></svg>Ordens de serviço</a>
+    <div class="os-cab">
+      <div><h1>OS ${numOS(o.numero)} <span class="status st-${o.status}">${STATUS[o.status].nome}</span></h1>
+      <p class="meta">${esc(o.cliente.nome)} · ${esc(aparelho(o) || o.tv.tipo)} · aberta em ${dataHora(o.criada)}</p></div>
+      <div class="acoes">
+        <span class="salvo" id="salvo" aria-live="polite">Tudo salvo</span>
+        <button class="btn btn-fantasma" type="button" id="imp-entrada"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-impressora"/></svg>Via de entrada</button>
+        <button class="btn btn-fantasma" type="button" id="imp-entrega"${podeImprimir ? "" : ' disabled title="Adicione itens ao orçamento para imprimir"'}><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-impressora"/></svg>${rotImpr}</button>
+      </div>
+    </div>
+
+    <section class="fluxo" aria-label="Etapa da OS">
+      <p><b>${STATUS[o.status].nome}</b><span>${STATUS[o.status].dica}${validade && o.status === "aguardando" ? (vencido ? ` <span class="vencido">Orçamento vencido em ${data(validade)}.</span>` : " Orçamento vale até " + data(validade) + ".") : ""}${garantiaAte ? " Garantia até " + data(garantiaAte) + "." : ""}</span></p>
+      ${vencido ? `<button class="btn btn-fantasma" type="button" id="renovar">Renovar validade</button>` : ""}
+      ${passos.map((p, i) => `<button class="btn ${i === 0 ? "btn-laranja" : "btn-fantasma"}" type="button" data-passo="${p[0]}">${esc(p[1])}</button>`).join("")}
+      <button class="btn btn-verde" type="button" id="abrir-msg"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>Mensagem</button>
+      <label class="so-leitor" for="mudar-status">Mudar etapa manualmente</label>
+      <select id="mudar-status" title="Mudar etapa manualmente">
+        <option value="">Mudar etapa…</option>
+        ${Object.keys(STATUS).filter((k) => k !== o.status).map((k) => `<option value="${k}">${STATUS[k].nome}</option>`).join("")}
+      </select>
+    </section>
+
+    <section class="painel msg-wpp" id="painel-msg" hidden aria-labelledby="msg-t" style="margin-bottom:16px">
+      <header><h2 id="msg-t">Mensagem para ${esc(o.cliente.nome.split(" ")[0] || "o cliente")}</h2>
+        <label class="campo" style="flex-direction:row;align-items:center;gap:8px" for="msg-modelo"><span>Modelo</span>
+        <select id="msg-modelo">${Object.keys(MSGS).map((k) => `<option value="${k}">${ROTULO_MSG(k)}</option>`).join("")}</select></label></header>
+      <div class="corpo">
+        <label class="campo" for="msg-texto"><span>Confira e ajuste antes de enviar</span><textarea id="msg-texto"></textarea></label>
+        <div class="rodape-form" style="margin-top:12px">
+          <span class="dica">Abre o WhatsApp para ${esc(fone(o.cliente.whatsapp))} com o texto pronto. <kbd>Esc</kbd> fecha.</span>
+          <button class="btn btn-fantasma" type="button" id="fechar-msg">Fechar</button>
+          <a class="btn btn-verde" id="enviar-msg" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>Abrir no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="colunas">
+      <div class="pilha" id="form-os">
+        ${naEntrega ? painelEntrega + painelOrc : painelOrc + painelEntrega}
+      </div>
+      <div class="pilha">
+        <section class="painel resumo" id="p-resumo"><header><h2>Entrada no balcão</h2><button class="btn btn-fantasma btn-peq" type="button" id="corrigir"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lapis"/></svg>Corrigir dados</button></header>
+          <div class="corpo" id="resumo-corpo">${resumoEntrada(o)}</div></section>
+        <div class="pilha" id="form-entrada" hidden>
+          ${o.datas.viaImpressa ? `<p class="trava">A via do cliente já foi impressa em ${dataHora(o.datas.viaImpressa)}. O que você corrigir aqui fica anotado no histórico.</p>` : ""}
+          ${blocoCliente(o)}${blocoAparelho(o)}${blocoEntrada(o)}
+          <div class="rodape-form" style="margin-top:0"><button class="btn btn-tinta" type="button" id="concluir-correcao">Concluir correção</button></div>
+        </div>
+        <section class="painel"><header><h2>Histórico</h2></header>
+          <div class="corpo">
+            <ol class="historico" id="historico">${[...o.historico].reverse().map((h) => `<li><time class="num" datetime="${h.data}">${dataHora(h.data)}</time><span>${esc(h.texto)}</span></li>`).join("")}</ol>
+            <form class="anotar" id="anotar"><label class="so-leitor" for="nota-txt">Anotação</label><input id="nota-txt" placeholder="Anotar algo (ex.: cliente ligou perguntando)"><button class="btn btn-fantasma" type="submit">Anotar</button></form>
+          </div></section>
+        <div class="rodape-form" style="margin-top:0"><button class="btn btn-perigo btn-peq" type="button" id="apagar">Apagar esta OS</button></div>
+      </div>
+    </div>`;
+
+  // ----- Salvamento automático, com registro do que muda depois da via impressa ou do orçamento enviado
+  const indicador = $("#salvo");
+  const corrigidos = new Set();
+  let tSalvar;
+  const anotar = (texto) => {
+    o.historico.push({ data: hojeISO(), texto });
+    const li = document.createElement("li"); li.innerHTML = `<time class="num">${dataHora(hojeISO())}</time><span>${esc(texto)}</span>`;
+    $("#historico").prepend(li);
+  };
+  const registrarMudancas = () => {
+    if (corrigidos.size && o.datas.viaImpressa) { anotar("Entrada corrigida depois da via impressa: " + [...corrigidos].join(", ") + "."); }
+    corrigidos.clear();
+    if (o.totalEnviado != null && !["recebida", "avaliacao"].includes(o.status) && Math.abs(total(o) - o.totalEnviado) > .004) {
+      anotar("Orçamento alterado depois de enviado: " + dinheiro(o.totalEnviado) + " → " + dinheiro(total(o)) + ". Avise o cliente.");
+      o.totalEnviado = total(o);
+    }
+  };
+  const mudou = (t) => {
+    const cam = t && (t.dataset.cam || t.dataset.lista || (t.matches("[data-add-foto],[data-tirar]") ? "entrada.fotos" : ""));
+    if (cam && ROT_CAMPOS[cam]) corrigidos.add(ROT_CAMPOS[cam]);
+    indicador.textContent = "Salvando…"; indicador.classList.remove("ok");
+    clearTimeout(tSalvar);
+    tSalvar = setTimeout(salvarAgora, 600);
+  };
+  const salvarAgora = async () => {
+    clearTimeout(tSalvar);
+    await salvarOS(o);
+    indicador.textContent = "Salvo às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); indicador.classList.add("ok");
+  };
+  ligar($("#form-os"), o, mudou);
+  ligar($("#form-entrada"), o, mudou);
+  $("#form-entrada").addEventListener("focusout", (e) => { if (!$("#form-entrada").contains(e.relatedTarget)) { registrarMudancas(); mudou(); } });
+
+  const mostrarEntrega = () => { $("#entrega-campos").hidden = false; $("#entrega-cedo")?.remove(); $("#mostrar-entrega")?.remove(); };
+  $("#mostrar-entrega")?.addEventListener("click", () => { mostrarEntrega(); $("#c-aprovacao-forma").focus(); });
+  // ----- Corrigir dados da entrada
+  $("#corrigir").addEventListener("click", () => {
+    $("#p-resumo").hidden = true; $("#form-entrada").hidden = false;
+    $("#c-cliente-whatsapp").focus();
+  });
+  $("#concluir-correcao").addEventListener("click", async () => {
+    registrarMudancas(); await salvarAgora();
+    $("#resumo-corpo").innerHTML = resumoEntrada(o);
+    $("#form-entrada").hidden = true; $("#p-resumo").hidden = false; $("#corrigir").focus();
+  });
+  $("#resumo-corpo").addEventListener("click", (e) => { const v = e.target.closest("[data-foto]"); if (v) verFoto(o.entrada.fotos[+v.dataset.foto]); });
+
+  // ----- Itens do orçamento
+  const marcarValor = (el, ok) => {
+    if (ok) el.removeAttribute("aria-invalid"); else el.setAttribute("aria-invalid", "true");
+    $("#erro-valor").hidden = !$$("#p-orcamento [aria-invalid=true]").length;
+  };
+  const recalc = () => {
+    $("#subtotal").textContent = dinheiro(subtotal(o));
+    $("#total").textContent = dinheiro(total(o));
+    if (!FINAIS.includes(o.status)) { const b = $("#imp-entrega"); b.disabled = !o.itens.length; b.title = o.itens.length ? "" : "Adicione itens ao orçamento para imprimir"; }
+  };
+  $("#itens").addEventListener("input", (e) => {
+    const tr = e.target.closest("tr"), i = +tr.dataset.i, k = e.target.dataset.item;
+    if (!k) return;
+    if (k === "valor" || k === "qtd") { const ok = k === "valor" ? valorOk(e.target.value) : /^\d*$/.test(e.target.value.trim()); marcarValor(e.target, ok); if (!ok) return; }
+    o.itens[i][k] = k === "valor" ? lerValor(e.target.value) : k === "qtd" ? Math.max(0, Number(e.target.value) || 0) : e.target.value;
+    recalc(); mudou();
+  });
+  $("#itens").addEventListener("focusout", (e) => {
+    const k = e.target.dataset.item, tr = e.target.closest("tr");
+    if (k === "valor" && e.target.getAttribute("aria-invalid") !== "true") e.target.value = valorCampo(o.itens[+tr.dataset.i].valor);
+    registrarMudancas();
+  });
+  $("#itens").addEventListener("change", (e) => { if (e.target.dataset.item === "tipo") { o.itens[+e.target.closest("tr").dataset.i].tipo = e.target.value; mudou(); } });
+  $("#itens").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-remover]"); if (!b) return;
+    o.itens.splice(+b.dataset.remover, 1); $("#itens").innerHTML = itensHTML(o); recalc(); registrarMudancas(); mudou();
+  });
+  $$("[data-novo-item]").forEach((b) => b.addEventListener("click", () => {
+    o.itens.push({ desc: "", tipo: b.dataset.novoItem, qtd: 1, valor: 0 });
+    $("#itens").innerHTML = itensHTML(o); recalc(); mudou();
+    $$("#itens tr").pop().querySelector("input").focus();
+  }));
+  $("#desconto").addEventListener("input", (e) => { marcarValor(e.target, valorOk(e.target.value)); if (!valorOk(e.target.value)) return; o.desconto = Math.min(lerValor(e.target.value), subtotal(o)); recalc(); mudou(); });
+  $("#desconto").addEventListener("focusout", (e) => { if (e.target.getAttribute("aria-invalid") !== "true") e.target.value = valorCampo(o.desconto); registrarMudancas(); });
+  $("#c-pago").addEventListener("change", (e) => { o.entrega.pago = e.target.checked; mudou(); });
+  $("#c-garantiaDias").addEventListener("focusout", (e) => { if (e.target.value === "") { o.garantiaDias = CONFIG.garantiaDias; e.target.value = CONFIG.garantiaDias; mudou(); } });
+
+  // ----- Etapas (com Desfazer)
+  const mudarStatus = async (novo) => {
+    if (novo === "aguardando" && !o.itens.some((i) => i.qtd * i.valor > 0)) {
+      toast("Adicione as peças e a mão de obra com valor antes de enviar o orçamento."); $("[data-novo-item]").focus(); return;
+    }
+    if (novo === "aguardando" && !o.laudo.trim() && !confirm("O laudo está vazio. Enviar o orçamento sem dizer o que a TV tem?")) { $("#c-laudo").focus(); return; }
+    if (novo === "entregue" && !o.entrega.pagamento) {
+      mostrarEntrega();
+      const fp = $("#c-entrega-pagamento");
+      fp.setAttribute("aria-invalid", "true"); $("#c-entrega-pagamento-erro").hidden = false;
+      fp.scrollIntoView({ block: "center" }); fp.focus();
+      return;
+    }
+    if (novo === "entregue" && !o.entrega.pago) {
+      var pagoAgora = confirm("O pagamento de " + dinheiro(total(o)) + " foi recebido agora?\n\nOK: sim, foi pago.\nCancelar: entregar com pagamento pendente.");
+    }
+    registrarMudancas();
+    const n0 = o.historico.length;
+    const antes = JSON.parse(JSON.stringify({ status: o.status, datas: o.datas, aprovacao: o.aprovacao, entrega: o.entrega, totalEnviado: o.totalEnviado ?? null }));
+    const anterior = o.status;
+    o.status = novo; o.datas[novo] = hojeISO();
+    if (novo === "aguardando") { o.datas.orcamento = o.datas[novo]; o.totalEnviado = total(o); }
+    if (novo === "conserto" && anterior === "aguardando" && !o.aprovacao.forma) o.aprovacao.forma = "WhatsApp";
+    if (novo === "entregue" && pagoAgora) o.entrega.pago = true;
+    if (novo === "entregue" && !o.entrega.pago) o.historico.push({ data: hojeISO(), texto: "Atenção: TV entregue com pagamento pendente." });
+    o.historico.push({ data: hojeISO(), texto: STATUS[anterior].nome + " → " + STATUS[novo].nome + (novo === "aguardando" ? " (orçamento de " + dinheiro(total(o)) + ")" : "") });
+    const criadas = o.historico.slice(n0);
+    await salvarOS(o);
+    telaOS(o.id, { msg: MSGS[novo] && novo !== "avaliacao" ? novo : null });
+    toast("Etapa: " + STATUS[novo].nome, { rotulo: "Desfazer", fn: async () => {
+      Object.assign(o, { status: antes.status, datas: antes.datas, aprovacao: antes.aprovacao, entrega: antes.entrega, totalEnviado: antes.totalEnviado });
+      o.historico = o.historico.filter((h) => !criadas.includes(h));
+      await salvarOS(o);
+      if (location.hash !== "#/os/" + o.id) location.hash = "#/os/" + o.id; else telaOS(o.id);
+      toast("Etapa desfeita");
+    } });
+  };
+  $$("[data-passo]").forEach((b) => b.addEventListener("click", () => mudarStatus(b.dataset.passo)));
+  $("#mudar-status").addEventListener("change", (e) => { const v = e.target.value; e.target.value = ""; if (v && confirm("Mudar a etapa para “" + STATUS[v].nome + "”?")) mudarStatus(v); });
+  $("#renovar")?.addEventListener("click", async () => {
+    o.datas.orcamento = hojeISO(); o.historico.push({ data: hojeISO(), texto: "Validade do orçamento renovada até " + data(validadeOrc(o)) + "." });
+    await salvarOS(o); telaOS(o.id, { msg: "aguardando" }); toast("Validade renovada");
+  });
+
+  // ----- Mensagem de WhatsApp
+  const abrirMsg = (modelo) => {
+    const p = $("#painel-msg"); p.hidden = false;
+    const m = modelo || (avisosDe(o).some((a) => a.lembrete) ? "lembrete" : o.status);
+    $("#msg-modelo").value = MSGS[m] ? m : "recebida";
+    preencherMsg();
+    p.scrollIntoView({ block: "nearest" }); $("#msg-texto").focus();
+  };
+  const fecharMsg = () => { $("#painel-msg").hidden = true; $("#abrir-msg").focus(); };
+  const preencherMsg = () => { const t = $("#msg-texto"); t.value = montarMsg(o, $("#msg-modelo").value); t.style.height = "auto"; t.style.height = Math.min(420, t.scrollHeight + 4) + "px"; t.setSelectionRange(0, 0); t.scrollTop = 0; atualizarLink(); };
+  const atualizarLink = () => { $("#enviar-msg").href = "https://wa.me/" + foneWpp(o.cliente.whatsapp) + "?text=" + encodeURIComponent($("#msg-texto").value); };
+  $("#abrir-msg").addEventListener("click", () => abrirMsg());
+  $("#msg-modelo").addEventListener("change", preencherMsg);
+  $("#msg-texto").addEventListener("input", atualizarLink);
+  $("#fechar-msg").addEventListener("click", fecharMsg);
+  $("#painel-msg").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); fecharMsg(); } });
+  $("#enviar-msg").addEventListener("click", async (e) => {
+    if (digitos(o.cliente.whatsapp).length < 10) { e.preventDefault(); toast("WhatsApp do cliente incompleto. Corrija os dados da entrada."); return; }
+    anotar("Mensagem enviada no WhatsApp: " + $("#msg-modelo").selectedOptions[0].text + ".");
+    await salvarOS(o);
+  });
+  if (opcoes.msg) abrirMsg(opcoes.msg);
+
+  // ----- Anotações, impressão, apagar
+  $("#anotar").addEventListener("submit", async (e) => {
+    e.preventDefault(); const t = $("#nota-txt").value.trim(); if (!t) return;
+    anotar("Anotação: " + t); await salvarOS(o); $("#nota-txt").value = "";
+  });
+  $("#imp-entrada").addEventListener("click", async () => { registrarMudancas(); await salvarAgora(); imprimirEntrada(o); });
+  $("#imp-entrega").addEventListener("click", async () => {
+    if (orcVencido(o) && !confirm("Este orçamento venceu em " + data(validadeOrc(o)) + ". Imprimir mesmo assim? (Você pode renovar a validade na barra preta.)")) return;
+    registrarMudancas(); await salvarAgora(); imprimirEntrega(o);
+  });
+  $("#apagar").addEventListener("click", async () => {
+    if (!confirm("Apagar a OS " + numOS(o.numero) + " de " + o.cliente.nome + "?")) return;
+    await BD.apagar(o.id); ORDENS = ORDENS.filter((x) => x !== o); location.hash = "#/";
+    setTimeout(() => toast("OS " + numOS(o.numero) + " apagada", { rotulo: "Desfazer", fn: async () => { await BD.gravar(o); ORDENS.push(o); location.hash = "#/os/" + o.id; toast("OS recuperada"); } }), 50);
+  });
+};
+const itensHTML = (o) => o.itens.length ? o.itens.map((it, i) => `<tr data-i="${i}">
+  <td><label class="so-leitor" for="it-d-${i}">Descrição</label><input id="it-d-${i}" data-item="desc" value="${esc(it.desc)}" placeholder="${it.tipo === "Peça" ? "Ex.: kit barras de LED" : "Ex.: troca da fonte"}"></td>
+  <td class="t"><label class="so-leitor" for="it-t-${i}">Tipo</label><select id="it-t-${i}" data-item="tipo">${["Peça", "Mão de obra"].map((x) => `<option${x === it.tipo ? " selected" : ""}>${x}</option>`).join("")}</select></td>
+  <td class="q"><label class="so-leitor" for="it-q-${i}">Quantidade</label><input id="it-q-${i}" data-item="qtd" class="num" inputmode="numeric" value="${it.qtd}"></td>
+  <td class="v"><label class="so-leitor" for="it-v-${i}">Valor unitário em reais</label><input id="it-v-${i}" data-item="valor" class="num" inputmode="decimal" value="${valorCampo(it.valor)}" placeholder="0,00"></td>
+  <td class="x"><button class="remover" type="button" data-remover="${i}" aria-label="Remover item ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button></td></tr>`).join("")
+  : `<tr><td colspan="5" class="nota" style="padding:10px 0">Nenhum item ainda. Adicione as peças e a mão de obra.</td></tr>`;
+
+const montarMsg = (o, m) => {
+  const onde = CONFIG.endereco ? " em " + CONFIG.endereco + (CONFIG.horario ? " (" + CONFIG.horario + ")" : "") : CONFIG.horario ? " aqui na loja (" + CONFIG.horario + ")" : " aqui na loja";
+  const itens = o.itens.filter((i) => i.desc).map((i) => "• " + i.desc + (i.qtd > 1 ? " (" + i.qtd + "x)" : "") + ": " + dinheiro(i.qtd * i.valor)).join("\n");
+  const val = {
+    nome: o.cliente.nome.split(" ")[0] || "", loja: CONFIG.loja, os: numOS(o.numero), aparelho: aparelho(o) || o.tv.tipo,
+    laudo: o.laudo || "(laudo a preencher)", laudo_linha: o.laudo.trim() ? "O que tem: " + o.laudo.trim() + "\n" : "", itens: itens ? itens + (o.desconto ? "\n• Desconto: -" + dinheiro(o.desconto) : "") : "",
+    total: dinheiro(total(o)), prazo: o.prazo || "a combinar", garantia: garantia(o),
+    validade: data(somaDias(o.datas.orcamento || hojeISO(), CONFIG.validadeDias)),
+    garantia_ate: data(somaDias(o.datas.entregue || hojeISO(), garantia(o))), onde,
+  };
+  return (MSGS[m] || "").replace(/\{(\w+)\}/g, (_, k) => val[k] ?? "").replace(/\n{3,}/g, "\n\n");
+};
+
+// ---------- Impressão ----------
+const cabVia = (o, titulo) => `<div class="via-cab"><img src="img/mascote.png" alt="">
+  <div class="loja"><b>${esc(CONFIG.loja)}</b><span>${esc([CONFIG.endereco, "WhatsApp " + CONFIG.whatsapp, CONFIG.horario, CONFIG.documento].filter(Boolean).join(" · "))}</span></div>
+  <div class="n"><span>${esc(titulo)}</span><b>OS ${numOS(o.numero)}</b><span>Entrada: ${dataHora(o.criada)}</span></div></div>`;
+const dadosCliTv = (o) => `
+  <div class="lin d2"><div><b>Cliente:</b> ${esc(o.cliente.nome)}</div><div><b>WhatsApp:</b> ${esc(fone(o.cliente.whatsapp))}</div>
+  ${o.cliente.documento ? `<div><b>CPF/RG:</b> ${esc(o.cliente.documento)}</div>` : ""}${o.cliente.endereco ? `<div><b>Endereço:</b> ${esc(o.cliente.endereco)}</div>` : ""}</div>
+  <div class="lin" style="margin-top:4px"><div><b>Aparelho:</b> ${esc(o.tv.tipo)}</div><div><b>Marca:</b> ${esc(o.tv.marca)}</div><div><b>Modelo:</b> ${esc((o.tv.modelo || "—").toUpperCase())}</div>
+  <div><b>Polegadas:</b> ${esc(o.tv.polegadas || "—")}</div><div><b>Nº de série:</b> ${esc((o.tv.serie || "—").toUpperCase())}</div><div><b>Liga ao receber:</b> ${esc(o.entrada.liga)}</div></div>`;
+const imprimir = (html) => {
+  $("#impressao").innerHTML = html;
+  const imgs = $$("#impressao img");
+  Promise.all(imgs.map((i) => i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; }))).then(() => window.print());
+};
+const imprimirEntrada = async (o) => {
+  const ac = o.entrada.acessorios.length ? o.entrada.acessorios.join(", ") : "Nenhum";
+  const es = o.entrada.estado.length ? o.entrada.estado.join(", ") : "Não informado";
+  if (!o.datas.viaImpressa) { o.datas.viaImpressa = hojeISO(); o.historico.push({ data: hojeISO(), texto: "Via de entrada impressa." }); await salvarOS(o); }
+  imprimir(`
+    <div class="via">${cabVia(o, "Via da loja")}${dadosCliTv(o)}
+      <h3>Entrada</h3><p><b>Defeito relatado:</b> ${esc(o.entrada.defeito)}</p>
+      <p><b>Acessórios deixados:</b> ${esc(ac)}</p><p><b>Estado físico:</b> ${esc(es)}</p>
+      ${o.entrada.obs ? `<p><b>Observações:</b> ${esc(o.entrada.obs)}</p>` : ""}
+      <p><b>Fotos da entrada:</b> ${(o.entrada.fotos || []).length} registrada(s) no sistema.</p>
+      <h3>Condições</h3><div class="termos">${esc(termos(o))}</div>
+      <div class="assin"><div>Cliente: li e concordo com as condições</div><div>${esc(CONFIG.loja)}</div></div>
+    </div>
+    <div class="corte">recorte aqui</div>
+    <div class="via">${cabVia(o, "Via do cliente")}
+      <div class="lin d2"><div><b>Cliente:</b> ${esc(o.cliente.nome)}</div><div><b>Aparelho:</b> ${esc(aparelho(o) || o.tv.tipo)}${o.tv.serie ? " · S/N " + esc(o.tv.serie.toUpperCase()) : ""}</div></div>
+      <p><b>Defeito relatado:</b> ${esc(o.entrada.defeito)}</p>
+      <p><b>Acessórios deixados:</b> ${esc(ac)} · <b>Estado físico:</b> ${esc(es)}</p>
+      <div class="termos">${esc(termos(o))}</div>
+      <p style="margin-top:6px"><b>Guarde esta via para retirar a TV.</b> Acompanhe pelo WhatsApp ${esc(CONFIG.whatsapp)} informando o nº da OS.</p>
+    </div>`);
+};
+const tabelaItens = (o) => `<table><thead><tr><th>Descrição</th><th>Tipo</th><th>Qtd.</th><th>Valor un.</th><th>Subtotal</th></tr></thead>
+  <tbody>${o.itens.map((i) => `<tr><td>${esc(i.desc)}</td><td>${esc(i.tipo)}</td><td>${i.qtd}</td><td>${dinheiro(i.valor)}</td><td>${dinheiro(i.qtd * i.valor)}</td></tr>`).join("")}
+  ${o.desconto ? `<tr><td colspan="4">Desconto</td><td>-${dinheiro(o.desconto)}</td></tr>` : ""}
+  <tr><td colspan="4"><b>Total</b></td><td><b>${dinheiro(total(o))}</b></td></tr></tbody></table>`;
+const imprimirEntrega = (o) => {
+  if (o.status === "devolvida") {
+    imprimir(`<div class="via">${cabVia(o, "Comprovante de devolução")}${dadosCliTv(o)}
+      <h3>Situação</h3><p>${o.datas.recusada ? "O cliente não aprovou o orçamento." : o.datas.semconserto ? "Conserto não realizado: inviável, conforme o laudo." : "O cliente retirou a TV sem conserto."} A TV foi devolvida <b>sem conserto</b>, por isso não há garantia de serviço.</p>
+      <h3>Laudo técnico</h3><p>${esc(o.laudo || "—")}</p>
+      ${o.itens.length ? `<h3>Orçamento não aprovado (para referência)</h3>${tabelaItens(o)}` : ""}
+      <div class="lin d2" style="margin-top:6px"><div><b>Devolvida em:</b> ${dataHora(o.datas.devolvida)}</div><div><b>Acessórios devolvidos:</b> ${esc(o.entrada.acessorios.join(", ") || "Nenhum")}</div></div>
+      <div class="assin"><div>Recebi a TV no estado em que foi deixada</div><div>${esc(CONFIG.loja)}</div></div></div>`);
+    return;
+  }
+  const entregue = o.status === "entregue";
+  const garantiaAte = o.datas.entregue ? data(somaDias(o.datas.entregue, garantia(o))) : "";
+  imprimir(`
+    <div class="via">${cabVia(o, entregue ? "Comprovante de entrega e garantia" : "Orçamento")}${dadosCliTv(o)}
+      <h3>Laudo técnico</h3><p>${esc(o.laudo || "—")}</p>
+      <h3>${entregue ? "Serviço executado" : "Orçamento"}</h3>${tabelaItens(o)}
+      ${entregue
+        ? `<div class="lin d2" style="margin-top:6px"><div><b>Entregue em:</b> ${dataHora(o.datas.entregue)}</div><div><b>Pagamento:</b> ${esc(o.entrega.pagamento || "—")}${o.entrega.pago ? " (pago)" : ""}</div>
+           <div><b>Garantia:</b> ${garantia(o)} dias</div><div><b>Garantia até:</b> ${garantiaAte}</div></div>`
+        : `<p style="margin-top:6px"><b>Prazo do conserto:</b> ${esc(o.prazo || "a combinar")} · <b>Garantia:</b> ${garantia(o)} dias · <b>Orçamento válido até:</b> ${data(somaDias(o.datas.orcamento || hojeISO(), CONFIG.validadeDias))}</p>`}
+      <h3>Condições</h3><div class="termos">${esc(termos(o))}</div>
+      <div class="assin"><div>${entregue ? "Recebi a TV funcionando" : "Cliente: aprovo o orçamento"}</div><div>${esc(CONFIG.loja)}</div></div>
+    </div>`);
+};
+
+// ---------- Tela: configurações ----------
+const telaConfig = () => {
+  tela.innerHTML = `
+    <a class="voltar" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voltar"/></svg>Ordens de serviço</a>
+    <div class="cab"><div><h1>Configurações, backup e ajuda</h1><p>Dados que aparecem nas vias impressas e nas mensagens.</p></div><span class="salvo" id="salvo" aria-live="polite"></span></div>
+    <div class="colunas" id="form-config">
+      <div class="pilha">
+        <section class="painel"><header><h2>Dados da loja</h2></header><div class="corpo grade g2">
+          ${campo("loja", "Nome da loja", CONFIG)}${campo("whatsapp", "WhatsApp da loja", CONFIG, { tipo: "tel" })}
+          ${campo("endereco", "Endereço", CONFIG, { larga: true, ph: "Rua, número, bairro, cidade" })}
+          ${campo("horario", "Horário", CONFIG, { ph: "Seg a sex, 9h às 18h · Sáb, 9h às 13h" })}${campo("documento", "CNPJ ou CPF", CONFIG, { opcional: true })}
+        </div></section>
+        <section class="painel"><header><h2>Prazos</h2></header><div class="corpo grade g3">
+          ${campo("garantiaDias", "Garantia padrão (dias)", CONFIG, { tipo: "number" })}${campo("validadeDias", "Validade do orçamento (dias)", CONFIG, { tipo: "number" })}${campo("retiradaDias", "Prazo para retirada (dias)", CONFIG, { tipo: "number" })}
+          <p class="nota larga" style="margin:0">Esses números entram sozinhos no texto das condições impressas.</p>
+        </div></section>
+        <section class="painel"><header><h2>Backup</h2></header><div class="corpo">
+          <p>As OS ficam salvas só neste computador. Faça backup toda semana e guarde o arquivo no pen drive, no Google Drive ou mande para o seu WhatsApp.</p>
+          <p class="nota">${CONFIG.ultimoBackup ? "Último backup: " + dataHora(CONFIG.ultimoBackup) : "Nenhum backup feito ainda."} · ${ORDENS.length} OS no sistema.</p>
+          <div class="acoes" style="margin-top:12px"><button class="btn btn-laranja" type="button" id="btn-backup">Fazer backup agora</button>
+          <label class="btn btn-fantasma" for="arq-restaurar">Restaurar um backup</label><input id="arq-restaurar" type="file" accept="application/json,.json" class="so-leitor"></div>
+          <p class="nota">Restaurar junta as OS do backup com as que já estão aqui: a mesma OS é atualizada com a versão do backup e as outras continuam como estão. A numeração nunca volta para trás.</p>
+        </div></section>
+        <section class="painel ajuda"><header><h2>Como usar</h2></header><div class="corpo">
+          <ol>
+            <li><b>TV chegou:</b> clique em <b>Nova OS</b>, preencha com o cliente e imprima a via. O cliente assina a via da loja e leva a dele.</li>
+            <li><b>Na bancada:</b> abra a OS e use o <b>botão laranja</b> da barra preta. Ele sempre mostra o próximo passo.</li>
+            <li><b>A cada passo</b> o sistema prepara a mensagem de WhatsApp. Confira e clique em <b>Abrir no WhatsApp</b>.</li>
+            <li><b>Errou de etapa?</b> Clique em <b>Desfazer</b> no aviso que aparece embaixo da tela.</li>
+            <li><b>Toda semana:</b> faça o backup.</li>
+          </ol>
+          <div class="atalhos"><span><kbd>N</kbd></span><span>Nova OS</span><span><kbd>/</kbd></span><span>Buscar</span><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span><span>Abrir a OS (na tela de nova OS)</span><span><kbd>Esc</kbd></span><span>Fechar a mensagem de WhatsApp</span><span><kbd>Ctrl</kbd> + <kbd>Z</kbd></span><span>Desfazer a última mudança de etapa ou exclusão (enquanto o aviso aparece)</span></div>
+        </div></section>
+      </div>
+      <div class="pilha">
+        <section class="painel"><header><h2>Condições impressas na OS</h2><button class="link" type="button" id="termos-padrao">Voltar ao texto padrão</button></header><div class="corpo">
+          ${campo("termos", "Texto das condições", CONFIG, { tipo: "area" })}
+          <p class="nota">Use {garantia}, {validade} e {retirada}: eles viram os números de dias na hora de imprimir (a garantia usa a de cada OS). Revise o texto com seu contador ou advogado.</p>
+        </div></section>
+        ${ORDENS.some((o) => o.exemplo) ? `<section class="painel"><header><h2>Exemplos</h2></header><div class="corpo"><p>Há OS de exemplo no sistema.</p><div class="acoes" style="margin-top:10px"><button class="btn btn-perigo" type="button" id="apagar-exemplos">Apagar os exemplos</button></div></div></section>` : ""}
+      </div>
+    </div>`;
+  $("#c-termos").style.minHeight = "280px";
+  const ind = $("#salvo"); let t;
+  ligar($("#form-config"), CONFIG, () => { clearTimeout(t); ind.textContent = "Salvando…"; t = setTimeout(async () => { ["garantiaDias", "validadeDias", "retiradaDias"].forEach((k) => (CONFIG[k] = CONFIG[k] === "" ? CONFIG_PADRAO[k] : Number(CONFIG[k]))); await salvarConfig(); ind.textContent = "Salvo"; }, 400); });
+  ["garantiaDias", "validadeDias", "retiradaDias"].forEach((k) => $("#c-" + k).addEventListener("focusout", (e) => { if (e.target.value === "") e.target.value = CONFIG_PADRAO[k]; }));
+  $("#termos-padrao").addEventListener("click", async () => { if (!confirm("Substituir o texto atual pelo padrão?")) return; CONFIG.termos = TERMOS_PADRAO; $("#c-termos").value = TERMOS_PADRAO; await salvarConfig(); toast("Texto padrão restaurado"); });
+  $("#btn-backup").addEventListener("click", fazerBackup);
+  $("#arq-restaurar").addEventListener("change", restaurar);
+  $("#apagar-exemplos")?.addEventListener("click", async () => {
+    if (!confirm("Apagar todas as OS de exemplo?")) return;
+    for (const o of ORDENS.filter((x) => x.exemplo)) await BD.apagar(o.id);
+    ORDENS = ORDENS.filter((x) => !x.exemplo);
+    if (!ORDENS.length) { CONFIG.proximoNumero = 1; await salvarConfig(); }
+    toast("Exemplos apagados"); telaConfig();
+  });
+};
+
+// ---------- Backup ----------
+const fazerBackup = async () => {
+  const blob = new Blob([JSON.stringify({ sistema: "mestre-das-tvs-os", versao: 1, gerado: hojeISO(), config: CONFIG, ordens: ORDENS })], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "backup-ordens-de-servico-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  CONFIG.ultimoBackup = hojeISO(); await salvarConfig();
+  toast("Backup salvo na pasta Downloads"); rotear();
+};
+const restaurar = async (e) => {
+  const arq = e.target.files[0]; if (!arq) return;
+  try {
+    const d = JSON.parse(await arq.text());
+    if (d.sistema !== "mestre-das-tvs-os" || !Array.isArray(d.ordens)) throw new Error("arquivo");
+    const ids = new Set(ORDENS.map((o) => o.id));
+    const iguais = d.ordens.filter((o) => ids.has(o.id)).length;
+    if (!confirm("Backup de " + dataHora(d.gerado) + " com " + d.ordens.length + " OS.\n\n" + (d.ordens.length - iguais) + " OS novas serão adicionadas e " + iguais + " serão atualizadas com a versão do backup. As outras OS deste computador continuam. Continuar?")) { e.target.value = ""; return; }
+    const usarConfig = d.config && confirm("Usar também os dados da loja, prazos e condições que estão no backup?\n\nOK: usar os do backup.\nCancelar: manter os deste computador.");
+    for (const o of d.ordens) await BD.gravar(o);
+    ORDENS = await BD.todas();
+    const ultimo = CONFIG.ultimoBackup;
+    if (usarConfig) CONFIG = { ...CONFIG_PADRAO, ...d.config, ultimoBackup: ultimo };
+    CONFIG.proximoNumero = Math.max(Number(d.config?.proximoNumero) || 1, maiorNumero() + 1);
+    await salvarConfig();
+    toast("Backup restaurado: " + d.ordens.length + " OS"); location.hash = "#/"; rotear();
+  } catch (err) { alert("Este arquivo não é um backup do sistema de OS."); }
+  e.target.value = "";
+};
+
+// ---------- Exemplos para testar ----------
+const carregarExemplos = async () => {
+  const d = (n) => somaDias(hojeISO(), -n);
+  const base = [
+    ["Maria Aparecida Souza", "(24) 99811-0022", "Samsung", "UN50AU7700", "50", "Liga, mas a tela fica preta. O som sai normal.", "recebida", 1],
+    ["José Carlos Lima", "(24) 99233-4455", "LG", "43LM6370PSB", "43", "Não liga. A luzinha vermelha fica piscando.", "avaliacao", 2],
+    ["Ana Paula Ribeiro", "(24) 98877-6655", "Philco", "PTV55Q20SNBL", "55", "Listras coloridas na vertical do lado esquerdo.", "aguardando", 12],
+    ["Roberto Nunes", "(24) 98123-4567", "TCL", "50P635", "50", "Desliga sozinha depois de uns 10 minutos.", "conserto", 6],
+    ["Fernanda Alves", "(24) 99988-7766", "AOC", "43S5195", "43", "Imagem escura com manchas no meio da tela.", "pronta", 9],
+    ["Luiz Henrique Prado", "(24) 99765-4321", "Samsung", "UN43T5300", "43", "Smart trava ao abrir o YouTube.", "entregue", 20],
+  ];
+  let n = Math.max(CONFIG.proximoNumero, maiorNumero() + 1);
+  for (const [nome, wpp, marca, modelo, pol, defeito, status, dias] of base) {
+    const o = novaOS();
+    Object.assign(o, { numero: n++, status, criada: d(dias), exemplo: true });
+    Object.assign(o.cliente, { nome, whatsapp: wpp, endereco: "Centro" });
+    Object.assign(o.tv, { marca, modelo, polegadas: pol });
+    Object.assign(o.entrada, { defeito, acessorios: ["Controle remoto", "Base / pés"], estado: [SEM_AVARIAS], liga: status === "avaliacao" ? "Não liga" : "Liga" });
+    o.datas.recebida = o.criada; o.datas.viaImpressa = o.criada;
+    o.historico.push({ data: o.criada, texto: "OS aberta: TV recebida no balcão." });
+    if (["aguardando", "conserto", "pronta", "entregue"].includes(status)) {
+      o.laudo = { aguardando: "Placa T-CON com defeito.", conserto: "Fonte com capacitores estufados.", pronta: "Barras de LED queimadas (3 de 6).", entregue: "Sistema corrompido; restauração de firmware." }[status];
+      o.itens = status === "entregue" ? [{ desc: "Atualização e restauração do sistema", tipo: "Mão de obra", qtd: 1, valor: 120 }]
+        : [{ desc: status === "pronta" ? "Kit barras de LED" : status === "conserto" ? "Capacitores da fonte" : "Placa T-CON", tipo: "Peça", qtd: 1, valor: status === "aguardando" ? 210 : 160 }, { desc: "Mão de obra", tipo: "Mão de obra", qtd: 1, valor: 150 }];
+      o.datas.orcamento = d(Math.max(0, dias - 1)); o.prazo = "3 dias úteis"; o.totalEnviado = total(o);
+      o.historico.push({ data: o.datas.orcamento, texto: "Em avaliação → Aguardando aprovação (orçamento de " + dinheiro(total(o)) + ")" });
+    }
+    if (status === "pronta") { o.datas.pronta = d(8); o.historico.push({ data: o.datas.pronta, texto: "Em conserto → Pronta p/ retirada" }); }
+    if (status === "entregue") { o.datas.entregue = d(15); o.entrega = { pagamento: "Pix", pago: true, obs: "" }; o.historico.push({ data: o.datas.entregue, texto: "Pronta p/ retirada → Entregue" }); }
+    ORDENS.push(o); await BD.gravar(o);
+  }
+  CONFIG.proximoNumero = n;
+  await salvarConfig(); toast("6 OS de exemplo carregadas"); telaLista();
+};
+
+// ---------- Início ----------
+(async () => {
+  try {
+    await BD.abrir();
+    CONFIG = { ...CONFIG_PADRAO, ...(await BD.lerConfig() || {}) };
+    ORDENS = await BD.todas();
+  } catch (e) {
+    tela.innerHTML = `<div class="painel vazio"><h1>Não foi possível abrir o banco de dados</h1><p>Abra este arquivo no Google Chrome ou no Microsoft Edge, fora do modo anônimo.</p></div>`;
+    return;
+  }
+  rotear();
+})();
+</script>
+</body>
+</html>
