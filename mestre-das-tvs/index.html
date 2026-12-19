@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mestre das TV's | Assistência técnica especializada em TVs</title>
+<meta name="description" content="Sua TV deu defeito? Toque no problema, mande pelo WhatsApp e fale direto com o Mestre das TV's, assistência técnica especializada em TVs.">
+<meta name="theme-color" content="#121214">
+<meta property="og:title" content="Mestre das TV's">
+<meta property="og:description" content="Assistência técnica especializada em TVs. Conte o defeito pelo WhatsApp.">
+<!-- Ao publicar, troque "img/og.jpg" pelo endereço completo (ex.: https://seusite.com/img/og.jpg) para a prévia aparecer no WhatsApp -->
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/mascote.png">
+<link rel="preload" href="fonts/Bevan-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Lexend-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Bevan";font-weight:400;font-display:swap;src:url(fonts/Bevan-400.woff2) format("woff2")}
+  @font-face{font-family:"Lexend";font-weight:400;font-display:swap;src:url(fonts/Lexend-400.woff2) format("woff2")}
+  @font-face{font-family:"Lexend";font-weight:600;font-display:swap;src:url(fonts/Lexend-600.woff2) format("woff2")}
+  @font-face{font-family:"Lexend";font-weight:700;font-display:swap;src:url(fonts/Lexend-700.woff2) format("woff2")}
+
+  :root{
+    --tinta:#121214;        /* preto da placa */
+    --tinta-2:#1B1B1F;
+    --tinta-3:#26262B;
+    --borda:#34343B;        /* divisórias decorativas */
+    --borda-forte:#6A6A73;  /* contorno de controles: 3:1 sobre --tinta-2 */
+    --laranja:#F2762E;      /* laranja da placa */
+    --laranja-claro:#FF9A57;
+    --sobre-laranja:#1A0E06;
+    --texto:#F6F3EF;
+    --suave:#BDB6AE;        /* cinza aquecido, 9:1 sobre --tinta */
+    --verde:#25D366;
+    --raio:22px;
+    --display:"Bevan",Georgia,serif;
+    --corpo:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --sai:cubic-bezier(.16,1,.3,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  *{margin:0;padding:0}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;scrollbar-color:var(--laranja) var(--tinta);-webkit-text-size-adjust:100%}
+  body{font-family:var(--corpo);font-size:17px;line-height:1.6;background:var(--tinta);color:var(--texto);-webkit-font-smoothing:antialiased;caret-color:var(--laranja)}
+  ::selection{background:var(--laranja);color:var(--sobre-laranja)}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-underline-offset:.2em}
+  :focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:10px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+  h2{font-size:clamp(30px,6.4vw,48px);margin-bottom:14px}
+  p{text-wrap:pretty}
+  .lead{color:var(--suave);font-size:18px;max-width:60ch}
+  .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;font:700 17px/1 var(--corpo);text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--sai),box-shadow .2s var(--sai),background-color .2s}
+  .btn svg{width:22px;height:22px;flex:none}
+  .btn-laranja{background:var(--laranja);color:var(--sobre-laranja);box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}
+  .btn-laranja:hover{background:var(--laranja-claro);transform:translateY(-2px);box-shadow:0 12px 22px -10px rgba(0,0,0,.8)}
+  .btn-tinta{background:var(--tinta);color:var(--texto);box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
+  .btn-tinta:hover{transform:translateY(-2px);background:#000}
+  .btn:active{transform:scale(.97)}
+  .btn-contorno{background:transparent;color:var(--texto);border:2px solid var(--borda-forte)}
+  .btn-contorno:hover{border-color:var(--laranja)}
+
+  /* topo */
+  .topo{position:sticky;top:0;z-index:40;background:rgba(18,18,20,.9);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--tinta-3)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;min-width:0}
+  .marca img{width:48px;height:auto}
+  .marca span{font-family:var(--display);font-size:16px;line-height:1;white-space:nowrap}
+  @media(max-width:399px){.marca{gap:8px}.marca img{width:40px}.marca span{font-size:14px}.topo .btn{padding:0 14px;gap:8px}}
+  @media(max-width:339px){.topo .marca span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+  @media(min-width:600px){.marca span{font-size:19px}}
+  .marca b{color:var(--laranja);font-weight:400}
+  .topo .btn{min-height:44px;padding:0 18px;font-size:15px}
+  .topo nav{display:none;gap:28px;font-weight:600;font-size:15px;color:var(--suave)}
+  .topo nav a{text-decoration:none}
+  .topo nav a:hover{color:var(--texto)}
+  @media(min-width:920px){.topo nav{display:flex}}
+
+  /* ===== HERO: a TV que mostra o defeito ===== */
+  .hero{position:relative;padding:32px 0 64px;overflow:clip;isolation:isolate}
+  @media(min-width:920px){.hero{padding:64px 0 96px}}
+  .hero::before{content:"";position:absolute;inset:-20% -30% auto;height:120%;z-index:-1;background:radial-gradient(closest-side at 50% 38%,rgba(242,118,46,var(--brilho,.30)),transparent 70%)}
+  .hero-grade{display:grid;gap:22px}
+  .hero h1{font-size:clamp(36px,9.6vw,64px)}
+  .hero h1 em{font-style:normal;color:var(--laranja)}
+  .hero .lead{margin-top:14px}
+  .tv-palco{position:relative;width:min(100%,430px);margin-inline:auto}
+  .tv-palco svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+  .tela-conteudo{transform-box:fill-box;transform-origin:center}
+  .estado{display:none}
+  .estado.ativo{display:inline}
+  .legenda-tv{text-align:center;color:var(--suave);font-size:15px;margin-top:6px;min-height:1.6em}
+  .legenda-tv b{color:var(--texto);font-weight:600}
+
+  .hero-grade{grid-template-areas:"texto" "tv" "form"}
+  .hero-texto{grid-area:texto}.tv-coluna{grid-area:tv}.hero-form{grid-area:form}
+  .tv-palco svg{transition:transform .5s var(--sai);transform-origin:50% 100%}
+
+  /* Celular: a TV vira uma tela compacta que acompanha o formulário */
+  @media(max-width:919px){
+    .tv-coluna{position:sticky;top:70px;z-index:5;display:flex;align-items:center;gap:14px;padding:8px 14px 8px 14px;border-radius:22px;background:rgba(27,27,31,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--tinta-3);box-shadow:0 16px 30px -18px rgba(0,0,0,.9);margin-bottom:-8px}
+    .tv-palco{width:84px;flex:none;margin:8px 4px 2px}
+    .tv-palco svg{filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+    .legenda-tv{text-align:left;margin:0;font-size:14px;line-height:1.4}
+    .hero-grade.solta .tv-coluna{position:relative;top:auto}
+  }
+  .ficha{display:none}
+  @media(min-width:920px){
+    .ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:22px auto 0;max-width:340px;padding:16px 18px;border-radius:18px;background:var(--tinta-2);border:1px solid var(--tinta-3);font-size:15px}
+    .ficha dt{color:var(--suave)}
+    .ficha dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
+    .ficha dd.vazio{color:#8F8982;font-weight:400}
+  }
+
+  /* ===== Orçamento em etapas ===== */
+  .orcamento{background:var(--tinta-2);border:1px solid var(--tinta-3);border-radius:28px;padding:22px 18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+  .passos{list-style:none;display:flex;gap:6px;margin-bottom:22px}
+  .passos li{flex:1;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;font-weight:600;color:var(--suave);padding-top:10px;border-top:3px solid var(--borda-forte);transition:border-color .3s,color .3s}
+  @media(max-width:359px){.passos li{font-size:13px;gap:6px}}
+  .passos li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tinta-3);font-size:13px;font-variant-numeric:tabular-nums;transition:background-color .3s,color .3s}
+  .passos li.feito,.passos li[aria-current]{border-color:var(--laranja);color:var(--texto)}
+  .passos li.feito span,.passos li[aria-current] span{background:var(--laranja);color:var(--sobre-laranja)}
+  fieldset{border:0;min-width:0}
+  legend{font-family:var(--display);font-size:24px;line-height:1.15;margin-bottom:16px}
+  .etapa.entra{animation:entra .45s var(--sai)}
+  @keyframes entra{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+  .rotulo{font-size:14px;font-weight:600;color:var(--suave);margin:18px 0 8px}
+  legend + .rotulo{margin-top:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips label{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:999px;background:var(--tinta);border:1.5px solid var(--borda-forte);font-size:15px;font-weight:600;line-height:1.3;cursor:pointer;user-select:none;transition:border-color .2s,background-color .2s,color .2s,transform .2s var(--sai)}
+  .chips label:hover{border-color:var(--laranja)}
+  .chips input:checked + label{background:var(--laranja);border-color:var(--laranja);color:var(--sobre-laranja)}
+  .chips input:focus-visible + label{outline:3px solid var(--laranja);outline-offset:3px}
+  .chips label:active{transform:scale(.96)}
+  .campo{margin-top:18px}
+  .campo label{display:block;font-size:14px;font-weight:600;color:var(--suave);margin-bottom:6px}
+  .opcional{font-weight:400;color:#9C958E}
+  .campo input,.campo textarea{width:100%;min-height:50px;font:16px/1.5 var(--corpo);color:var(--texto);background:var(--tinta);border:1.5px solid var(--borda-forte);border-radius:14px;padding:0 14px}
+  .campo textarea{padding:12px 14px;resize:vertical;min-height:84px;display:block}
+  .campo input:focus,.campo textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 3px rgba(242,118,46,.28)}
+  .campo [aria-invalid="true"]{border-color:#FF6B5B}
+  .campo input::placeholder,.campo textarea::placeholder{color:#8F8982}
+  #modelo{text-transform:uppercase;letter-spacing:.04em}
+  #modelo::placeholder{text-transform:none;letter-spacing:0}
+  .ajuda{margin-top:10px;font-size:15px}
+  .ajuda summary{cursor:pointer;color:var(--laranja);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+  .ajuda summary::-webkit-details-marker{display:none}
+  .ajuda summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+  .ajuda[open] summary::before{transform:rotate(45deg)}
+  .ajuda p{margin-top:8px;color:var(--suave);padding:12px 14px;border-radius:14px;background:var(--tinta);border:1px solid var(--tinta-3)}
+  .ajuda b{color:var(--texto);font-weight:600}
+  .grade-2{display:grid;gap:0 12px}
+  .grade-2 .campo:first-child{margin-top:0}
+  .erro{margin:0 0 12px;color:#FF8A7A;font-size:15px;font-weight:600}
+  .campo .erro{margin:8px 0 0}
+  .chips.invalido label{border-color:#FF6B5B}
+  .orcamento{scroll-margin-top:84px}
+  .sub-legenda{color:var(--suave);font-size:15px;margin:-8px 0 14px}
+  .editar{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
+  .link-botao{background:none;border:0;padding:8px 0;font:600 15px var(--corpo);color:var(--laranja);cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-height:40px}
+  .enviado{margin-top:18px;padding:16px;border-radius:16px;background:rgba(37,211,102,.1);border:1.5px solid var(--verde)}
+  .enviado b{display:block;font-size:17px;margin-bottom:4px}
+  .enviado p{color:var(--suave);font-size:15px}
+  .enviado .editar{margin-top:6px}
+  .resumo{margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--tinta);border:1px solid var(--tinta-3)}
+  .resumo .rotulo{margin:0 0 6px}
+  #msg{white-space:pre-line;font-size:15px}
+  .dica{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;color:var(--suave)}
+  .dica svg{width:22px;height:22px;flex:none;color:var(--laranja);margin-top:1px}
+  .dica b{color:var(--texto);font-weight:600}
+  .nav-etapa{display:flex;gap:10px;margin-top:22px}
+  .nav-etapa .btn{flex:1}
+  .nav-etapa .btn-contorno{flex:0 0 auto}
+  .nota{margin-top:12px;font-size:14px;color:var(--suave);text-align:center}
+  /* Etapa 1 no celular: blocos iguais em 2 colunas */
+  #sintomas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #sintomas label{border-radius:16px;min-height:58px;padding:10px 14px;height:100%}
+  #sintomas input:last-of-type + label{grid-column:1/-1}
+  @media(min-width:600px){#sintomas{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:600px){.grade-2{grid-template-columns:1fr 1fr}.grade-2 .campo{margin-top:0}.orcamento{padding:28px}}
+  @media(min-width:920px){
+    .hero-grade{grid-template-columns:1.1fr .9fr;grid-template-areas:"texto tv" "form tv";align-items:start;column-gap:56px}
+    .tv-coluna{position:sticky;top:124px;align-self:start}
+    .hero-texto{align-self:end}
+  }
+
+  /* ===== Como funciona ===== */
+  .secao{padding:80px 0}
+  .linha-tempo{list-style:none;display:grid;gap:0;margin-top:34px;counter-reset:passo}
+  .linha-tempo li{position:relative;display:grid;align-content:start;grid-template-columns:56px 1fr;gap:18px;padding-bottom:30px}
+  .linha-tempo li:last-child{padding-bottom:0}
+  .linha-tempo li::before{counter-increment:passo;content:counter(passo);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--laranja);color:var(--sobre-laranja);font:400 24px/1 var(--display);position:relative;z-index:1}
+  .linha-tempo li:not(:last-child)::after{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:var(--borda)}
+  .linha-tempo h3{font-size:24px;margin:12px 0 6px}
+  .linha-tempo p{color:var(--suave);max-width:46ch}
+  @media(min-width:920px){
+    .linha-tempo{grid-template-columns:repeat(3,1fr);gap:28px}
+    .linha-tempo li{grid-template-columns:1fr;padding:0}
+    .linha-tempo li:not(:last-child)::after{left:68px;right:-28px;top:27px;bottom:auto;width:auto;height:2px;background:var(--borda)}
+    .linha-tempo h3{margin-top:18px}
+  }
+
+  /* ===== Antes de chamar ===== */
+  .antes{background:var(--tinta-2);border-block:1px solid var(--tinta-3)}
+  .antes-grade{display:grid;gap:30px;align-items:start}
+  .checklist{list-style:none;display:grid;gap:12px}
+  .checklist li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--tinta);border:1px solid var(--tinta-3)}
+  .checklist svg{width:26px;height:26px;flex:none;margin-top:1px}
+  .checklist b{display:block;font-weight:600}
+  .checklist span{color:var(--suave);font-size:15px}
+  .nao-resolveu{margin-top:20px;font-weight:600}
+  .nao-resolveu a{color:var(--laranja);display:inline-block;padding:10px 0}
+  @media(min-width:920px){.antes-grade{grid-template-columns:.9fr 1.1fr;gap:64px}}
+
+  /* ===== A loja ===== */
+  .loja figure{position:relative;margin-top:30px;border-radius:var(--raio);overflow:hidden;background:var(--tinta-2)}
+  .loja figure img{width:100%;height:auto;aspect-ratio:1400/608;object-fit:cover}
+  .loja figcaption{padding:14px 18px;color:var(--suave);font-size:15px;border-top:1px solid var(--tinta-3)}
+  .contatos{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .contatos .btn{min-height:50px;font-size:16px}
+  .endereco{margin-top:18px;color:var(--suave)}
+  .endereco b{color:var(--texto);font-weight:600}
+
+  /* ===== Chamada final ===== */
+  .final{background:var(--laranja);color:var(--sobre-laranja);padding:72px 0;text-align:center}
+  .final img{width:170px;margin:0 auto 30px;filter:drop-shadow(0 14px 18px rgba(80,30,0,.35))}
+  .final h2{color:var(--sobre-laranja)}
+  .final p{max-width:44ch;margin:0 auto 26px;font-size:18px;color:#3B1E0A}
+
+  footer{padding:40px 0 48px;color:var(--suave);font-size:15px;border-top:1px solid var(--tinta-3)}
+  footer .wrap{display:grid;gap:18px}
+  footer a{color:var(--texto)}
+  footer .linha a{display:inline-block;padding:11px 0}
+  footer .linha{display:flex;flex-wrap:wrap;gap:8px 22px}
+
+
+  /* animações da tela (laços dos defeitos) */
+  @keyframes onda{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes pisca{0%,46%{opacity:1}50%,64%{opacity:0}68%,100%{opacity:1}}
+  @keyframes led{0%,100%{opacity:1}50%{opacity:.25}}
+  @keyframes chiado{0%{transform:translateY(0)}100%{transform:translateY(-12px)}}
+  .barra{transform-box:fill-box;transform-origin:center;animation:onda .9s ease-in-out infinite}
+  .barra:nth-child(2){animation-delay:-.2s}.barra:nth-child(3){animation-delay:-.45s}.barra:nth-child(4){animation-delay:-.1s}.barra:nth-child(5){animation-delay:-.6s}
+  .spinner{transform-box:fill-box;transform-origin:center;animation:gira 1s linear infinite}
+  .pisca{animation:pisca 2.4s steps(1) infinite}
+  .led-on{animation:led 1.4s ease-in-out infinite}
+  .chiado{animation:chiado .18s steps(2) infinite}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .barra,.spinner,.pisca,.led-on,.chiado{animation:none}
+    *,*::before,*::after{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Mestre das TV's, início">
+      <img src="img/mascote.png" alt="" width="48" height="35">
+      <span>Mestre das <b>TV's</b></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#como">Como funciona</a>
+      <a href="#antes">Antes de chamar</a>
+      <a href="#loja">A loja</a>
+    </nav>
+    <a class="btn btn-laranja" data-wpp="Olá, Mestre das TV's! Vim pelo site." href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="titulo">
+    <div class="wrap hero-grade">
+      <div class="hero-texto">
+        <h1 id="titulo">Sua TV deu defeito? <em>Mostra pro Mestre.</em></h1>
+        <p class="lead">Assistência técnica especializada em TVs. Conte o defeito em 3 toques e mande direto pro nosso WhatsApp. O técnico te passa o valor antes de consertar.</p>
+      </div>
+
+      <div class="tv-coluna">
+        <div class="tv-palco">
+          <svg viewBox="0 0 400 372" role="img" aria-labelledby="tv-titulo">
+            <title id="tv-titulo">Desenho de uma TV mostrando o defeito escolhido</title>
+            <defs>
+              <linearGradient id="g-corpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#44444B"/><stop offset=".55" stop-color="#2A2A30"/><stop offset="1" stop-color="#1A1A1E"/></linearGradient>
+              <linearGradient id="g-laranja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9550"/><stop offset="1" stop-color="#E5641C"/></linearGradient>
+              <radialGradient id="g-reflexo" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <radialGradient id="g-mancha" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6b6b6b" stop-opacity=".9"/><stop offset="1" stop-color="#6b6b6b" stop-opacity="0"/></radialGradient>
+              <clipPath id="clip-tela"><rect x="74" y="102" width="252" height="158" rx="30"/></clipPath>
+            </defs>
+            <!-- antenas -->
+            <g stroke="#fff" stroke-width="16" stroke-linecap="round"><path d="M200 78 L146 18"/><path d="M200 78 L254 18"/></g>
+            <g stroke="#2A2A30" stroke-width="8" stroke-linecap="round"><path d="M200 78 L146 18"/><path d="M200 78 L254 18"/></g>
+            <circle cx="146" cy="18" r="13" fill="#fff"/><circle cx="146" cy="18" r="8" fill="#2A2A30"/>
+            <circle cx="254" cy="18" r="13" fill="#fff"/><circle cx="254" cy="18" r="8" fill="#2A2A30"/>
+            <!-- braços com luvas, como no mascote da placa -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M50 236 Q-4 226 10 112" stroke="#fff" stroke-width="30"/>
+              <path d="M350 236 Q404 226 390 112" stroke="#fff" stroke-width="30"/>
+              <path d="M50 236 Q-4 226 10 112" stroke="#2A2A30" stroke-width="18"/>
+              <path d="M350 236 Q404 226 390 112" stroke="#2A2A30" stroke-width="18"/>
+            </g>
+            <g stroke="#2A2A30" stroke-width="5">
+              <rect x="-18" y="62" width="56" height="58" rx="22" fill="#fff"/>
+              <rect x="362" y="62" width="56" height="58" rx="22" fill="#fff"/>
+            </g>
+            <g stroke="#B9B9C0" stroke-width="3" stroke-linecap="round" fill="none">
+              <path d="M-6 82 h30 M-6 96 h30"/><path d="M376 82 h30 M376 96 h30"/>
+            </g>
+            <!-- pés -->
+            <rect x="104" y="300" width="70" height="50" rx="20" fill="#fff"/><rect x="109" y="304" width="60" height="41" rx="16" fill="#1F1F23"/>
+            <rect x="226" y="300" width="70" height="50" rx="20" fill="#fff"/><rect x="231" y="304" width="60" height="41" rx="16" fill="#1F1F23"/>
+            <!-- corpo com contorno de adesivo -->
+            <rect x="34" y="66" width="332" height="252" rx="54" fill="#fff"/>
+            <rect x="42" y="74" width="316" height="236" rx="48" fill="url(#g-corpo)"/>
+            <rect x="66" y="94" width="268" height="174" rx="36" fill="#0E0E10"/>
+
+            <!-- conteúdo da tela -->
+            <g clip-path="url(#clip-tela)">
+              <g class="tela-conteudo" id="tela">
+                <rect x="74" y="102" width="252" height="158" fill="#0B0B0D"/>
+
+                <g class="estado ativo" data-estado="feliz">
+                  <rect x="74" y="102" width="252" height="158" fill="url(#g-laranja)"/>
+                  <ellipse cx="165" cy="160" rx="13" ry="18" fill="#1E1E22"/><ellipse cx="235" cy="160" rx="13" ry="18" fill="#1E1E22"/>
+                  <circle cx="169" cy="153" r="4.5" fill="#fff"/><circle cx="239" cy="153" r="4.5" fill="#fff"/>
+                  <path d="M138 192 Q200 252 262 192 Q200 214 138 192 Z" fill="#1E1E22"/>
+                  <path d="M170 220 Q200 236 230 220 Q200 212 170 220 Z" fill="#E84A3B"/>
+                </g>
+
+                <g class="estado" data-estado="naoliga"></g>
+
+                <g class="estado" data-estado="semimagem">
+                  <g fill="var(--laranja)">
+                    <rect class="barra" x="160" y="146" width="12" height="70" rx="6"/>
+                    <rect class="barra" x="180" y="146" width="12" height="70" rx="6"/>
+                    <rect class="barra" x="200" y="146" width="12" height="70" rx="6"/>
+                    <rect class="barra" x="220" y="146" width="12" height="70" rx="6"/>
+                    <rect class="barra" x="240" y="146" width="12" height="70" rx="6"/>
+                  </g>
+                  <path d="M118 166 h14 l18 -16 v62 l-18 -16 h-14 z" fill="#F6F3EF"/>
+                </g>
+
+                <g class="estado" data-estado="listras">
+                  <rect x="74" y="102" width="252" height="158" fill="url(#g-laranja)"/>
+                  <ellipse cx="165" cy="160" rx="13" ry="18" fill="#1E1E22"/><ellipse cx="235" cy="160" rx="13" ry="18" fill="#1E1E22"/>
+                  <path d="M150 210 Q200 190 250 210" stroke="#1E1E22" stroke-width="9" fill="none" stroke-linecap="round"/>
+                  <rect x="118" y="102" width="7" height="158" fill="#2EE6A6"/><rect x="131" y="102" width="3" height="158" fill="#fff"/>
+                  <rect x="196" y="102" width="10" height="158" fill="#7B5CFF"/><rect x="211" y="102" width="4" height="158" fill="#FF3D7F"/>
+                  <rect x="276" y="102" width="6" height="158" fill="#FFE14D"/><rect x="288" y="102" width="3" height="158" fill="#2EB8FF"/>
+                </g>
+
+                <g class="estado" data-estado="manchas">
+                  <rect x="74" y="102" width="252" height="158" fill="#8A4A22"/>
+                  <ellipse cx="165" cy="160" rx="13" ry="18" fill="#2A1A10"/><ellipse cx="235" cy="160" rx="13" ry="18" fill="#2A1A10"/>
+                  <path d="M150 200 Q200 214 250 200" stroke="#2A1A10" stroke-width="9" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="118" cy="128" rx="70" ry="52" fill="#0B0B0D" opacity=".7"/>
+                  <ellipse cx="292" cy="238" rx="80" ry="50" fill="#0B0B0D" opacity=".75"/>
+                  <ellipse cx="250" cy="130" rx="40" ry="26" fill="url(#g-mancha)"/>
+                </g>
+
+                <g class="estado" data-estado="desliga">
+                  <g class="pisca">
+                    <rect x="74" y="102" width="252" height="158" fill="url(#g-laranja)"/>
+                    <ellipse cx="165" cy="160" rx="13" ry="18" fill="#1E1E22"/><ellipse cx="235" cy="160" rx="13" ry="18" fill="#1E1E22"/>
+                    <ellipse cx="200" cy="212" rx="16" ry="14" fill="#1E1E22"/>
+                  </g>
+                </g>
+
+                <g class="estado" data-estado="smart">
+                  <rect x="74" y="102" width="252" height="158" fill="#17233A"/>
+                  <g opacity=".35" fill="#F6F3EF"><rect x="96" y="122" width="62" height="38" rx="8"/><rect x="169" y="122" width="62" height="38" rx="8"/><rect x="242" y="122" width="62" height="38" rx="8"/></g>
+                  <circle cx="200" cy="212" r="24" fill="none" stroke="#2C3B57" stroke-width="7"/>
+                  <path class="spinner" d="M200 188 A24 24 0 0 1 224 212" fill="none" stroke="var(--laranja)" stroke-width="7" stroke-linecap="round"/>
+                </g>
+
+                <g class="estado" data-estado="outro">
+                  <rect x="74" y="102" width="252" height="158" fill="url(#g-laranja)"/>
+                  <text x="200" y="222" text-anchor="middle" font-family="Bevan, Georgia, serif" font-size="110" fill="#1E1E22">?</text>
+                </g>
+
+                <rect x="74" y="102" width="252" height="158" fill="url(#g-reflexo)" pointer-events="none"/>
+              </g>
+              <rect id="flash" x="74" y="102" width="252" height="158" fill="#fff" opacity="0" pointer-events="none"/>
+            </g>
+
+            <!-- painel de baixo -->
+            <circle cx="104" cy="288" r="13" fill="var(--laranja)"/><circle cx="296" cy="288" r="13" fill="var(--laranja)"/>
+            <g fill="#121214"><rect x="140" y="280" width="120" height="5" rx="2.5"/><rect x="140" y="291" width="120" height="5" rx="2.5"/></g>
+            <circle id="led" cx="270" cy="288" r="6" fill="#3A3A40"/>
+          </svg>
+        </div>
+        <p class="legenda-tv" id="legenda" aria-live="polite">Escolha o defeito logo abaixo e veja a TV mostrar.</p>
+        <dl class="ficha" aria-label="Resumo do seu pedido">
+          <dt>Defeito</dt><dd id="f-sintoma" class="vazio">não escolhido</dd>
+          <dt>Marca</dt><dd id="f-marca" class="vazio">não informada</dd>
+          <dt>Tamanho</dt><dd id="f-tamanho" class="vazio">não informado</dd>
+          <dt>Modelo</dt><dd id="f-modelo" class="vazio">não informado</dd>
+        </dl>
+      </div>
+
+      <form class="hero-form orcamento" id="form" novalidate aria-labelledby="orc-t">
+        <h2 class="so-leitor" id="orc-t">Orçamento pelo WhatsApp</h2>
+        <ol class="passos" aria-label="Etapas do orçamento">
+          <li data-passo="1" aria-current="step"><span>1</span>Defeito</li>
+          <li data-passo="2"><span>2</span>Sua TV</li>
+          <li data-passo="3"><span>3</span>Você</li>
+        </ol>
+
+        <!-- Etapa 1: defeito -->
+        <fieldset class="etapa" data-etapa="1">
+          <legend>O que a sua TV está fazendo?</legend>
+          <p class="erro" id="erro-1" role="alert" hidden>Escolha o defeito mais parecido com o da sua TV.</p>
+          <div class="chips" id="sintomas" role="radiogroup" aria-label="Defeito" aria-describedby="erro-1">
+            <input type="radio" name="sintoma" id="s-naoliga" value="naoliga"><label for="s-naoliga">Não liga</label>
+            <input type="radio" name="sintoma" id="s-semimagem" value="semimagem"><label for="s-semimagem">Tem som, mas sem imagem</label>
+            <input type="radio" name="sintoma" id="s-listras" value="listras"><label for="s-listras">Listras na tela</label>
+            <input type="radio" name="sintoma" id="s-manchas" value="manchas"><label for="s-manchas">Tela escura ou manchada</label>
+            <input type="radio" name="sintoma" id="s-desliga" value="desliga"><label for="s-desliga">Liga e desliga sozinha</label>
+            <input type="radio" name="sintoma" id="s-smart" value="smart"><label for="s-smart">Smart ou apps travando</label>
+            <input type="radio" name="sintoma" id="s-outro" value="outro"><label for="s-outro">Outro problema</label>
+          </div>
+          <div class="campo" id="campo-detalhe" hidden>
+            <label for="detalhe" id="detalhe-t">Quer contar mais? <span class="opcional">(opcional)</span></label>
+            <textarea id="detalhe" rows="2" maxlength="300" placeholder="Ex.: começou depois de uma queda de luz" aria-describedby="erro-detalhe"></textarea>
+            <p class="erro" id="erro-detalhe" role="alert" hidden>Conte rapidinho o que a TV está fazendo.</p>
+          </div>
+          <div class="nav-etapa"><button class="btn btn-laranja" type="button" data-ir="2">Continuar</button></div>
+        </fieldset>
+
+        <!-- Etapa 2: a TV -->
+        <fieldset class="etapa" data-etapa="2" hidden>
+          <legend>Conta um pouco sobre a sua TV</legend>
+          <p class="sub-legenda">Responda o que souber. Nada aqui é obrigatório.</p>
+          <p class="rotulo" id="marca-t">Marca</p>
+          <div class="chips chips-marca" role="radiogroup" aria-labelledby="marca-t">
+            <input type="radio" name="marca" id="m-samsung" value="Samsung"><label for="m-samsung">Samsung</label>
+            <input type="radio" name="marca" id="m-lg" value="LG"><label for="m-lg">LG</label>
+            <input type="radio" name="marca" id="m-philco" value="Philco"><label for="m-philco">Philco</label>
+            <input type="radio" name="marca" id="m-tcl" value="TCL"><label for="m-tcl">TCL</label>
+            <input type="radio" name="marca" id="m-aoc" value="AOC"><label for="m-aoc">AOC</label>
+            <input type="radio" name="marca" id="m-philips" value="Philips"><label for="m-philips">Philips</label>
+            <input type="radio" name="marca" id="m-outra" value="Outra marca"><label for="m-outra">Outra</label>
+            <input type="radio" name="marca" id="m-ns" value="ns"><label for="m-ns">Não sei</label>
+          </div>
+          <p class="rotulo" id="pol-t">Tamanho da tela</p>
+          <div class="chips" role="radiogroup" aria-labelledby="pol-t">
+            <input type="radio" name="polegadas" id="p-32" value="32"><label for="p-32">até 32"</label>
+            <input type="radio" name="polegadas" id="p-43" value="43"><label for="p-43">40 a 43"</label>
+            <input type="radio" name="polegadas" id="p-50" value="50"><label for="p-50">50"</label>
+            <input type="radio" name="polegadas" id="p-55" value="55"><label for="p-55">55"</label>
+            <input type="radio" name="polegadas" id="p-65" value="65"><label for="p-65">65" ou mais</label>
+            <input type="radio" name="polegadas" id="p-ns" value="ns"><label for="p-ns">Não sei</label>
+          </div>
+          <div class="campo">
+            <label for="modelo">Modelo <span class="opcional">(ajuda muito no orçamento)</span></label>
+            <input id="modelo" maxlength="40" placeholder="Ex.: UN50AU7700" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <details class="ajuda">
+              <summary>Onde encontro o modelo?</summary>
+              <p>Na <b>etiqueta atrás da TV</b> (procure “Modelo” ou “Model”). Se a TV liga, também aparece em <b>Configurações › Suporte › Sobre a TV</b>. Não precisa abrir a tampa. Se preferir, tire uma foto da etiqueta e mande no WhatsApp.</p>
+            </details>
+          </div>
+          <div class="nav-etapa"><button class="btn btn-contorno" type="button" data-ir="1">Voltar</button><button class="btn btn-laranja" type="button" data-ir="3">Continuar</button></div>
+        </fieldset>
+
+        <!-- Etapa 3: contato e resumo -->
+        <fieldset class="etapa" data-etapa="3" hidden>
+          <legend>Confira e envie</legend>
+          <div class="grade-2">
+            <div class="campo">
+              <label for="nome">Seu nome</label>
+              <input id="nome" aria-describedby="erro-3" maxlength="40" placeholder="Como podemos te chamar?" autocomplete="given-name">
+              <p class="erro" id="erro-3" role="alert" hidden>Diga seu nome para o técnico saber com quem está falando.</p>
+            </div>
+            <div class="campo">
+              <label for="bairro">Bairro ou cidade <span class="opcional">(opcional)</span></label>
+              <input id="bairro" maxlength="40" placeholder="Ex.: Centro" autocomplete="address-level2">
+            </div>
+          </div>
+          <div class="resumo">
+            <p class="rotulo">Sua mensagem</p>
+            <p id="msg">Olá, Mestre das TV's!</p>
+            <div class="editar"><button class="link-botao" type="button" data-ir="1">Mudar defeito</button><button class="link-botao" type="button" data-ir="2">Mudar dados da TV</button></div>
+          </div>
+          <p class="dica"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg><span>Depois de enviar, mande uma <b>foto ou vídeo do defeito</b> e da etiqueta. Assim o orçamento sai mais rápido.</span></p>
+          <div class="nav-etapa"><button class="btn btn-contorno" type="button" data-ir="2">Voltar</button>
+            <a class="btn btn-laranja" id="enviar" href="#" target="_blank" rel="noopener" aria-label="Enviar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>Enviar</a></div>
+          <div class="enviado" id="enviado" role="status" hidden>
+            <b>Abrindo o seu WhatsApp…</b>
+            <p>Se abriu, é só tocar em enviar lá.</p>
+            <div class="editar"><a class="link-botao" id="reabrir" href="#" target="_blank" rel="noopener">Não abriu? Abrir de novo</a><button class="link-botao" type="button" id="copiar">Copiar mensagem</button></div>
+          </div>
+          <p class="nota">O valor certinho sai depois da avaliação técnica, e nada é consertado sem você aprovar.</p>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="secao" id="como" aria-labelledby="como-t">
+    <div class="wrap">
+      <h2 id="como-t">Depois que você manda a mensagem</h2>
+      <p class="lead">Do defeito ao sorriso na tela, sem complicação: a gente avalia e te passa o orçamento antes de mexer em qualquer coisa.</p>
+      <ol class="linha-tempo">
+        <li><div><h3>Conte o defeito</h3><p>Mande pelo WhatsApp o que está acontecendo, a marca e as polegadas. Se puder, mande uma foto ou vídeo da tela.</p></div></li>
+        <li><div><h3>Avaliação técnica</h3><p>Combine pelo WhatsApp como trazer a TV até a loja. O técnico faz o diagnóstico e te passa o valor do conserto.</p></div></li>
+        <li><div><h3>Aprovou? A gente conserta</h3><p>Com o valor combinado, o técnico conserta e avisa pelo WhatsApp quando a TV estiver pronta.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ANTES DE CHAMAR -->
+  <section class="secao antes" id="antes" aria-labelledby="antes-t">
+    <div class="wrap antes-grade">
+      <div>
+        <h2 id="antes-t">Antes de chamar, teste isto</h2>
+        <p class="lead">Às vezes o problema é simples. Leva um minuto e pode te poupar uma viagem.</p>
+        <p class="nao-resolveu">Não resolveu? <a data-wpp="Olá, Mestre das TV's! Já fiz os testes do site e minha TV continua com defeito." href="#">Aí é com o Mestre.</a></p>
+      </div>
+      <ul class="checklist">
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><use href="#i-check"/></svg><div><b>Tire da tomada por 1 minuto</b><span>Depois ligue de novo. Isso reinicia a TV por completo.</span></div></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><use href="#i-check"/></svg><div><b>Teste outra tomada</b><span>Ligue um carregador na mesma tomada para ver se ela está funcionando.</span></div></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><use href="#i-check"/></svg><div><b>Confira a entrada no controle</b><span>Aperte “Source” ou “Input” e escolha a entrada certa (HDMI, TV, AV).</span></div></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><use href="#i-check"/></svg><div><b>Troque as pilhas do controle</b><span>Se a TV liga pelo botão dela mas não pelo controle, o problema pode estar nas pilhas.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- A LOJA -->
+  <section class="secao loja" id="loja" aria-labelledby="loja-t">
+    <div class="wrap">
+      <h2 id="loja-t">Procure a placa do mascote</h2>
+      <p class="lead" id="loja-lead">Peça o endereço e o horário no WhatsApp e procure a TV sorridente na fachada.</p>
+      <figure>
+        <img src="img/fachada.jpg" width="1400" height="608" loading="lazy" decoding="async" alt="Fachada da loja: placa preta com o mascote TV sorridente, o nome Mestre das TV's, o WhatsApp (24) 98154-9445 e o Instagram @mestredastvs_">
+        <figcaption>A fachada da Mestre das TV's.</figcaption>
+      </figure>
+      <p class="endereco" id="endereco" hidden></p>
+      <div class="contatos">
+        <a class="btn btn-laranja" id="btn-endereco" data-wpp="Olá, Mestre das TV's! Qual é o endereço e o horário da loja?" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>Pedir endereço no WhatsApp</a>
+        <a class="btn btn-contorno" id="link-insta" href="https://www.instagram.com/mestredastvs_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg>@mestredastvs_</a>
+        <a class="btn btn-contorno" id="link-mapa" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pino"/></svg>Abrir no mapa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="final" aria-labelledby="final-t">
+    <div class="wrap">
+      <img src="img/mascote-grande.png" alt="" width="170" height="124" loading="lazy">
+      <h2 id="final-t">Sua TV merece voltar a sorrir</h2>
+      <p>Mande uma mensagem agora e fale direto com o técnico.</p>
+      <a class="btn btn-tinta" data-wpp="Olá, Mestre das TV's! Minha TV está com defeito. Podem me ajudar?" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wpp"/></svg>Chamar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="img/mascote.png" alt="" width="48" height="35" loading="lazy"><span>Mestre das <b>TV's</b></span></a>
+    <p>Assistência técnica especializada em TVs.</p>
+    <div class="linha">
+      <a data-wpp="Olá, Mestre das TV's! Vim pelo site." href="#">WhatsApp (24) 98154-9445</a>
+      <a href="https://www.instagram.com/mestredastvs_/" target="_blank" rel="noopener">Instagram @mestredastvs_</a>
+    </div>
+    <p id="rodape-endereco" hidden></p>
+  </div>
+</footer>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wpp" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.3-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.4.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-pino" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#F2762E"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" fill="none" stroke="#1A0E06" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<script>
+  // ===== Configuração da loja (edite aqui) =====
+  const LOJA = {
+    whatsapp: "5524981549445",   // só números, com 55 e DDD
+    endereco: "",                // ex.: "Rua Tal, 123 - Centro - Resende/RJ" (vazio = não aparece)
+    horario: "",                 // ex.: "Seg a sex, 9h às 18h · Sáb, 9h às 13h"
+  };
+
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  const linkWpp = (msg) => "https://wa.me/" + LOJA.whatsapp + "?text=" + encodeURIComponent(msg);
+  $$("[data-wpp]").forEach((a) => {
+    a.href = linkWpp(a.dataset.wpp);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  // Endereço e horário só aparecem se estiverem preenchidos
+  if (LOJA.endereco || LOJA.horario) {
+    const partes = [];
+    if (LOJA.endereco) partes.push("<b>Endereço:</b> " + LOJA.endereco);
+    if (LOJA.horario) partes.push("<b>Horário:</b> " + LOJA.horario);
+    ["endereco", "rodape-endereco"].forEach((id) => {
+      const el = document.getElementById(id);
+      el.innerHTML = partes.join("<br>");
+      el.hidden = false;
+    });
+    if (LOJA.endereco) {
+      const mapa = $("#link-mapa");
+      mapa.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Mestre das TV's " + LOJA.endereco);
+      mapa.hidden = false;
+      $("#loja-lead").textContent = "É só chegar e procurar a TV sorridente na fachada.";
+      $("#btn-endereco").lastChild.textContent = "(24) 98154-9445";
+    }
+  }
+
+  // ===== A TV que mostra o defeito =====
+  const SINTOMAS = {
+    naoliga:   { frase: "não liga",                             legenda: "Tela apagada: nem imagem, nem som." },
+    semimagem: { frase: "tem som, mas está sem imagem",          legenda: "O som sai, mas a tela fica preta." },
+    listras:   { frase: "está com listras na tela",              legenda: "Linhas coloridas atravessando a imagem." },
+    manchas:   { frase: "está com a tela escura ou manchada",    legenda: "Imagem escura ou com manchas." },
+    desliga:   { frase: "liga e desliga sozinha",                legenda: "A tela apaga e volta sem você mexer." },
+    smart:     { frase: "está com a Smart ou os apps travando",  legenda: "Aplicativos carregando sem parar." },
+    outro:     { frase: "está com outro problema",               legenda: "Conta pra gente o que está acontecendo." },
+  };
+  const ESCALA = { "32": .84, "43": .9, "50": .95, "55": 1, "65": 1.08, ns: 1 };
+  const tela = $("#tela"), flash = $("#flash"), led = $("#led"), legenda = $("#legenda"), tvSvg = $(".tv-palco svg");
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const mostrar = (estado) => {
+    $$(".estado", tela).forEach((g) => g.classList.toggle("ativo", g.dataset.estado === estado));
+    const apagada = estado === "naoliga";
+    led.setAttribute("fill", apagada ? "#FF3B30" : "#3A3A40");
+    led.setAttribute("r", apagada ? 9 : 6);
+    led.style.filter = apagada ? "drop-shadow(0 0 5px #FF3B30)" : "";
+    led.classList.toggle("led-on", apagada);
+  };
+
+  // Efeito de TV antiga: a imagem fecha numa linha, troca e abre de novo
+  let animando = null;
+  const trocar = (estado) => {
+    if (calmo || !tela.animate) { mostrar(estado); return; }
+    if (animando) animando.cancel();
+    animando = tela.animate(
+      [{ transform: "scale(1,1)", filter: "brightness(1)" }, { transform: "scale(1,.02)", filter: "brightness(2.2)" }, { transform: "scale(0,.02)", filter: "brightness(3)" }],
+      { duration: 240, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" }
+    );
+    animando.onfinish = () => {
+      mostrar(estado);
+      animando = tela.animate(
+        [{ transform: "scale(0,.02)", filter: "brightness(3)" }, { transform: "scale(1,.02)", filter: "brightness(2.2)" }, { transform: "scale(1,1)", filter: "brightness(1)" }],
+        { duration: 420, easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" }
+      );
+      flash.animate([{ opacity: .55 }, { opacity: 0 }], { duration: 380, easing: "ease-out" });
+    };
+  };
+
+  // ===== Orçamento em 3 etapas =====
+  const form = $("#form"), grade = $(".hero-grade"), enviar = $("#enviar");
+  const celular = matchMedia("(max-width: 919px)");
+  const val = (nome) => (form.querySelector('input[name="' + nome + '"]:checked') || {}).value || "";
+  const txt = (id) => document.getElementById(id).value.trim();
+  const TAMANHO = { "32": "até 32 polegadas", "43": "40 a 43 polegadas", "65": "65 polegadas ou mais" };
+  const tamanho = (p) => (p && p !== "ns" ? TAMANHO[p] || p + " polegadas" : "");
+
+  const ponto = (t) => (t && !/[.!?…]$/.test(t) ? t + "." : t);
+  const montarMsg = () => {
+    const s = val("sintoma"), m = val("marca"), p = val("polegadas");
+    const modelo = txt("modelo").toUpperCase(), nome = txt("nome"), bairro = txt("bairro"), detalhe = ponto(txt("detalhe"));
+    let msg = "Olá, Mestre das TV's!" + (nome ? " Aqui é " + nome + (bairro ? " (" + bairro + ")" : "") + "." : "");
+    if (s === "outro" && detalhe) msg += "\nMinha TV está com este problema: " + detalhe;
+    else {
+      msg += "\nMinha TV " + (s ? SINTOMAS[s].frase : "está com defeito") + ".";
+      if (detalhe) msg += "\nDetalhes: " + detalhe;
+    }
+    const tv = [];
+    if (m && m !== "ns") tv.push(m === "Outra marca" ? "outra marca" : m);
+    if (tamanho(p)) tv.push(tamanho(p));
+    if (modelo) tv.push("modelo " + modelo);
+    if (tv.length) msg += "\nTV: " + tv.join(", ") + ".";
+    msg += "\nQueria um orçamento, por favor.";
+    return msg;
+  };
+
+  const ficha = (id, texto, vazio) => {
+    const dd = document.getElementById(id);
+    dd.textContent = texto || vazio;
+    dd.classList.toggle("vazio", !texto);
+  };
+  const atualizar = () => {
+    const msg = montarMsg(), s = val("sintoma"), m = val("marca");
+    $("#msg").textContent = msg;
+    enviar.href = $("#reabrir").href = linkWpp(msg);
+    ficha("f-sintoma", s ? $('label[for="s-' + s + '"]').textContent : "", "não escolhido");
+    ficha("f-marca", m === "Outra marca" ? "Outra" : m === "ns" ? "não sei" : m, "não informada");
+    ficha("f-tamanho", val("polegadas") === "ns" ? "não sei" : tamanho(val("polegadas")).replace(" polegadas", '"'), "não informado");
+    ficha("f-modelo", txt("modelo").toUpperCase(), "não informado");
+  };
+
+  // Guarda as respostas: se o navegador do Instagram recarregar, nada se perde
+  const CHAVE = "mestre-orcamento";
+  const salvar = () => {
+    try {
+      sessionStorage.setItem(CHAVE, JSON.stringify({
+        etapa, sintoma: val("sintoma"), marca: val("marca"), polegadas: val("polegadas"),
+        modelo: txt("modelo"), detalhe: txt("detalhe"), nome: txt("nome"), bairro: txt("bairro"),
+      }));
+    } catch (e) {}
+  };
+
+  // Rola até o formulário deixando a TV compacta (celular) e o cabeçalho à vista
+  const folga = () => {
+    const fixa = celular.matches && !grade.classList.contains("solta");
+    return 70 + (fixa ? $(".tv-coluna").offsetHeight + 8 : 12);
+  };
+  const rolarAte = (el, sempre = false) => {
+    const r = el.getBoundingClientRect(), f = folga();
+    if (sempre || r.top < f - 2 || r.bottom > innerHeight - 16) {
+      scrollTo({ top: Math.max(0, scrollY + r.top - f), behavior: "instant" });
+    }
+  };
+  const rolarAteForm = () => {
+    const topo = form.getBoundingClientRect().top;
+    if (topo < folga() - 2 || topo > innerHeight * .55) rolarAte(form, true);
+  };
+
+  const erro = (campo, msgEl, on) => {
+    $(msgEl).hidden = !on;
+    if (campo) { if (on) campo.setAttribute("aria-invalid", "true"); else campo.removeAttribute("aria-invalid"); }
+  };
+
+  let etapa = 1, voltarResumo = false;
+  const irPara = (n, focar = true) => {
+    if (n > etapa && etapa === 1) {
+      if (!val("sintoma")) {
+        erro(null, "#erro-1", true); $("#sintomas").classList.add("invalido");
+        rolarAteForm(); $("#s-naoliga").focus({ preventScroll: true });
+        return;
+      }
+      if (val("sintoma") === "outro" && !txt("detalhe")) {
+        erro($("#detalhe"), "#erro-detalhe", true); $("#detalhe").focus({ preventScroll: true });
+        rolarAte($("#campo-detalhe"));
+        return;
+      }
+    }
+    if (n === 3) voltarResumo = false;
+    etapa = n;
+    $("#enviado").hidden = true;
+    const c1 = $('[data-etapa="1"] .nav-etapa .btn-laranja');
+    c1.textContent = voltarResumo ? "Voltar ao resumo" : "Continuar";
+    c1.dataset.ir = voltarResumo ? "3" : "2";
+    $('[data-etapa="2"] .nav-etapa .btn-laranja').textContent = voltarResumo ? "Voltar ao resumo" : "Continuar";
+    grade.classList.toggle("solta", n === 3);
+    $$(".etapa", form).forEach((f) => {
+      const on = +f.dataset.etapa === n;
+      f.hidden = !on;
+      if (on && !calmo) { f.classList.remove("entra"); void f.offsetWidth; f.classList.add("entra"); }
+    });
+    $$(".passos li").forEach((li) => {
+      const k = +li.dataset.passo;
+      li.classList.toggle("feito", k < n);
+      if (k === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+    atualizar(); salvar();
+    if (focar) {
+      const leg = $('.etapa[data-etapa="' + n + '"] legend');
+      leg.setAttribute("tabindex", "-1"); leg.focus({ preventScroll: true });
+      requestAnimationFrame(rolarAteForm);
+      setTimeout(rolarAteForm, 450); // o navegador às vezes rola sozinho ao mover o foco pelo teclado
+    }
+  };
+  $$("[data-ir]", form).forEach((b) => b.addEventListener("click", () => {
+    if (b.closest(".editar")) voltarResumo = true;
+    irPara(+b.dataset.ir);
+  }));
+
+  const escolherSintoma = (input, animar = true) => {
+    (animar ? trocar : mostrar)(input.value);
+    legenda.innerHTML = "<b>" + $('label[for="' + input.id + '"]').textContent + ":</b> " + SINTOMAS[input.value].legenda;
+    erro(null, "#erro-1", false); $("#sintomas").classList.remove("invalido");
+    const outro = input.value === "outro";
+    $("#campo-detalhe").hidden = false;
+    $("#detalhe-t").innerHTML = outro ? "Conte o que está acontecendo" : 'Quer contar mais? <span class="opcional">(opcional)</span>';
+    $("#detalhe").placeholder = outro ? "Ex.: a imagem fica verde e o som chia" : "Ex.: começou depois de uma queda de luz";
+    if (!outro) erro($("#detalhe"), "#erro-detalhe", false);
+    else if (animar) setTimeout(() => rolarAte($("#campo-detalhe")), 60);
+  };
+
+  form.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.name === "sintoma") escolherSintoma(t);
+    if (t.name === "polegadas") tvSvg.style.transform = "scale(" + ESCALA[t.value] + ")";
+    atualizar(); salvar();
+  });
+  form.addEventListener("input", (e) => {
+    if (e.target.id === "nome" && e.target.value.trim()) erro(e.target, "#erro-3", false);
+    if (e.target.id === "detalhe" && e.target.value.trim()) erro(e.target, "#erro-detalhe", false);
+    atualizar(); salvar();
+  });
+
+  // Enviar é um link de verdade (o jeito mais confiável dentro do Instagram e do Facebook)
+  enviar.addEventListener("click", (e) => {
+    const nome = $("#nome");
+    if (!nome.value.trim()) { e.preventDefault(); erro(nome, "#erro-3", true); nome.focus(); return; }
+    atualizar();
+    $("#enviado b").textContent = "Abrindo o seu WhatsApp…";
+    $("#enviado p").textContent = "Se abriu, é só tocar em enviar lá.";
+    setTimeout(() => { $("#enviado").hidden = false; $("#enviado").scrollIntoView({ block: "nearest", behavior: calmo ? "auto" : "smooth" }); }, 300);
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (etapa !== 3) { irPara(etapa + 1); return; }
+    enviar.click();
+  });
+  form.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.matches("input:not([type=radio])")) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit")); }
+  });
+  // Quando a pessoa volta do WhatsApp, a confirmação muda
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && !$("#enviado").hidden) {
+      $("#enviado b").textContent = "Já mandou a mensagem?";
+      $("#enviado p").textContent = "Se ainda não, abra de novo ou copie a mensagem e cole no WhatsApp.";
+    }
+  });
+  $("#copiar").addEventListener("click", async (e) => {
+    const b = e.currentTarget, texto = montarMsg();
+    try { await navigator.clipboard.writeText(texto); }
+    catch (err) {
+      const t = document.createElement("textarea"); t.value = texto; document.body.append(t); t.select();
+      try { document.execCommand("copy"); } catch (e2) {}
+      t.remove();
+    }
+    b.textContent = "Mensagem copiada!";
+    setTimeout(() => (b.textContent = "Copiar mensagem"), 2500);
+  });
+
+  // Recupera o que a pessoa já tinha preenchido
+  try {
+    const d = JSON.parse(sessionStorage.getItem(CHAVE) || "null");
+    if (d) {
+      ["sintoma", "marca", "polegadas"].forEach((k) => {
+        const el = d[k] && form.querySelector('input[name="' + k + '"][value="' + CSS.escape(d[k]) + '"]');
+        if (el) el.checked = true;
+      });
+      ["modelo", "detalhe", "nome", "bairro"].forEach((k) => { if (d[k]) document.getElementById(k).value = d[k]; });
+      const s = form.querySelector('input[name="sintoma"]:checked');
+      if (s) escolherSintoma(s, false);
+      if (d.polegadas) tvSvg.style.transform = "scale(" + ESCALA[d.polegadas] + ")";
+      if (d.etapa > 1 && s) {
+        irPara(d.etapa, false);
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        requestAnimationFrame(() => rolarAte(form, true));
+      }
+    }
+  } catch (e) {}
+  atualizar();
+
+</script>
+</body>
+</html>
