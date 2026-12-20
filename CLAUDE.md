@@ -21,6 +21,20 @@ Ele trabalha pelo celular, então mensagens curtas e diretas.
 - `viral-hooks`, `viral-short-form`, `viral-short-form-ideas`, `viral-instagram-reels`, `viral-youtube-shorts`, `viral-tiktok-content`, `viral-captions-and-ctas` (vyralcontent/content-skills, MIT): ideias, ganchos dos 3 primeiros segundos, roteiros, legendas e chamadas para Reels, Shorts e TikTok. Use antes de montar o vídeo.
 - `humanizer` (blader/humanizer, MIT): tira a "cara de IA" de roteiros, legendas e textos de post.
 
+Skills extras (todas de código aberto, licença MIT salvo indicação no próprio repositório):
+
+- Design: `ui-ux-pro-max`, `design`, `design-system`, `brand`, `banner-design`, `slides`, `ui-styling` (nextlevelbuilder/ui-ux-pro-max-skill); `taste-skill`, `taste-copywriting` (Leonxlnx/taste-skill); `archify` (tt-a1i/archify, diagrama clicável); `understand*` (lum1104/Understand-Anything, mapa visual de código).
+- Pesquisa: `graphify` (safishamsi/graphify, mapa consultável dos arquivos; precisa de `pip install graphifyy`).
+- Escritório: skills do Superpowers (obra/superpowers: `brainstorming`, `writing-plans`, `systematic-debugging` etc.); `ponytail*` (DietrichGebert/ponytail); `caveman*` (JuliusBrussee/caveman, respostas curtas). Word, Excel, PDF e PowerPoint já vêm nas skills da Anthropic.
+- Marketing: coreyhaines31/marketingskills (`copywriting`, `social`, `video`, `ads`, `cro`, `pricing` etc.); `market-*` (zubair-trabzada/ai-marketing-claude); ericosiu/ai-marketing-skills (`short-form-pipeline`, `yt-packaging-page`, `video-clip-pipeline` etc.).
+- Experts: `llm-council` (aiwithremy, 5 conselheiros); skills Hormozi (alexsmedile/hormozi-skills: `hormozi-offer`, `hormozi-hooks`, `hormozi-pitch` etc.); `cold-outreach-board`, `alex-hormozi-pitch`, `alex-hormozi-from-zero` (rediumvex).
+- Automação: `n8n-*` (czlonkowski/n8n-skills; só úteis com um n8n rodando). Playwright MCP em `.mcp.json` (abre e testa sites com o Chromium local).
+- Redes sociais: charlie947/social-media-skills (`hook-generator`, `post-writer`, `youtube-thumbnail` etc.; várias são para LinkedIn).
+
+Algumas skills de marketing e redes sociais usam serviços pagos (Gemini, Apify, Notion e outros): peça a chave ao dono antes.
+
+`biblioteca/` guarda coleções grandes de ajudantes que NÃO carregam sozinhos: `agency-agents` (msitarzewski) e `voltagent-subagents` (VoltAgent). Quando precisar de um especialista, copie o arquivo `.md` dele para `.claude/agents/`.
+
 Os projetos do Remotion ficam em `src/`. Projetos HyperFrames ficam cada um na sua pasta dentro de `hyperframes/`.
 Antes de usar o HyperFrames, rode `npx hyperframes telemetry disable` para desligar o envio de estatísticas de uso.
 Algumas funções do `media-use` (voz, música gerada, avatar) precisam de chave de API da HeyGen ou do Google: peça ao dono antes de usar.
