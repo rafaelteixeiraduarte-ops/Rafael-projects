@@ -18,6 +18,8 @@ Ele trabalha pelo celular, então mensagens curtas e diretas.
 - `diagram-design` (cathrynlavery/diagram-design, MIT): diagramas e fluxos bonitos (processos, fluxogramas, organogramas, linhas do tempo, gráficos) em HTML/SVG/PNG. Use para apresentações do dia a dia.
 - `unslop` (heydamir/unslop, CC BY 4.0, crédito a Damir Sokolovsky): tira a "cara de IA" de painéis, páginas e telas, dando um visual profissional.
 - `impeccable` (pbakaus/impeccable, Apache 2.0): design de telas, sites, painéis e componentes; cria, critica, audita, refina e anima (comandos como `audit`, `critique`, `polish`, `animate`, `bolder`). Os ajudantes dela ficam em `.claude/agents/impeccable-*.md`. A checagem automática de design dela está ligada em `.claude/settings.json`: roda a cada arquivo editado e no fim de cada resposta (o programa dela é baixado do GitHub na primeira vez).
+- `hallmark` (nutlope/hallmark, MIT, Together AI): design de sites e páginas novas que não parecem feitas por IA, com 50 temas. Comandos `/hallmark <pedido>`, `/hallmark redesign <caminho>`, `/hallmark audit <caminho>`. Só gera imagens com a chave `TOGETHER_API_KEY`: peça ao dono antes.
+- `hairline-create` e `hairline-adopt` (lucasmarkes/hairline, MIT): desenhos isométricos de linha que reagem ao mouse, entregues como um arquivo HTML. Bons para virar animação no HyperFrames.
 
 Os projetos do Remotion ficam em `src/`. Projetos HyperFrames ficam cada um na sua pasta dentro de `hyperframes/`.
 Antes de usar o HyperFrames, rode `npx hyperframes telemetry disable` para desligar o envio de estatísticas de uso.
