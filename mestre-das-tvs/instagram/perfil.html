@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Perfil do Instagram · Mestre das TV's</title>
+<style>
+@font-face{font-family:Bevan;src:url(../fonts/Bevan-400.woff2)}
+@font-face{font-family:Lexend;font-weight:400;src:url(../fonts/Lexend-400.woff2)}
+@font-face{font-family:Lexend;font-weight:600;src:url(../fonts/Lexend-600.woff2)}
+@font-face{font-family:Lexend;font-weight:700;src:url(../fonts/Lexend-700.woff2)}
+:root{--l:#F2762E;--p:#141416;--b:#FFF8F1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lexend,sans-serif;background:#fff;color:#111}
+svg{display:block}
+/* Capa = a TV do mascote: moldura, tela arredondada e dois botões embaixo */
+.capa{width:1080px;height:1440px;position:relative;overflow:hidden;flex:none}
+.capa .tela{position:absolute;inset:44px 44px 168px;border-radius:110px;padding:66px 66px;display:flex;flex-direction:column;overflow:hidden}
+.capa .canal{font-weight:700;font-size:40px;line-height:1;padding:0 4px}
+.capa h2{font:400 128px/1.04 Bevan,serif;margin-top:34px;text-wrap:balance}
+.capa .arte{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;margin-top:20px}
+.capa .arte svg{height:100%;max-width:100%}
+.capa .pe{position:absolute;left:110px;right:110px;bottom:42px;height:84px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:40px}
+.capa .pe i{width:80px;height:80px;border-radius:50%}
+.laranja{background:var(--p);color:var(--b)}.laranja .tela{background:var(--l);color:var(--p)}.laranja .pe i{background:var(--l)}
+.preta{background:var(--l);color:var(--p)}.preta .tela{background:var(--p);color:var(--b)}.preta .pe i{background:var(--p)}
+.preta h2 em{font-style:normal;color:var(--l)}.laranja h2 em{font-style:normal;color:var(--b)}
+.passos{list-style:none;margin:auto 0;display:grid;gap:44px;font-weight:600;font-size:58px;line-height:1.15}
+.passos li{display:flex;gap:36px;align-items:center}.passos b{font:400 120px/1 Bevan;color:var(--l);width:100px;flex:none}
+/* Celular */
+#cel{width:430px;background:#fff;font-size:14px;line-height:1.4}
+.barra{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;font-weight:700;font-size:20px}
+.topo{display:flex;align-items:center;gap:20px;padding:6px 16px 12px}
+.avatar{width:92px;height:92px;border-radius:50%;padding:3px;background:var(--l);flex:none}
+.avatar div{border:3px solid #fff;border-radius:50%;overflow:hidden;width:100%;height:100%}
+.avatar svg{width:100%;height:100%}
+.nums{display:flex;flex:1;justify-content:space-between;text-align:left}.nums b{display:block;font-size:17px}.nums span{font-size:13px}
+.bio{padding:0 16px}.bio .nome{font-weight:600}.bio .cat{color:#666}.bio .lk{color:#1c3f7c;font-weight:600}
+.bts{display:flex;gap:6px;padding:14px 16px}.bts span{flex:1;text-align:center;background:#ececef;border-radius:9px;padding:8px 0;font-weight:600;font-size:13px}.bts .s{background:#3a4fe0;color:#fff}
+.dest{display:flex;justify-content:space-between;padding:6px 14px 16px}.dest div{width:72px;text-align:center;font-size:12px}
+.dest svg{width:66px;height:66px;margin:0 auto 5px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #cfcfd4}
+.abas{display:flex;border-top:1px solid #e3e3e6}.abas span{flex:1;display:grid;place-items:center;height:44px;color:#999}.abas span:first-child{color:#111;border-bottom:2px solid #111}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grade>div{position:relative;aspect-ratio:3/4;overflow:hidden}
+.grade .capa{transform-origin:0 0;transform:scale(.1322)}
+.pin{position:absolute;right:6px;top:6px;z-index:2;width:18px;height:18px;background:#fff;border-radius:50%;padding:3px}
+#folha{display:flex;gap:40px;flex-wrap:wrap;padding:40px;width:3440px}
+.solto{width:1080px;height:1080px}.solto svg{width:100%;height:100%}
+</style></head><body>
+<div id="cel"></div><div id="folha"></div><div id="soltos"></div>
+<script>
+const L='#F2762E',P='#141416',B='#FFF8F1';
+// Mascote em vetor, no traço da fachada. borda = contorno; braços: 'festa' ou 'aponta'
+const braco=(d,mx,my,b)=>`<path d="${d}" fill="none" stroke="${b}" stroke-width="62" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${P}" stroke-width="40" stroke-linecap="round"/>
+<g transform="translate(${mx} ${my})"><path d="M-44 18C-58-10-46-44-16-50C8-58 44-46 48-14C52 18 34 46 2 48C-20 50-36 40-44 18Z" fill="${B}" stroke="${P}" stroke-width="8"/><path d="M-22-46C-26-30-24-18-18-8M6-52C2-36 4-22 8-10M30-40C26-28 28-16 32-8M-40 10C-20 4 0 8 6 22" fill="none" stroke="${P}" stroke-width="7" stroke-linecap="round"/></g>`;
+const mascote=(o={})=>{const b=o.borda||B;return `<g>
+${o.semBracos?'':braco('M120 330C70 350 30 320 20 250',18,196,b)}
+${o.semBracos?'':o.aponta?braco('M480 330C540 360 590 330 596 290',606,250,b):braco('M480 330C530 350 570 320 580 250',582,196,b)}
+<g stroke-linecap="round" fill="none"><path d="M275 130L215 40M325 130L385 40" stroke="${b}" stroke-width="34"/><path d="M275 130L215 40M325 130L385 40" stroke="${P}" stroke-width="14"/></g>
+<g fill="${P}" stroke="${b}" stroke-width="10"><circle cx="212" cy="36" r="22"/><circle cx="388" cy="36" r="22"/>
+<path d="M235 440h40v40H175c0-26 26-40 60-40zM365 440h-40v40h100c0-26-26-40-60-40z"/>
+<rect x="105" y="105" width="390" height="345" rx="66"/></g>
+<rect x="142" y="140" width="316" height="222" rx="50" fill="${L}" stroke="${B}" stroke-width="8"/>
+<ellipse cx="245" cy="215" rx="19" ry="30" fill="${P}"/><ellipse cx="355" cy="215" rx="19" ry="30" fill="${P}"/>
+<ellipse cx="251" cy="204" rx="6" ry="9" fill="${B}"/><ellipse cx="361" cy="204" rx="6" ry="9" fill="${B}"/>
+<path d="M212 262C260 282 340 282 388 262C384 318 346 344 300 344C254 344 216 318 212 262Z" fill="${P}"/><path d="M256 326C270 306 330 306 344 326C332 338 318 344 300 344C282 344 268 338 256 326Z" fill="#E2452B"/>
+<circle cx="172" cy="406" r="19" fill="${L}"/><circle cx="428" cy="406" r="19" fill="${L}"/><path d="M215 406H385" stroke="${L}" stroke-width="11" stroke-linecap="round"/></g>`};
+const M=(o)=>`<svg viewBox="-50 0 710 500">${mascote(o)}</svg>`;
+// TV moderna com o que aparece na tela
+const tv=(dentro,extra='',m='#3a3a40')=>`<svg viewBox="0 0 900 640"><rect x="60" y="30" width="780" height="480" rx="26" fill="#050506" stroke="${m}" stroke-width="16"/><svg x="78" y="48" width="744" height="444" viewBox="0 0 744 444">${dentro}</svg><path d="M280 518l-40 84M620 518l40 84" stroke="${m}" stroke-width="22" stroke-linecap="round"/>${extra}</svg>`;
+const rosto=`<rect width="744" height="444" fill="${L}"/><g transform="translate(-228 -180) scale(2)"><ellipse cx="245" cy="175" rx="19" ry="30" fill="${P}"/><ellipse cx="355" cy="175" rx="19" ry="30" fill="${P}"/><path d="M212 222C260 242 340 242 388 222C384 278 346 300 300 300C254 300 216 278 212 222Z" fill="${P}"/></g>`;
+const listras=[L,'#fff','#27B1C8','#111','#E23B6D','#F5D13D','#111','#48B95A','#fff','#6A48D7','#111',L].map((c,i)=>`<rect x="${i*62}" width="62" height="444" fill="${c}"/>`).join('');
+const triste=`<g stroke="#5b5b63" stroke-width="18" fill="none" stroke-linecap="round"><path d="M250 150l50 50m0-50l-50 50M444 150l50 50m0-50l-50 50M280 320c50-50 134-50 184 0"/></g>`;
+const som=`<path d="M190 210h60l70-60v150l-70-60h-60z" transform="translate(70 0)" fill="${L}"/><g fill="none" stroke="${L}" stroke-width="20" stroke-linecap="round"><path d="M440 175q35 50 0 100M495 140q65 85 0 170"/></g>`;
+const capas=[
+['laranja','CANAL 1',`Sua TV pifou? <em>Chama o Mestre!</em>`,M()],
+['preta','CANAL 1',`Como <em>funciona</em>`,`<ol class="passos"><li><b>1</b>Conta o defeito no WhatsApp</li><li><b>2</b>Recebe o orçamento grátis</li><li><b>3</b>Aprovou? A gente conserta</li></ol>`,1],
+['laranja','CANAL 1',`<em>90 dias</em> de garantia no conserto`,`<svg viewBox="0 0 600 560"><path d="M300 20L540 100V280C540 420 430 505 300 545C170 505 60 420 60 280V100Z" fill="${P}" stroke="${B}" stroke-width="14"/><path d="M185 285l80 80 155-165" fill="none" stroke="${L}" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/></svg>`],
+['preta','CANAL 2',`Tem som, <br>mas <em>não tem imagem?</em>`,tv(som,'','#6b6b74')],
+['laranja','CANAL 3',`Chegou assim. <em>Saiu assim.</em>`,`<svg viewBox="0 0 900 800"><g transform="scale(.62)">${tv(triste)}</g>`+`</svg>`],
+['preta','CANAL 4',`Álcool na tela? <em>Nem pensar!</em>`,`<svg viewBox="0 0 700 600"><path d="M270 40h130v70l60 70v360a30 30 0 0 1-30 30H240a30 30 0 0 1-30-30V180l60-70z" fill="${B}"/><rect x="210" y="270" width="250" height="150" fill="${L}"/><path d="M110 60L590 560M590 60L110 560" stroke="#E2452B" stroke-width="44" stroke-linecap="round"/></svg>`],
+['laranja','CANAL 2',`Listras <em>na tela?</em>`,tv(listras,'',P)],
+['preta','CANAL 4',`Consertar <em>ou comprar</em> outra?`,`<svg viewBox="0 0 800 560"><g fill="none" stroke="${B}" stroke-width="22" stroke-linecap="round"><path d="M400 60V500M260 510H540M130 170L670 110"/><path d="M130 170L50 340M130 170L210 340M670 110L590 280M670 110L750 280"/></g><path d="M30 340h200a100 80 0 0 1-200 0z" fill="${L}"/><path d="M570 280h200a100 80 0 0 1-200 0z" fill="${L}"/><circle cx="400" cy="60" r="28" fill="${L}"/><path d="M72 318l70-70 24 24-70 70zM138 222a44 44 0 0 1 58-12l-30 30 12 12 30-30a44 44 0 0 1-60 54z" fill="${B}"/><rect x="605" y="168" width="130" height="86" rx="8" fill="${B}"/><path d="M640 262h60" stroke="${B}" stroke-width="16" stroke-linecap="round"/></svg>`],
+['laranja','CANAL 5',`Por dentro <em>da bancada</em>`,`<svg viewBox="0 0 800 560"><rect x="70" y="150" width="660" height="370" rx="30" fill="${P}"/><g stroke="${L}" stroke-width="12" fill="none" stroke-linecap="round"><path d="M130 220h130v90h90M130 460h180v-70M670 220h-90v60M670 460H540v-60M450 520v-100"/></g><rect x="330" y="270" width="190" height="130" rx="12" fill="${B}"/><g fill="${L}"><circle cx="130" cy="220" r="18"/><circle cx="130" cy="460" r="18"/><circle cx="670" cy="220" r="18"/><circle cx="670" cy="460" r="18"/></g><g transform="rotate(35 560 130)"><rect x="530" y="-60" width="60" height="170" rx="26" fill="${B}" stroke="${P}" stroke-width="10"/><path d="M560 110v170" stroke="${P}" stroke-width="20" stroke-linecap="round"/></g></svg>`],
+];
+// Antes e depois: duas TVs empilhadas
+capas[4][3]=`<svg viewBox="0 0 900 760"><svg x="0" y="0" width="520" height="370" viewBox="0 0 900 640">${tv(triste,'',P)}</svg><svg x="290" y="330" width="610" height="434" viewBox="0 0 900 640">${tv(rosto,'',P)}</svg><path d="M600 130c110 0 150 50 150 130m-46-44l46 50 46-50" fill="none" stroke="${P}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const capa=(c)=>`<article class="capa ${c[0]}"><div class="tela"><div class="canal">${c[1]}</div><h2>${c[2]}</h2>${c[4]?c[3]:`<div class="arte">${c[3]}</div>`}</div><div class="pe"><i></i><span>@mestredastvs_</span><i></i></div></article>`;
+const avatar=`<svg viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="${L}"/><g transform="translate(-10 88) scale(1.7)">${mascote({semBracos:1})}</g></svg>`;
+const ic=(d)=>`<svg viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="${P}"/><rect x="255" y="270" width="490" height="390" rx="80" fill="none" stroke="${L}" stroke-width="34"/><path d="M455 262L385 160M545 262L615 160" stroke="${L}" stroke-width="30" stroke-linecap="round"/><g transform="translate(500 465)" fill="none" stroke="${B}" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">${d}</g><circle cx="360" cy="735" r="30" fill="${L}"/><circle cx="640" cy="735" r="30" fill="${L}"/></svg>`;
+const dest=[['Orçamento','<path d="M-110 90l22-66a105 95 0 1 1 48 48z"/>'],['Defeitos','<path d="M20-110L-60 15H50L-20 115"/>'],['Consertos','<path d="M-110 5l70 70L110-75"/>'],['Garantia','<path d="M0-115L100-75V5C100 65 55 100 0 118C-55 100-100 65-100 5V-75Z"/>'],['Onde fica','<path d="M0 118C-50 50-85 10-85-35a85 85 0 0 1 170 0C85 10 50 50 0 118Z"/><circle cy="-35" r="22"/>']];
+document.querySelector('#cel').innerHTML=`<div class="barra"><span>mestredastvs_</span><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="topo"><div class="avatar"><div>${avatar}</div></div><div class="nums"><div><b>9</b><span>publicações</span></div><div><b>···</b><span>seguidores</span></div><div><b>···</b><span>seguindo</span></div></div></div>
+<div class="bio"><div class="nome">Mestre das TV's | Conserto de TV</div><div class="cat">Assistência técnica</div>📺 Sua TV pifou? Chama o Mestre!<br>✅ Orçamento grátis<br>🛡️ 90 dias de garantia no conserto<br>👇 Conta o defeito no WhatsApp<div class="lk">wa.me/5524981549445</div></div>
+<div class="bts"><span class="s">Seguir</span><span>Mensagem</span><span>WhatsApp</span></div>
+<div class="dest">${dest.map(d=>`<div>${ic(d[1])}${d[0]}</div>`).join('')}</div>
+<div class="abas"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5v7l6-3.5z"/></svg></span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg></span></div>
+<div class="grade">${capas.map((c,i)=>`<div>${i<3?`<svg class="pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 7 4 4H6l4-4zM12 14v7" fill="#111" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>`:''}${capa(c)}</div>`).join('')}</div>`;
+document.querySelector('#folha').innerHTML=capas.map(capa).join('');
+document.querySelector('#soltos').innerHTML=`<div class="solto" id="avatar">${avatar}</div>`+dest.map((d,i)=>`<div class="solto" id="dest${i}">${ic(d[1])}</div>`).join('');
+</script></body></html>
