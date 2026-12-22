@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Intro, introSchemaDefaults } from "./compositions/Intro";
+import { MestreLanterna } from "./compositions/MestreLanterna";
 import { SrCargoNatal } from "./compositions/SrCargoNatal";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
@@ -25,6 +26,14 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={introSchemaDefaults}
+      />
+      <Composition
+        id="MestreLanterna"
+        component={MestreLanterna}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="SrCargoNatal"
