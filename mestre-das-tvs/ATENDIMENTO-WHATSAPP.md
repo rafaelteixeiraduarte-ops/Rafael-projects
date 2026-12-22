@@ -7,7 +7,7 @@ Onde aparecer **[LINK DA PÁGINA]**, troque pelo endereço da página quando ela
 Onde aparecer **[ENDEREÇO]** ou **[HORÁRIO]**, coloque os dados reais da loja.
 
 > **Confirmar com a loja antes de usar:** endereço, horário, marcas que atendem,
-> se buscam a TV em casa, prazo de garantia e se cobram a avaliação (orçamento).
+> se buscam a TV em casa. (Já definido: avaliação grátis e garantia de 90 dias.)
 > Os textos abaixo trazem esses pontos entre colchetes para não prometer o que a loja não faz.
 
 ---
@@ -89,12 +89,12 @@ Na conversa, digite `/` e escolha o atalho.
 | `/modelo` | Cliente não sabe o modelo | O modelo fica numa etiqueta atrás da TV, geralmente perto das entradas (começa com letras e números, tipo UN50AU7700 ou 50UR8750). Se a TV liga, também aparece em **Configurações → Suporte → Sobre esta TV**. Pode mandar foto da etiqueta! |
 | `/foto` | Precisa ver o defeito | Consegue mandar uma foto ou um vídeo curtinho da TV ligada mostrando o defeito? Com isso eu já te digo o que pode ser. |
 | `/valor` | Passar a estimativa | Pelo que você descreveu, o conserto deve ficar entre R$ ___ e R$ ___. O valor exato a gente confirma depois de abrir a TV na bancada, e só faz o serviço se você aprovar. |
-| `/avaliacao` | Explicar a avaliação técnica | Pra dar o valor certinho a gente precisa avaliar a TV na loja. [A avaliação é gratuita / custa R$ ___, descontado se você fizer o conserto]. Leva em média ___ dia(s). |
+| `/avaliacao` | Explicar a avaliação técnica | Pra dar o valor certinho a gente precisa avaliar a TV na loja. A avaliação é gratuita. Leva em média ___ dia(s). |
 | `/levar` | Cliente vai levar a TV | Pode trazer aqui: [ENDEREÇO]. Atendemos [HORÁRIO]. Traga a TV com o pé ou suporte e, se for Smart, o controle. 😉 |
 | `/buscar` | Cliente pergunta se buscam | [Buscamos e entregamos na região por R$ ___ / No momento não fazemos busca, mas você pode trazer aqui: ENDEREÇO]. |
 | `/aprovado` | Cliente aprovou o orçamento | Combinado! Já vamos começar o conserto. A previsão é ficar pronta em ___ dia(s). Te aviso por aqui assim que terminar. |
 | `/pronta` | TV consertada | Boa notícia: sua TV está pronta e testada! 📺✅ Pode retirar em [ENDEREÇO], [HORÁRIO]. Valor: R$ ___. |
-| `/garantia` | Explicar a garantia | O conserto tem garantia de ___ dias para o mesmo defeito. Guarde o comprovante e qualquer coisa é só chamar aqui. |
+| `/garantia` | Explicar a garantia | O conserto tem garantia de 90 dias para o mesmo defeito. Guarde o comprovante e qualquer coisa é só chamar aqui. |
 | `/semconserto` | Não vale a pena consertar | Avaliamos sua TV e, sinceramente, o conserto ficaria caro perto do valor de uma nova (R$ ___). Preferimos ser honestos com você. Pode retirar a TV quando quiser. |
 | `/obrigado` | Depois da entrega | Obrigado pela confiança! Se puder, deixa uma avaliação pra gente: [LINK GOOGLE] ou marca a gente no Instagram @mestredastvs_. Isso ajuda muito a loja! 🙏 |
 
