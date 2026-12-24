@@ -1,6 +1,7 @@
 import { AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, interpolateColors, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Arvore, Banco, Estrela, Laco, Luzes, Neve, Tela, Titulo, Traco, batida, clamp, cor, mix, mola, peles, pontosEstrela, vai } from "./pecas";
 import { LogoMola } from "./LogoMola";
+import { fontes, textos, type Idioma } from "./textos";
 import { CENTRO, MolaViraArvore } from "./MolaViraArvore";
 
 // Vídeo de Natal da Tachi-S: 28 s, 120 bpm (1 compasso = 60 quadros).
@@ -10,21 +11,28 @@ import { CENTRO, MolaViraArvore } from "./MolaViraArvore";
 // 240-360  a família de bancos         360-480  todos entram no presente
 // 480-720  o presente estoura, a mola vira a logo
 
-if (typeof document !== "undefined") {
-  const espera = delayRender("fonte Berkshire Swash");
-  new FontFace("Berkshire Swash", `url(${staticFile("fontes/berkshire-swash.woff2")})`).load()
+const carrega = (nome: string, arquivo: string) => {
+  const espera = delayRender(`fonte ${nome}`);
+  new FontFace(nome, `url(${staticFile(`fontes/${arquivo}`)})`).load()
     .then((ft) => { (document.fonts as unknown as { add: (x: FontFace) => void }).add(ft); continueRender(espera); });
+};
+if (typeof document !== "undefined") {
+  carrega("Berkshire Swash", "berkshire-swash.woff2");
+  carrega("Kaisei Decol", "kaisei-decol.woff2");
 }
 
 const ABERTURA = 120;
 
-type P = { f: number; w: number; h: number; V: boolean };
+type P = { f: number; w: number; h: number; V: boolean; idioma: Idioma };
+
+const linhas = (idioma: Idioma, chave: keyof (typeof textos)["pt"], V: boolean) =>
+  textos[idioma][chave].map(([t, emPe, deitado, c]) => ({ t, tam: V ? emPe : deitado, c }));
 
 const posArvore = (V: boolean) => (V ? { x: 0, y: 270, s: 1.35 } : { x: 440, y: 45, s: 1.08 });
 
 // ---------- 1. A mola da logo vira árvore ----------
 // Aqui os quadros começam em -120 (4 s de abertura antes da melodia entrar).
-const CenaArvore: React.FC<P> = ({ f, w, h, V }) => {
+const CenaArvore: React.FC<P> = ({ f, w, h, V, idioma }) => {
   const a = posArvore(V);
   const largLogo = V ? 920 : 1200;
   const k = largLogo / 1764;
@@ -70,7 +78,7 @@ const CenaArvore: React.FC<P> = ({ f, w, h, V }) => {
         )}
       </Tela>
       <Titulo f={f} ini={18} fim={104} x={V ? 0 : -430} y={V ? -600 : 0} w={w} h={h}
-        linhas={[{ t: "Chegou", tam: V ? 190 : 170, c: cor.creme }, { t: "o Natal!", tam: V ? 220 : 200, c: cor.ouro }]} />
+        fonte={fontes[idioma]} linhas={linhas(idioma, "chegou", V)} />
     </AbsoluteFill>
   );
 };
@@ -101,7 +109,7 @@ const Confete: React.FC<{ f: number; ini: number; x: number; y: number; n?: numb
 
 const posArte = (V: boolean) => (V ? { x: 0, chao: 570 } : { x: 445, chao: 400 });
 
-const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
+const CenaBancos: React.FC<P> = ({ f, w, h, V, idioma }) => {
   const { x: ax, chao } = posArte(V);
   const sGrande = V ? 1.18 : 1;
   const sMedio = V ? 0.76 : 0.67;
@@ -219,17 +227,17 @@ const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
         {bancos("frente")}
       </Tela>
       <Titulo f={f} ini={140} fim={232} x={V ? 0 : -450} y={V ? -640 : 0} w={w} h={h}
-        linhas={[{ t: "O melhor lugar", tam: V ? 122 : 116, c: cor.creme }, { t: "do Natal", tam: V ? 190 : 170, c: cor.ouro }]} />
+        fonte={fontes[idioma]} linhas={linhas(idioma, "lugar", V)} />
       <Titulo f={f} ini={258} fim={356} x={V ? 0 : -450} y={V ? -500 : 20} w={w} h={h}
-        linhas={[{ t: "é ao lado de", tam: V ? 124 : 104, c: cor.verdeEscuro }, { t: "quem a gente", tam: V ? 140 : 122, c: cor.verdeEscuro }, { t: "ama", tam: V ? 230 : 210, c: cor.vermelho }]} />
+        fonte={fontes[idioma]} linhas={linhas(idioma, "lado", V)} />
       <Titulo f={f} ini={376} fim={468} x={V ? 0 : -450} y={V ? -510 : 20} w={w} h={h}
-        linhas={[{ t: "Obrigado por", tam: V ? 124 : 110, c: cor.verdeEscuro }, { t: "mais um ano", tam: V ? 150 : 130, c: cor.vermelho }, { t: "juntos", tam: V ? 190 : 170, c: cor.vermelho }]} />
+        fonte={fontes[idioma]} linhas={linhas(idioma, "obrigado", V)} />
     </AbsoluteFill>
   );
 };
 
 // ---------- 5. Logo e Feliz Natal ----------
-const CenaFinal: React.FC<P> = ({ f, w, h, V }) => {
+const CenaFinal: React.FC<P> = ({ f, w, h, V, idioma }) => {
   const { x: ax, chao } = posArte(V);
   const vaiLugar = vai(f, 536, 556, Easing.bezier(0.7, 0, 0.2, 1));
   const lx = mix(0, V ? 0 : -430, vaiLugar);
@@ -272,18 +280,18 @@ const CenaFinal: React.FC<P> = ({ f, w, h, V }) => {
         <Confete f={f} ini={480} x={ax} y={chao - 350} />
       </Tela>
       <Titulo f={f} ini={540} x={V ? 0 : -430} y={V ? -490 : -225} w={w} h={h} passo={1.8}
-        linhas={[{ t: "Feliz", tam: V ? 250 : 185, c: cor.verde }, { t: "Natal", tam: V ? 290 : 215, c: cor.verde }]} />
+        fonte={fontes[idioma]} linhas={linhas(idioma, "feliz", V)} />
       <Titulo f={f} ini={572} x={V ? 0 : -430} y={V ? -146 : 44} w={w} h={h}
-        linhas={[{ t: "e um ótimo 2027!", tam: V ? 92 : 72, c: cor.verde }]} />
+        fonte={fontes[idioma]} linhas={linhas(idioma, "ano", V)} />
     </AbsoluteFill>
   );
 };
 
-export const NatalVideo: React.FC = () => {
+export const NatalVideo: React.FC<{ idioma: Idioma }> = ({ idioma }) => {
   const f = useCurrentFrame() - ABERTURA;
   const { width: w, height: h } = useVideoConfig();
   const V = h > w;
-  const p = { f, w, h, V };
+  const p = { f, w, h, V, idioma };
   const a = posArvore(V);
   const ex = a.x + w / 2, ey = a.y - 372 * a.s + h / 2;
   const diag = Math.hypot(w, h);

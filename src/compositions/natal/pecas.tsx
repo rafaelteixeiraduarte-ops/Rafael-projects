@@ -75,15 +75,15 @@ export const Neve: React.FC<{ f: number; w: number; h: number; n?: number; c?: s
 /** Título: cada letra salta com um pequeno atraso. */
 export const Titulo: React.FC<{
   f: number; ini: number; fim?: number; x: number; y: number; w: number; h: number;
-  linhas: { t: string; tam: number; c: string }[]; passo?: number;
-}> = ({ f, ini, fim = 9999, x, y, w, h, linhas, passo = 1.1 }) => {
+  linhas: { t: string; tam: number; c: string }[]; passo?: number; fonte: string;
+}> = ({ f, ini, fim = 9999, x, y, w, h, linhas, passo = 1.1, fonte }) => {
   if (f < ini || f > fim + 12) return null;
   const sai = vai(f, fim, fim + 9, Easing.in(Easing.cubic));
   let n = 0;
   return (
     <div style={{
       position: "absolute", left: w / 2 + x, top: h / 2 + y, translate: "-50% -50%", textAlign: "center",
-      fontFamily: "Berkshire Swash", whiteSpace: "pre", transform: `translateY(${-sai * 90}px) scale(${1 - sai * 0.15})`,
+      fontFamily: fonte, whiteSpace: "pre", transform: `translateY(${-sai * 90}px) scale(${1 - sai * 0.15})`,
       opacity: 1 - sai,
     }}>
       {linhas.map((l, i) => (
