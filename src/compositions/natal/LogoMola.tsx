@@ -20,7 +20,7 @@ const LETRAS = [
 const CX = [560, 740, 965, 1220, 1404, 1494, 1625];
 
 /** Desenha a logo centrada em (0,0), com a largura pedida. */
-export const LogoMola: React.FC<{ f: number; ini: number; largura: number }> = ({ f, ini, largura }) => {
+export const LogoMola: React.FC<{ f: number; ini: number; largura: number; simbolo?: boolean; letrasSaem?: number }> = ({ f, ini, largura, simbolo = true, letrasSaem = 9999 }) => {
   const k = largura / 1764;
   const ps = [vai(f, ini, ini + 22), vai(f, ini + 16, ini + 38), vai(f, ini + 34, ini + 42)];
   // ao terminar de se formar, a mola quica e assenta na forma oficial
@@ -38,11 +38,12 @@ export const LogoMola: React.FC<{ f: number; ini: number; largura: number }> = (
         </mask>
         {LETRAS.map((p, i) => <clipPath key={i} id={`letra${i}`}><polygon points={p} /></clipPath>)}
       </defs>
-      <g transform={`translate(0 ${419 * (1 - quica)}) scale(1 ${quica})`}><g mask="url(#mola)">{img}</g></g>
+      {simbolo && <g transform={`translate(0 ${419 * (1 - quica)}) scale(1 ${quica})`}><g mask="url(#mola)">{img}</g></g>}
       {LETRAS.map((_, i) => {
         const s = mola(f, ini + 28 + i * 3, 10, 170);
-        return s > 0 && (
-          <g key={i} transform={`translate(${CX[i]} ${370 + (1 - s) * 160}) scale(${s}) translate(${-CX[i]} -370)`}>
+        const sai = vai(f, letrasSaem + i * 1.5, letrasSaem + 12 + i * 1.5);
+        return s > 0 && sai < 1 && (
+          <g key={i} opacity={1 - sai} transform={`translate(${CX[i]} ${370 + (1 - s) * 160 + sai * 120}) scale(${s}) translate(${-CX[i]} -370)`}>
             <g clipPath={`url(#letra${i})`}>{img}</g>
           </g>
         );

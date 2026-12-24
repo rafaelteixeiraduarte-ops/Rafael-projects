@@ -104,39 +104,29 @@ export const Titulo: React.FC<{
 };
 
 /** Arame de mola: traço redondo com contorno e filete de luz. */
-const Arame: React.FC<{ d: string; p: number; c: string; borda: string; luz?: string; l: number }> = ({ d, p, c, borda, luz, l }) => (
+export const Arame: React.FC<{ d: string; p: number; c: string; borda: string; luz?: string; l: number; lb?: number }> = ({ d, p, c, borda, luz, l, lb = 8 }) => (
   <>
-    <Traco d={d} p={p} c={borda} l={l + 8} />
+    <Traco d={d} p={p} c={borda} l={l + lb} />
     <Traco d={d} p={p} c={c} l={l} />
     {luz && <g transform={`translate(0 ${-l * 0.2})`}><Traco d={d} p={p} c={luz} l={l * 0.2} /></g>}
   </>
 );
-
-/** Mola em pé: base em y = 0, altura `alt` (muda para comprimir e esticar). */
-export const Mola: React.FC<{ alt: number; raio: number; voltas?: number }> = ({ alt, raio, voltas = 4 }) => {
-  const passo = alt / voltas;
-  const v = new Array(voltas).fill(0).map((_, i) => -i * passo);
-  return (
-    <g>
-      {v.map((y, i) => <Arame key={i} p={1} l={16} c="#8F9AA3" borda="#56616A" d={`M ${raio} ${y - passo * 0.5} C ${raio * 0.4} ${y - passo * 0.62} ${-raio * 0.4} ${y - passo * 0.88} ${-raio} ${y - passo}`} />)}
-      {v.map((y, i) => <Arame key={i} p={1} l={20} c="#D3DADF" borda="#56616A" luz="#fff" d={`M ${-raio} ${y} C ${-raio * 0.5} ${y + 12} ${raio * 0.5} ${y - passo * 0.3} ${raio} ${y - passo * 0.5}`} />)}
-    </g>
-  );
-};
 
 // ---------- Árvore feita de uma mola só ----------
 
 const NIVEIS = 6;
 const larg = (i: number) => 34 + i * 47;
 const yN = (i: number) => -300 + i * 104;
-const frente = (i: number) => {
+export const frente = (i: number) => {
   const a = larg(i), b = larg(i + 0.5), y = yN(i);
   return `M ${-a} ${y} C ${-a * 0.5} ${y + 58} ${b * 0.4} ${y + 74} ${b} ${y + 34}`;
 };
-const tras = (i: number) => {
+export const tras = (i: number) => {
   const a = larg(i + 0.5), b = larg(i + 1), y = yN(i) + 34;
   return `M ${a} ${y} C ${a * 0.4} ${y + 8} ${-b * 0.5} ${y + 30} ${-b} ${yN(i + 1)}`;
 };
+// primeira volta desenhada de baixo para cima
+const frente0Invertida = `M ${larg(0.5)} ${yN(0) + 34} C ${larg(0.5) * 0.4} ${yN(0) + 74} ${-larg(0) * 0.5} ${yN(0) + 58} ${-larg(0)} ${yN(0)}`;
 const ENFEITES = [[-30, 1, "ouro"], [62, 2, "verdeClaro"], [-92, 3, "verdeClaro"], [40, 3, "ouro"], [150, 4, "ouro"], [-40, 4, "ouroClaro"], [-190, 5, "ouro"], [70, 5, "verdeClaro"]] as const;
 
 // altura do arame no ponto x, para o enfeite ficar pendurado nele
@@ -146,17 +136,20 @@ const noArame = (x: number, n: number) => {
 };
 
 /** p: 0 a 1 = quanto da mola já se enrolou. */
-export const Arvore: React.FC<{ f: number; p: number; enfeites: number; arame: string; sombra: string; borda: string; luz: string; tronco: string; estrela: number }> = ({
-  f, p, enfeites, arame, sombra, borda, luz, tronco, estrela,
+export const Arvore: React.FC<{ f: number; p: number; enfeites: number; arame: string; sombra: string; borda: string; luz: string; tronco: string; estrela: number;
+  /** quanto de cada volta já apareceu (para a árvore nascer da logo) */
+  partes?: (k: number) => number;
+}> = ({
+  f, p, enfeites, arame, sombra, borda, luz, tronco, estrela, partes,
 }) => {
   const total = NIVEIS * 2 - 1;
-  const parte = (k: number) => Math.min(1, Math.max(0, p * total - k));
+  const parte = partes ?? ((k: number) => Math.min(1, Math.max(0, p * total - k)));
   const tr = mola(p * 60, 48);
   return (
     <g>
       <rect x={-34} y={290} width={68} height={120 * tr} rx={10} fill={tronco} />
       {new Array(NIVEIS - 1).fill(0).map((_, i) => <Arame key={i} d={tras(i)} p={parte(i * 2 + 1)} c={sombra} borda={borda} l={30} />)}
-      {new Array(NIVEIS).fill(0).map((_, i) => <Arame key={i} d={frente(i)} p={parte(i * 2)} c={arame} borda={borda} luz={luz} l={40} />)}
+      {new Array(NIVEIS).fill(0).map((_, i) => <Arame key={i} d={i === 0 && partes ? frente0Invertida : frente(i)} p={parte(i * 2)} c={arame} borda={borda} luz={luz} l={40} />)}
       {ENFEITES.map(([x, n, c], i) => {
         const s = mola(f, enfeites + i * 4, 8, 180);
         const giro = Math.sin(f / 9 + i) * 9;
@@ -202,11 +195,9 @@ const Chifres: React.FC = () => (
 );
 
 export const Banco: React.FC<{
-  pele: Pele; chapeu?: "noel" | "duende" | "rena"; chapeuP?: number; chapeuY?: number; molaAlt?: number; laco?: number; mexe?: number;
-}> = ({ pele, chapeu, chapeuP = 1, chapeuY = 0, molaAlt = 0, laco = 0, mexe = 0 }) => (
+  pele: Pele; chapeu?: "noel" | "duende" | "rena"; chapeuP?: number; chapeuY?: number; laco?: number; mexe?: number;
+}> = ({ pele, chapeu, chapeuP = 1, chapeuY = 0, laco = 0, mexe = 0 }) => (
   <g>
-    {molaAlt > 0 && [-84, 84].map((x) => <g key={x} transform={`translate(${x} -6)`}><Mola alt={molaAlt} raio={50} /></g>)}
-    <g transform={`translate(0 ${-molaAlt})`}>
     <rect x={-155} y={-20} width={310} height={20} rx={10} fill="#2A2422" />
     <path d="M -120 -60 L -132 -14 L 132 -14 L 120 -60 Z" fill="#3B3330" />
     <rect x={-46} y={-560} width={14} height={70} fill="#8C8580" />
@@ -228,7 +219,6 @@ export const Banco: React.FC<{
         )}
       </g>
     )}
-    </g>
   </g>
 );
 

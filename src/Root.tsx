@@ -37,7 +37,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TachisNatal"
         component={NatalVideo}
-        durationInFrames={720}
+        durationInFrames={840}
         fps={30}
         width={1080}
         height={1920}
@@ -45,7 +45,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TachisNatalHorizontal"
         component={NatalVideo}
-        durationInFrames={720}
+        durationInFrames={840}
         fps={30}
         width={1920}
         height={1080}

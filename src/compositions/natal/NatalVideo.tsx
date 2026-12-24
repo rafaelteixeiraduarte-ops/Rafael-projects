@@ -1,9 +1,12 @@
-import { AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, interpolateColors, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Arvore, Banco, Estrela, Laco, Luzes, Neve, Tela, Titulo, Traco, batida, clamp, cor, mix, mola, peles, pontosEstrela, vai } from "./pecas";
 import { LogoMola } from "./LogoMola";
+import { CENTRO, MolaViraArvore } from "./MolaViraArvore";
 
-// Vídeo de Natal da Tachi-S: 24 s, 120 bpm (1 compasso = 60 quadros).
-//   0-120  uma mola vira árvore        120-240  o banco cai sobre molas e ganha gorro
+// Vídeo de Natal da Tachi-S: 28 s, 120 bpm (1 compasso = 60 quadros).
+// Os quadros abaixo contam a partir da entrada da melodia (ABERTURA = 120).
+// -120-0  a logo aparece e a mola dela se solta
+//   0-120  a mola vira árvore        120-240  o banco cai e ganha gorro
 // 240-360  a família de bancos         360-480  todos entram no presente
 // 480-720  o presente estoura, a mola vira a logo
 
@@ -13,48 +16,60 @@ if (typeof document !== "undefined") {
     .then((ft) => { (document.fonts as unknown as { add: (x: FontFace) => void }).add(ft); continueRender(espera); });
 }
 
+const ABERTURA = 120;
+
 type P = { f: number; w: number; h: number; V: boolean };
 
 const posArvore = (V: boolean) => (V ? { x: 0, y: 270, s: 1.35 } : { x: 440, y: 45, s: 1.08 });
 
-// ---------- 1. Mola vira árvore ----------
+// ---------- 1. A mola da logo vira árvore ----------
+// Aqui os quadros começam em -120 (4 s de abertura antes da melodia entrar).
 const CenaArvore: React.FC<P> = ({ f, w, h, V }) => {
   const a = posArvore(V);
-  const topoY = a.y - 300 * a.s;
-  const xi = a.x - 34 * a.s;
-  // espiral (como os laços da logo) que corre por uma curva até o topo da árvore
-  const [p0, p1, p2, p3] = [[-w / 2 - 260, h / 2 - 300], [-w * 0.1, h * 0.5], [w * 0.85, h * 0.12], [xi, topoY]];
-  const entrada = "M " + new Array(241).fill(0).map((_, i) => {
-    const t = i / 240, u = 1 - t;
-    const c = (k: number) => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k];
-    const raio = 150 * Math.min(1, u * 2.2), ang = t * Math.PI * 14;
-    return `${c(0) + Math.cos(ang) * raio * 0.75} ${c(1) + Math.sin(ang) * raio}`;
-  }).join(" L ");
-  // a mola entra correndo e a ponta de trás acompanha até sumir na árvore
-  const ponta = interpolate(f, [-12, 18], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) });
-  const cauda = interpolate(f, [14, 44], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
+  const largLogo = V ? 920 : 1200;
+  const k = largLogo / 1764;
+  const sx = (CENTRO.x - 882) * k;
+  const suave = Easing.inOut(Easing.cubic);
+  const anda = vai(f, -38, -14, suave); // o símbolo vai para o lugar da árvore e cresce
+  const m = vai(f, -12, 26, Easing.inOut(Easing.sin)); // a mola se abre
+  const fundo = vai(f, -32, -10, Easing.inOut(Easing.quad));
+  const resto = interpolate(f, [24, 54], [0, 6], clamp);
+  const partes = (i: number) => (i === 0 ? Math.min(1, resto) : i <= 4 ? 1 : Math.min(1, Math.max(0, resto - (i - 5))));
+  const ex = mix(sx, a.x, anda), ey = mix(0, a.y, anda);
   // a árvore é uma mola: estica e comprime quando a estrela chega
-  const pulo = 1 + (f > 55 ? Math.exp(-(f - 55) / 14) * Math.sin((f - 55) / 2.6) * -0.13 : 0) + batida(f) * 0.02 * vai(f, 80, 90);
+  const pulo = 1 + (f > 55 ? Math.exp(-(f - 55) / 14) * Math.sin((f - 55) / 2.6) * -0.13 : 0) + batida(f + 120) * 0.02 * vai(f, 80, 90);
   return (
-    <AbsoluteFill style={{ background: cor.vermelho }}>
+    <AbsoluteFill style={{ background: cor.creme }}>
+      {f < -8 && (
+        <Tela w={w} h={h}>
+          <circle r={(V ? 640 : 800) * mola(f, -130, 18)} fill="#FFF9EE" />
+          <Neve f={f + 120} w={w} h={h} c="#E9D9BC" o={0.8} />
+          <LogoMola f={f} ini={-122} largura={largLogo} simbolo={f < -40} letrasSaem={-44} />
+        </Tela>
+      )}
+      {fundo > 0 && (
+        <AbsoluteFill style={{ background: cor.vermelho, clipPath: fundo < 1 ? `circle(${fundo * Math.hypot(w, h)}px at ${ex + w / 2}px ${ey + h / 2}px)` : undefined }}>
+          <Tela w={w} h={h}>
+            {[5, 4, 3, 2, 1].map((i) => (
+              <circle key={i} cx={a.x} cy={a.y} r={i * 210 + batida(f + 120) * 14 * vai(f, 40, 60)} fill={i % 2 ? "#AB272C" : cor.vermelho} />
+            ))}
+            <Neve f={f + 120} w={w} h={h} o={0.7} />
+          </Tela>
+        </AbsoluteFill>
+      )}
       <Tela w={w} h={h}>
-        {[5, 4, 3, 2, 1].map((i) => (
-          <circle key={i} cx={a.x} cy={a.y} r={i * 210 * (0.75 + 0.25 * mola(f, i * 2 - 8)) + batida(f) * 14}
-            fill={i % 2 ? "#AB272C" : cor.vermelho} />
-        ))}
-        <Neve f={f} w={w} h={h} o={0.7} />
-        {cauda < 1 && (
-          [[cor.vinho, 48, 0], [cor.creme, 40, 0], ["#fff", 8, -8]].map(([c, l, dy], i) => (
-            <path key={i} d={entrada} transform={`translate(0 ${dy})`} pathLength={1} fill="none" stroke={String(c)} strokeWidth={Number(l) * a.s} strokeLinecap="round" strokeLinejoin="round"
-              strokeDasharray={`${Math.max(0.0001, ponta - cauda)} 3`} strokeDashoffset={-cauda} />
-          ))
+        {f >= -40 && f < 26 && (
+          <MolaViraArvore m={m} x={ex} y={ey} escala={mix(k, V ? 1.75 : 1.5, anda)} arvore={a}
+            c={interpolateColors(f, [-31, -24], [cor.vermelho, cor.creme])} fundo={f < -27 ? cor.creme : cor.vermelho} />
         )}
-        <g transform={`translate(${a.x} ${a.y + 410 * a.s}) scale(${a.s * (2 - pulo)} ${a.s * pulo}) translate(0 -410)`}>
-          <ellipse cy={412} rx={250 * vai(f, 40, 60)} ry={20} fill={cor.vinho} opacity={0.6} />
-          <Arvore f={f} p={interpolate(f, [15, 54], [0, 1], clamp)} enfeites={60} arame={cor.creme} sombra="#CDA98A" borda={cor.vinho} luz="#fff" tronco={cor.vinho} estrela={mola(f, 55, 8, 160)} />
-        </g>
+        {f >= 26 && (
+          <g transform={`translate(${a.x} ${a.y + 410 * a.s}) scale(${a.s * (2 - pulo)} ${a.s * pulo}) translate(0 -410)`}>
+            <ellipse cy={412} rx={250 * vai(f, 40, 60)} ry={20} fill={cor.vinho} opacity={0.6} />
+            <Arvore f={f} p={interpolate(f, [36, 60], [0.4, 1], clamp)} partes={partes} enfeites={60} arame={cor.creme} sombra="#CDA98A" borda={cor.vinho} luz="#fff" tronco={cor.vinho} estrela={mola(f, 55, 8, 160)} />
+          </g>
+        )}
       </Tela>
-      <Titulo f={f} ini={4} fim={104} x={V ? 0 : -430} y={V ? -600 : 0} w={w} h={h}
+      <Titulo f={f} ini={18} fim={104} x={V ? 0 : -430} y={V ? -600 : 0} w={w} h={h}
         linhas={[{ t: "Chegou", tam: V ? 190 : 170, c: cor.creme }, { t: "o Natal!", tam: V ? 220 : 200, c: cor.ouro }]} />
     </AbsoluteFill>
   );
@@ -88,8 +103,8 @@ const posArte = (V: boolean) => (V ? { x: 0, chao: 570 } : { x: 445, chao: 400 }
 
 const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
   const { x: ax, chao } = posArte(V);
-  const sGrande = V ? 1.05 : 0.9;
-  const sMedio = V ? 0.72 : 0.62;
+  const sGrande = V ? 1.18 : 1;
+  const sMedio = V ? 0.76 : 0.67;
   const passo = V ? 322 : 282;
   const diag = Math.hypot(w, h);
 
@@ -100,7 +115,7 @@ const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
 
   // banco cai e amassa
   const quedaP = interpolate(f, [122, 136], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
-  const amassa = f >= 136 ? Math.exp(-(f - 136) / 6) * Math.cos((f - 136) / 2.6) * 0.07 : -0.05;
+  const amassa = f >= 136 ? Math.exp(-(f - 136) / 6) * Math.cos((f - 136) / 2.6) * 0.14 : -0.05;
   const gorroP = interpolate(f, [146, 160], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
   const gorroMexe = f >= 160 ? Math.exp(-(f - 160) / 12) * Math.sin((f - 160) / 3) * 34 + Math.sin(f / 10) * 5 : -20;
 
@@ -117,15 +132,11 @@ const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
   const entra = [0, 1, 2].map((i) => interpolate(f, [362 + i * 5, 386 + i * 5], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) }));
   const inclina = Math.sin(vai(f, 300, 330) * Math.PI * 0.5) * 6 * (1 - entra[0]);
 
-  // altura das molas: comprime na queda, depois balança na batida (um banco por vez)
-  const queda = f >= 136 ? -Math.exp(-(f - 136) / 13) * Math.cos((f - 136) / 3.4) * 72 : 0;
-  const molaDe = (i: number) =>
-    (110 + (i === 1 ? queda : 0) + Math.sin(((f - i * 8) * Math.PI) / 15) * 22 * vai(f, 176, 190)) * Math.max(0, 1 - entra[i] * 3);
   const banco = (ordem: number, x: number, esc: number, nasce: number, el: React.ReactNode, giro: number, sy = 0) => {
     const e = entra[ordem];
     if (e >= 1) return null;
     return (
-      <g transform={`translate(${ax + mix(x, (ordem - 1) * 40, e)} ${chao - Math.sin(e * Math.PI) * (V ? 620 : 420) - e * 40}) rotate(${giro + e * (ordem - 1) * 30}) scale(${esc * nasce * mix(1, 0.5, e) * (1 + sy)} ${esc * nasce * mix(1, 0.5, e) * (1 - sy)})`}>
+      <g transform={`translate(${ax + mix(x, (ordem - 1) * 40, e)} ${chao - Math.sin(e * Math.PI) * (V ? 620 : 420) - e * 40}) rotate(${giro + e * (ordem - 1) * 30}) scale(${esc * nasce * mix(1, 0.5, e) * (1 + sy)} ${esc * nasce * mix(1, 0.5, e) * (1 - sy) * (1 - batida(f) * 0.025 * vai(f, 176, 190))})`}>
         {el}
       </g>
     );
@@ -161,12 +172,12 @@ const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
           </g>
         )}
 
-        {f > 252 && banco(0, -passo, sMedio, nE, <Banco pele={peles.verde} molaAlt={molaDe(0)} chapeu="rena" chapeuP={mola(f, 268, 8)} />, inclina)}
-        {f > 262 && banco(2, passo * 0.94, sMedio * 0.76, nD, <Banco pele={peles.vermelho} molaAlt={molaDe(2)} chapeu="duende" mexe={Math.sin(f / 7) * 8} />, -inclina)}
+        {f > 252 && banco(0, -passo, sMedio, nE, <Banco pele={peles.verde} chapeu="rena" chapeuP={mola(f, 268, 8)} />, inclina)}
+        {f > 262 && banco(2, passo * 0.94, sMedio * 0.76, nD, <Banco pele={peles.vermelho} chapeu="duende" mexe={Math.sin(f / 7) * 8} />, -inclina)}
         {f < 396 && banco(1, 0, s0, 1, (
           <g transform={`translate(0 ${-(1 - quedaP) * (V ? 1700 : 1300)})`}>
             <Banco pele={peles.creme} chapeu="noel" chapeuP={f >= 146 ? 1 : 0} chapeuY={-(1 - gorroP) * 900}
-              molaAlt={molaDe(1)} laco={mola(f, 185, 9)} mexe={gorroMexe} />
+              laco={mola(f, 185, 9)} mexe={gorroMexe} />
           </g>
         ), 0, amassa)}
 
@@ -217,7 +228,7 @@ const CenaFinal: React.FC<P> = ({ f, w, h, V }) => {
   const cy = V ? 690 : 400;
   const e = V ? 0.6 : 0.56;
   const cx = V ? 0 : ax + 15;
-  const molaDe = (i: number) => 90 + Math.sin(((f - i * 8) * Math.PI) / 15) * 20 * (1 - vai(f, 660, 700));
+  const pulsa = `1 ${1 - batida(f) * 0.03 * (1 - vai(f, 660, 690))}`;
   const topo = V ? cy - 45 : cy - 30;
   return (
     <AbsoluteFill style={{ background: cor.creme }}>
@@ -235,9 +246,9 @@ const CenaFinal: React.FC<P> = ({ f, w, h, V }) => {
             <g transform={`translate(${cx + (V ? 326 : 268)} ${cy - 20}) scale(${(V ? 0.62 : 0.68) * mola(f, 572, 11)}) translate(0 -410)`}>
               <Arvore f={f} p={vai(f, 574, 606, Easing.linear)} enfeites={600} arame="#B9282E" sombra={cor.vinho} borda="#4E0B10" luz="#E0676B" tronco={cor.marrom} estrela={mola(f, 604, 8, 160)} />
             </g>
-            <g transform={`translate(${cx - (V ? 370 : 330)} ${cy + 10}) scale(${e * mola(f, 576, 10)})`}><Banco pele={peles.verde} chapeu="rena" molaAlt={molaDe(0)} /></g>
-            <g transform={`translate(${cx - (V ? 130 : 108)} ${cy + 26}) scale(${e * mola(f, 582, 10)})`}><Banco pele={peles.creme} chapeu="noel" molaAlt={molaDe(1)} laco={1} mexe={Math.sin(f / 10) * 6} /></g>
-            <g transform={`translate(${cx + (V ? 84 : 92)} ${cy + 36}) scale(${e * 0.74 * mola(f, 588, 10)})`}><Banco pele={peles.vermelho} chapeu="duende" molaAlt={molaDe(2)} mexe={Math.sin(f / 8) * 6} /></g>
+            <g transform={`translate(${cx - (V ? 370 : 330)} ${cy + 10}) scale(${e * mola(f, 576, 10)}) scale(${pulsa})`}><Banco pele={peles.verde} chapeu="rena" /></g>
+            <g transform={`translate(${cx - (V ? 130 : 108)} ${cy + 26}) scale(${e * mola(f, 582, 10)}) scale(${pulsa})`}><Banco pele={peles.creme} chapeu="noel" laco={1} mexe={Math.sin(f / 10) * 6} /></g>
+            <g transform={`translate(${cx + (V ? 84 : 92)} ${cy + 36}) scale(${e * 0.74 * mola(f, 588, 10)}) scale(${pulsa})`}><Banco pele={peles.vermelho} chapeu="duende" mexe={Math.sin(f / 8) * 6} /></g>
           </g>
         )}
         <g transform={`translate(${lx} ${ly})`}><LogoMola f={f} ini={488} largura={lw} /></g>
@@ -258,7 +269,7 @@ const CenaFinal: React.FC<P> = ({ f, w, h, V }) => {
 };
 
 export const NatalVideo: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame() - ABERTURA;
   const { width: w, height: h } = useVideoConfig();
   const V = h > w;
   const p = { f, w, h, V };

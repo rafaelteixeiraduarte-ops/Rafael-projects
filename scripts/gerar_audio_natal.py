@@ -104,14 +104,13 @@ for k, n in enumerate((79, 83, 86, 91)):
 
 q = lambda f: f/30
 e = np.zeros(N)
-colocar(e, whoosh(.9), 0, .5)
 for i in range(7):
     colocar(e, pop(700 + 70*i), q(60 + i*4), .4)
 colocar(e, brilho(), q(56), 1)
 colocar(e, whoosh(.6), q(104), .8)
 colocar(e, impacto(), q(136), .5)       # banco cai
 colocar(e, pop(520), q(160), .7)        # gorro
-for t0, g in ((55, .5), (137, .8), (184, .4), (528, .7)):   # molas: "bóóing"
+for t0, g in ((55, .5), (528, .7)):   # molas: "bóóing"
     colocar(e, boing(), q(t0), g)
 colocar(e, pop(1100), q(186), .6)
 colocar(e, whoosh(.7), q(236), .8)      # câmera abre
@@ -135,7 +134,27 @@ for i in range(4):
     colocar(e, pop(560 + 110*i), q(576 + i*6), .4)
 colocar(e, brilho(), q(660), 1.2)
 
-x = m/np.max(np.abs(m)) + .5*e
+# ---------- Abertura (4 s): caixinha de música enquanto a logo aparece ----------
+AB = 4.0
+im, ie = np.zeros(int(SR*AB) + N), np.zeros(int(SR*AB) + N)
+for k, n in enumerate((67, 74, 71, 79, 74, 71, 79, 83, 66, 74, 72, 78, 74, 78, 81, 86)):
+    colocar(im, sino(n + 12), k*BAT/2, .17 + .006*k)
+for t0, ns in ((0, (43, 59, 62, 67)), (2, (50, 60, 62, 66))):
+    for n in ns:
+        colocar(im, sino(n, 1.9), t0, .10)
+for k in range(8):
+    colocar(im, guizo(), k*BAT, .08 + .03*k)
+colocar(ie, whoosh(1.1), .05, .3)
+for i in range(7):
+    colocar(ie, pop(600 + 60*i), .95 + i*.1, .22)
+colocar(ie, brilho(), 1.5, 1)
+colocar(ie, whoosh(.8), 2.75, .5)          # fundo vermelho abre
+colocar(ie, whoosh(1.2), 3.8, .45)         # mola se abre em árvore
+k0 = int(SR*AB)
+pico = np.max(np.abs(m))
+im[k0:] += m; ie[k0:] += e
+m, e, N, DUR = im, ie, len(im), DUR + AB
+x = m/pico + .5*e
 t = np.arange(N)/SR
 # eco curto alternando os lados, para abrir o som
 def eco(s, at):
