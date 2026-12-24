@@ -194,10 +194,70 @@ const Chifres: React.FC = () => (
   </g>
 );
 
-export const Banco: React.FC<{
-  pele: Pele; chapeu?: "noel" | "duende" | "rena"; chapeuP?: number; chapeuY?: number; laco?: number; mexe?: number;
-}> = ({ pele, chapeu, chapeuP = 1, chapeuY = 0, laco = 0, mexe = 0 }) => (
+const aco = { base: "#B3BEC6", claro: "#EEF3F5", medio: "#8996A0", escuro: "#46525B" };
+const Tubo: React.FC<{ d: string; l: number }> = ({ d, l }) => (
+  <Arame d={d} p={1} l={l} lb={7} c={aco.base} borda={aco.escuro} luz={aco.claro} />
+);
+/** Arame ondulado (suspensão do encosto e do assento). */
+const Ondulado: React.FC<{ x1: number; y1: number; x2: number; y2: number; n: number; a: number }> = ({ x1, y1, x2, y2, n, a }) => {
+  const t = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / t, uy = (y2 - y1) / t;
+  const d = new Array(n * 12 + 1).fill(0).map((_, i) => {
+    const q = i / (n * 12), o = Math.sin(q * n * Math.PI * 2) * a;
+    return `${x1 + ux * q * t - uy * o} ${y1 + uy * q * t + ux * o}`;
+  });
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={`M ${d.join(" L ")}`} stroke={aco.escuro} strokeWidth={11} />
+      <path d={`M ${d.join(" L ")}`} stroke="#D5DDE2" strokeWidth={6} />
+    </g>
+  );
+};
+
+/** Só a estrutura metálica do banco, nas mesmas medidas do banco pronto. */
+const Estrutura: React.FC = () => (
   <g>
+    {/* trilhos e pés */}
+    <rect x={-155} y={-20} width={310} height={20} rx={6} fill={aco.medio} stroke={aco.escuro} strokeWidth={4} />
+    {[-1, 1].map((l) => <path key={l} d={`M ${l * 92} -58 L ${l * 142} -58 L ${l * 146} -18 L ${l * 104} -18 Z`} fill={aco.base} stroke={aco.escuro} strokeWidth={4} strokeLinejoin="round" />)}
+    {/* apoio de cabeça */}
+    <Tubo l={13} d="M -39 -478 L -39 -550 M 39 -478 L 39 -550" />
+    <Tubo l={9} d="M -80 -592 L 80 -592" />
+    <Tubo l={16} d="M -44 -548 C -76 -548 -82 -562 -82 -590 C -82 -628 -72 -642 -40 -642 L 40 -642 C 72 -642 82 -628 82 -590 C 82 -562 76 -548 44 -548 Z" />
+    {/* suspensão do encosto */}
+    {[-392, -335, -278, -221].map((y, i) => {
+      const x = [146, 152, 152, 148][i];
+      return <Ondulado key={y} x1={-x} y1={y} x2={x} y2={y} n={7} a={13} />;
+    })}
+    <Tubo l={9} d="M -52 -440 L -52 -170 M 52 -440 L 52 -170" />
+    {/* quadro do encosto */}
+    <Tubo l={24} d="M -140 -166 L 140 -166" />
+    <Tubo l={30} d="M -146 -130 C -184 -290 -174 -444 -118 -486 C -60 -506 60 -506 118 -486 C 174 -444 184 -290 146 -130" />
+    <path d="M -128 -462 C -60 -482 60 -482 128 -462 L 138 -424 C 60 -440 -60 -440 -138 -424 Z" fill={aco.base} stroke={aco.escuro} strokeWidth={4} strokeLinejoin="round" />
+    {[-84, -28, 28, 84].map((x) => <ellipse key={x} cx={x} cy={-456 + Math.abs(x) * 0.06} rx={15} ry={8} fill={aco.escuro} />)}
+    {/* quadro do assento */}
+    {[-120, -60, 0, 60, 120].map((x) => <Ondulado key={x} x1={x * 0.92} y1={-150} x2={x} y2={-104} n={2} a={9} />)}
+    <path d="M -176 -112 L 176 -112 C 200 -112 206 -98 202 -82 C 198 -60 184 -50 160 -50 L -160 -50 C -184 -50 -198 -60 -202 -82 C -206 -98 -200 -112 -176 -112 Z" fill={aco.base} stroke={aco.escuro} strokeWidth={5} />
+    <path d="M -172 -101 L 172 -101" stroke={aco.claro} strokeWidth={6} strokeLinecap="round" />
+    {[-120, -60, 0, 60, 120].map((x) => <rect key={x} x={x - 20} y={-86} width={40} height={20} rx={10} fill={aco.escuro} />)}
+    {/* articulações */}
+    {[-1, 1].map((l) => (
+      <g key={l} transform={`translate(${l * 158} -138)`}>
+        <circle r={36} fill={aco.medio} stroke={aco.escuro} strokeWidth={5} />
+        <circle r={22} fill={aco.base} stroke={aco.escuro} strokeWidth={4} />
+        <circle r={8} fill={aco.escuro} />
+        {[0, 90, 180, 270].map((g) => <circle key={g} cx={29} r={3.5} fill={aco.escuro} transform={`rotate(${g + 45})`} />)}
+      </g>
+    ))}
+  </g>
+);
+
+export const Banco: React.FC<{
+  /** só a estrutura metálica, sem espuma nem capa */
+  estrutura?: boolean;
+  pele: Pele; chapeu?: "noel" | "duende" | "rena"; chapeuP?: number; chapeuY?: number; laco?: number; mexe?: number;
+}> = ({ estrutura, pele, chapeu, chapeuP = 1, chapeuY = 0, laco = 0, mexe = 0 }) => (
+  <g>
+    {estrutura ? <Estrutura /> : (<>
     <rect x={-155} y={-20} width={310} height={20} rx={10} fill="#2A2422" />
     <path d="M -120 -60 L -132 -14 L 132 -14 L 120 -60 Z" fill="#3B3330" />
     <rect x={-46} y={-560} width={14} height={70} fill="#8C8580" />
@@ -210,10 +270,11 @@ export const Banco: React.FC<{
     <path d="M -150 -178 L 150 -178 C 196 -178 212 -140 204 -104 C 198 -66 176 -48 140 -48 L -140 -48 C -176 -48 -198 -66 -204 -104 C -212 -140 -196 -178 -150 -178 Z" fill={pele.base} />
     <path d="M -96 -178 L 96 -178 C 112 -140 112 -90 100 -48 L -100 -48 C -112 -90 -112 -140 -96 -178 Z" fill={pele.claro} />
     <path d="M -150 -178 L 150 -178" stroke={pele.escuro} strokeWidth={8} strokeLinecap="round" />
+    </>)}
     {laco > 0 && <g transform={`translate(-14 -318) rotate(${-14 + mexe * 0.3}) scale(${laco * 0.62})`}><Laco c={cor.vermelho} s={cor.vinho} /></g>}
     {chapeu === "rena" && <circle cy={-590} r={26 * chapeuP} fill="#D93A3F" />}
     {chapeu && chapeuP > 0 && (
-      <g transform={`translate(0 ${-636 + chapeuY}) scale(${chapeu === "rena" ? chapeuP : 1})`}>
+      <g transform={`translate(0 ${(estrutura ? -650 : -636) + chapeuY}) scale(${chapeu === "rena" ? chapeuP : 1})`}>
         {chapeu === "rena" ? <Chifres /> : (
           <GorroNoel c={chapeu === "noel" ? cor.vermelho : cor.verdeClaro} sombra={chapeu === "noel" ? cor.vinho : cor.verde} mexe={mexe} />
         )}

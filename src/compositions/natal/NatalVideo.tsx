@@ -132,9 +132,10 @@ const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
   const entra = [0, 1, 2].map((i) => interpolate(f, [362 + i * 5, 386 + i * 5], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) }));
   const inclina = Math.sin(vai(f, 300, 330) * Math.PI * 0.5) * 6 * (1 - entra[0]);
 
+  let camada: "frente" | "dentro" = "frente";
   const banco = (ordem: number, x: number, esc: number, nasce: number, el: React.ReactNode, giro: number, sy = 0) => {
     const e = entra[ordem];
-    if (e >= 1) return null;
+    if (e >= 1 || (e < 0.5 ? "frente" : "dentro") !== camada) return null;
     return (
       <g transform={`translate(${ax + mix(x, (ordem - 1) * 40, e)} ${chao - Math.sin(e * Math.PI) * (V ? 620 : 420) - e * 40}) rotate(${giro + e * (ordem - 1) * 30}) scale(${esc * nasce * mix(1, 0.5, e) * (1 + sy)} ${esc * nasce * mix(1, 0.5, e) * (1 - sy) * (1 - batida(f) * 0.025 * vai(f, 176, 190))})`}>
         {el}
@@ -142,6 +143,22 @@ const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
     );
   };
   const nE = mola(f, 254, 10), nD = mola(f, 264, 10);
+  // na subida do pulo os bancos passam na frente da caixa; na descida, caem dentro dela
+  const bancos = (onde: "frente" | "dentro") => {
+    camada = onde;
+    return (
+      <>
+        {f > 252 && banco(0, -passo, sMedio, nE, <Banco estrutura pele={peles.verde} chapeu="rena" chapeuP={mola(f, 268, 8)} />, inclina)}
+        {f > 262 && banco(2, passo * 0.94, sMedio * 0.76, nD, <Banco pele={peles.verde} chapeu="noel" mexe={Math.sin(f / 7) * 8} />, -inclina)}
+        {f < 396 && banco(1, 0, s0, 1, (
+          <g transform={`translate(0 ${-(1 - quedaP) * (V ? 1700 : 1300)})`}>
+            <Banco pele={peles.creme} chapeu="noel" chapeuP={f >= 146 ? 1 : 0} chapeuY={-(1 - gorroP) * 900}
+              laco={mola(f, 185, 9)} mexe={gorroMexe} />
+          </g>
+        ), 0, amassa)}
+      </>
+    );
+  };
 
   return (
     <AbsoluteFill style={{ background: cor.verde }}>
@@ -172,14 +189,7 @@ const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
           </g>
         )}
 
-        {f > 252 && banco(0, -passo, sMedio, nE, <Banco pele={peles.verde} chapeu="rena" chapeuP={mola(f, 268, 8)} />, inclina)}
-        {f > 262 && banco(2, passo * 0.94, sMedio * 0.76, nD, <Banco pele={peles.vermelho} chapeu="duende" mexe={Math.sin(f / 7) * 8} />, -inclina)}
-        {f < 396 && banco(1, 0, s0, 1, (
-          <g transform={`translate(0 ${-(1 - quedaP) * (V ? 1700 : 1300)})`}>
-            <Banco pele={peles.creme} chapeu="noel" chapeuP={f >= 146 ? 1 : 0} chapeuY={-(1 - gorroP) * 900}
-              laco={mola(f, 185, 9)} mexe={gorroMexe} />
-          </g>
-        ), 0, amassa)}
+        {bancos("dentro")}
 
         {/* coração */}
         {f > 310 && f < 372 && (
@@ -206,6 +216,7 @@ const CenaBancos: React.FC<P> = ({ f, w, h, V }) => {
             )}
           </g>
         )}
+        {bancos("frente")}
       </Tela>
       <Titulo f={f} ini={140} fim={232} x={V ? 0 : -450} y={V ? -640 : 0} w={w} h={h}
         linhas={[{ t: "O melhor lugar", tam: V ? 122 : 116, c: cor.creme }, { t: "do Natal", tam: V ? 190 : 170, c: cor.ouro }]} />
@@ -246,9 +257,9 @@ const CenaFinal: React.FC<P> = ({ f, w, h, V }) => {
             <g transform={`translate(${cx + (V ? 326 : 268)} ${cy - 20}) scale(${(V ? 0.62 : 0.68) * mola(f, 572, 11)}) translate(0 -410)`}>
               <Arvore f={f} p={vai(f, 574, 606, Easing.linear)} enfeites={600} arame="#B9282E" sombra={cor.vinho} borda="#4E0B10" luz="#E0676B" tronco={cor.marrom} estrela={mola(f, 604, 8, 160)} />
             </g>
-            <g transform={`translate(${cx - (V ? 370 : 330)} ${cy + 10}) scale(${e * mola(f, 576, 10)}) scale(${pulsa})`}><Banco pele={peles.verde} chapeu="rena" /></g>
+            <g transform={`translate(${cx - (V ? 370 : 330)} ${cy + 10}) scale(${e * mola(f, 576, 10)}) scale(${pulsa})`}><Banco estrutura pele={peles.verde} chapeu="rena" /></g>
             <g transform={`translate(${cx - (V ? 130 : 108)} ${cy + 26}) scale(${e * mola(f, 582, 10)}) scale(${pulsa})`}><Banco pele={peles.creme} chapeu="noel" laco={1} mexe={Math.sin(f / 10) * 6} /></g>
-            <g transform={`translate(${cx + (V ? 84 : 92)} ${cy + 36}) scale(${e * 0.74 * mola(f, 588, 10)}) scale(${pulsa})`}><Banco pele={peles.vermelho} chapeu="duende" mexe={Math.sin(f / 8) * 6} /></g>
+            <g transform={`translate(${cx + (V ? 84 : 92)} ${cy + 36}) scale(${e * 0.74 * mola(f, 588, 10)}) scale(${pulsa})`}><Banco pele={peles.verde} chapeu="noel" mexe={Math.sin(f / 8) * 6} /></g>
           </g>
         )}
         <g transform={`translate(${lx} ${ly})`}><LogoMola f={f} ini={488} largura={lw} /></g>
