@@ -42,20 +42,23 @@ export const Cabeca: React.FC<{
   giro?: number;
   olharY?: number;
   suor?: boolean;
-  penteado?: "topete" | "coque";
+  penteado?: "topete" | "coque" | "curto";
+  tomPele?: "claro" | "moreno";
+  raiva?: number; // 0 a 1: rosto vermelho e sobrancelha brava
   fechado?: boolean; // olhos fechados, sorrindo
-}> = ({ f, humor: h, noite, giro = 0, olharY = 0, suor, penteado = "topete", fechado }) => {
+}> = ({ f, humor: h, noite, giro = 0, olharY = 0, suor, penteado = "topete", tomPele = "claro", raiva = 0, fechado }) => {
   const c = (x: string) => mistura(noite * 0.3, x, NOITE);
-  const pele = c("#f2c6a5");
-  const cabelo = c(penteado === "coque" ? "#6b3d29" : "#17151c");
+  const moreno = tomPele === "moreno";
+  const pele = c(mistura(raiva, moreno ? "#b9794f" : "#f2c6a5", "#e8745a"));
+  const cabelo = c(penteado === "coque" ? "#6b3d29" : penteado === "curto" ? "#2f1d18" : "#17151c");
   const traco = c("#2a1814");
   const pisca = (f + 40) % 97 < 5 ? 0.12 : 1;
   const olho = (3 + 2.6 * h) * pisca;
-  const sob = 4.5 * (1 - h); // sobrancelhas: ponta de dentro sobe na preocupação
+  const sob = 4.5 * (1 - h) - 10.5 * raiva; // sobrancelhas: ponta de dentro sobe na preocupação
   const gota = (f % 50) / 50;
   return (
     <g transform={`rotate(${giro})`}>
-      <path transform={`rotate(${-giro})`} d="M -10 0 L -10 46 L 14 46 L 14 0 Z" fill={c("#dba784")} />
+      <path transform={`rotate(${-giro})`} d="M -10 0 L -10 46 L 14 46 L 14 0 Z" fill={c(moreno ? "#9c6240" : "#dba784")} />
       <path
         d="M -14 -12 C -10 -30 26 -32 33 -12 C 35 -5 35 -1 36 3 C 43 8 42 14 35 14 C 34 28 24 36 12 35 C -6 34 -18 18 -14 -12 Z"
         fill={pele}
@@ -69,6 +72,11 @@ export const Cabeca: React.FC<{
           />
           <path d="M -24 -22 Q -6 -38 18 -34 M -26 -8 Q -16 -24 -2 -28" stroke={c("#96603f")} strokeWidth={2.4} strokeLinecap="round" fill="none" />
         </>
+      ) : penteado === "curto" ? (
+        <path
+          d="M -20 22 C -33 10 -37 -26 -14 -38 C 8 -48 37 -37 34 -14 C 26 -21 14 -21 4 -18 L 0 -8 L -3 2 L -10 -1 C -19 -2 -22 8 -20 22 Z"
+          fill={cabelo}
+        />
       ) : (
         <>
       {/* cabelo preto, curto e liso, meio arrepiado, com topete curto */}
@@ -89,7 +97,7 @@ export const Cabeca: React.FC<{
         </>
       )}
       <ellipse cx={-13} cy={7} rx={7} ry={8.5} fill={pele} />
-      <path d="M -15 4 Q -9 6 -13 11" stroke={c("#bd8262")} strokeWidth={2} fill="none" strokeLinecap="round" />
+      <path d="M -15 4 Q -9 6 -13 11" stroke={c(moreno ? "#85502f" : "#bd8262")} strokeWidth={2} fill="none" strokeLinecap="round" />
       <circle cx={7} cy={15} r={6} fill="#e0704f" opacity={0.15 + 0.4 * h} />
       {/* olhos */}
       {[12, 27].map((x) => fechado ? (
