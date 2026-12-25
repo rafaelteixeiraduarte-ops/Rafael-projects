@@ -75,8 +75,8 @@ export const Neve: React.FC<{ f: number; w: number; h: number; n?: number; c?: s
 /** Título: cada letra salta com um pequeno atraso. */
 export const Titulo: React.FC<{
   f: number; ini: number; fim?: number; x: number; y: number; w: number; h: number;
-  linhas: { t: string; tam: number; c: string }[]; passo?: number; fonte: string;
-}> = ({ f, ini, fim = 9999, x, y, w, h, linhas, passo = 1.1, fonte }) => {
+  linhas: { t: string; tam: number; c: string }[]; passo?: number; fonte: string; espaco?: string;
+}> = ({ f, ini, fim = 9999, x, y, w, h, linhas, passo = 1.1, fonte, espaco }) => {
   if (f < ini || f > fim + 12) return null;
   const sai = vai(f, fim, fim + 9, Easing.in(Easing.cubic));
   let n = 0;
@@ -92,7 +92,7 @@ export const Titulo: React.FC<{
             const s = mola(f, ini + n++ * passo, 10, 170);
             return (
               <span key={k} style={{
-                display: "inline-block", transformOrigin: "50% 100%", opacity: Math.min(1, s * 3),
+                display: "inline-block", width: ch === " " ? espaco : undefined, transformOrigin: "50% 100%", opacity: Math.min(1, s * 3),
                 transform: `translateY(${(1 - s) * l.tam * 0.7}px) rotate(${(1 - s) * (k % 2 ? 16 : -16)}deg) scale(${0.5 + s * 0.5})`,
               }}>{ch === " " ? "\u00a0" : ch}</span>
             );
@@ -171,9 +171,10 @@ export const Arvore: React.FC<{ f: number; p: number; enfeites: number; arame: s
 // ---------- Banco automotivo (origem = chão, no centro) ----------
 
 type Pele = { base: string; claro: string; escuro: string };
-export const peles: Record<"creme" | "vermelho" | "verde", Pele> = {
+export const peles: Record<"creme" | "vermelho" | "verde" | "azul", Pele> = {
   creme: { base: "#EFDDBF", claro: cor.creme, escuro: "#CDB48C" },
   vermelho: { base: cor.vermelho, claro: "#BF343A", escuro: cor.vinho },
+  azul: { base: "#24356F", claro: "#3D55A3", escuro: "#141F47" },
   verde: { base: cor.verde, claro: cor.verdeClaro, escuro: cor.verdeEscuro },
 };
 
@@ -183,6 +184,17 @@ const GorroNoel: React.FC<{ c: string; sombra: string; mexe: number }> = ({ c, s
     <path d={`M 80 -104 C 60 -130 40 -140 14 -140`} stroke={sombra} strokeWidth={8} fill="none" strokeLinecap="round" />
     <circle cx={151 + mexe} cy={-48} r={29} fill="#fff" />
     <rect x={-108} y={-38} width={216} height={52} rx={26} fill="#fff" />
+  </g>
+);
+
+const ChapeuFesta: React.FC<{ c: string }> = ({ c }) => (
+  <g transform="rotate(8)">
+    <clipPath id="cone"><path d="M -78 10 L 0 -190 L 78 10 Q 0 34 -78 10 Z" /></clipPath>
+    <g clipPath="url(#cone)">
+      <rect x={-90} y={-200} width={180} height={240} fill={c} />
+      {[-150, -84, -18].map((y) => <path key={y} d={`M -100 ${y + 40} L 100 ${y - 14} L 100 ${y + 14} L -100 ${y + 68} Z`} fill={cor.creme} />)}
+    </g>
+    {[0, 60, 120, 180, 240, 300].map((g) => <circle key={g} cx={Math.cos(g / 57.3) * 17} cy={-192 + Math.sin(g / 57.3) * 17} r={15} fill={cor.creme} />)}
   </g>
 );
 
@@ -254,8 +266,8 @@ const Estrutura: React.FC = () => (
 export const Banco: React.FC<{
   /** só a estrutura metálica, sem espuma nem capa */
   estrutura?: boolean;
-  pele: Pele; chapeu?: "noel" | "duende" | "rena"; chapeuP?: number; chapeuY?: number; laco?: number; mexe?: number;
-}> = ({ estrutura, pele, chapeu, chapeuP = 1, chapeuY = 0, laco = 0, mexe = 0 }) => (
+  pele: Pele; chapeu?: "noel" | "duende" | "rena" | "festa"; chapeuCor?: string; chapeuP?: number; chapeuY?: number; laco?: number; mexe?: number;
+}> = ({ estrutura, pele, chapeu, chapeuCor = cor.ouro, chapeuP = 1, chapeuY = 0, laco = 0, mexe = 0 }) => (
   <g>
     {estrutura ? <Estrutura /> : (<>
     <rect x={-155} y={-20} width={310} height={20} rx={10} fill="#2A2422" />
@@ -275,7 +287,7 @@ export const Banco: React.FC<{
     {chapeu === "rena" && <circle cy={-590} r={26 * chapeuP} fill="#D93A3F" />}
     {chapeu && chapeuP > 0 && (
       <g transform={`translate(0 ${(estrutura ? -650 : -636) + chapeuY}) scale(${chapeu === "rena" ? chapeuP : 1})`}>
-        {chapeu === "rena" ? <Chifres /> : (
+        {chapeu === "festa" ? <ChapeuFesta c={chapeuCor} /> : chapeu === "rena" ? <Chifres /> : (
           <GorroNoel c={chapeu === "noel" ? cor.vermelho : cor.verdeClaro} sombra={chapeu === "noel" ? cor.vinho : cor.verde} mexe={mexe} />
         )}
       </g>
