@@ -42,15 +42,17 @@ export const Cabeca: React.FC<{
   giro?: number;
   olharY?: number;
   suor?: boolean;
-  penteado?: "topete" | "coque" | "curto";
+  penteado?: "topete" | "coque" | "curto" | "veu";
   tomPele?: "claro" | "moreno";
   raiva?: number; // 0 a 1: rosto vermelho e sobrancelha brava
   fechado?: boolean; // olhos fechados, sorrindo
-}> = ({ f, humor: h, noite, giro = 0, olharY = 0, suor, penteado = "topete", tomPele = "claro", raiva = 0, fechado }) => {
+  corCabelo?: string;
+  lagrima?: number; // 0 a 1
+}> = ({ f, humor: h, noite, giro = 0, olharY = 0, suor, penteado = "topete", tomPele = "claro", raiva = 0, fechado, corCabelo, lagrima = 0 }) => {
   const c = (x: string) => mistura(noite * 0.3, x, NOITE);
   const moreno = tomPele === "moreno";
   const pele = c(mistura(raiva, moreno ? "#b9794f" : "#f2c6a5", "#e8745a"));
-  const cabelo = c(penteado === "coque" ? "#6b3d29" : penteado === "curto" ? "#2f1d18" : "#17151c");
+  const cabelo = c(corCabelo ? corCabelo : penteado === "coque" ? "#6b3d29" : penteado === "curto" ? "#2f1d18" : "#17151c");
   const traco = c("#2a1814");
   const pisca = (f + 40) % 97 < 5 ? 0.12 : 1;
   const olho = (3 + 2.6 * h) * pisca;
@@ -70,7 +72,16 @@ export const Cabeca: React.FC<{
             d="M -20 24 C -40 14 -42 -34 -10 -44 C 14 -52 40 -36 35 -11 C 28 -22 16 -24 6 -20 C 0 -14 -4 -6 -5 3 L -10 -1 C -19 -2 -22 8 -20 24 Z"
             fill={cabelo}
           />
-          <path d="M -24 -22 Q -6 -38 18 -34 M -26 -8 Q -16 -24 -2 -28" stroke={c("#96603f")} strokeWidth={2.4} strokeLinecap="round" fill="none" />
+          <path d="M -24 -22 Q -6 -38 18 -34 M -26 -8 Q -16 -24 -2 -28" stroke={c(corCabelo ? "#ffffff" : "#96603f")} strokeWidth={2.4} strokeLinecap="round" fill="none" />
+        </>
+      ) : penteado === "veu" ? (
+        <>
+          <path d="M -14 -6 C -8 -24 12 -30 31 -14 L 32 -22 C 14 -40 -14 -34 -18 -8 Z" fill={c("#2f1d18")} />
+          <path
+            d="M 33 -20 C 26 -52 -26 -56 -36 -14 C -42 14 -36 44 -44 74 C -26 84 0 84 14 74 C 2 60 -10 44 -12 20 C -14 -6 4 -26 33 -20 Z"
+            fill={c("#4f86c6")}
+          />
+          <path d="M -28 -16 C -34 14 -26 44 -30 72" stroke={c("#7fb0e4")} strokeWidth={4} strokeLinecap="round" fill="none" />
         </>
       ) : penteado === "curto" ? (
         <path
@@ -122,6 +133,10 @@ export const Cabeca: React.FC<{
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      {lagrima > 0 ? [0, 1].map((i) => {
+        const t = ((f + i * 34) % 68) / 68;
+        return <path key={i} transform={`translate(${i ? 28 : 12} ${9 + 24 * t})`} d="M 0 -6 Q 6 3 0 6 Q -6 3 0 -6 Z" fill="#a9dcf5" opacity={lagrima * Math.sin(t * Math.PI)} />;
+      }) : null}
       {suor ? (
         <path
           transform={`translate(-1 ${-14 + gota * 26})`}

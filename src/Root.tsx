@@ -16,6 +16,12 @@ import { PalavraEspelho } from "./compositions/PalavraEspelho";
 import { PalavraIpe } from "./compositions/PalavraIpe";
 import { PalavraPao } from "./compositions/PalavraPao";
 import { PalavraVaso } from "./compositions/PalavraVaso";
+import { PalavraNatal } from "./compositions/PalavraNatal";
+import { PalavraNovo } from "./compositions/PalavraNovo";
+import { PalavraPasso } from "./compositions/PalavraPasso";
+import { PalavraMochila } from "./compositions/PalavraMochila";
+import { PalavraGirassol } from "./compositions/PalavraGirassol";
+import { PalavraPasseio } from "./compositions/PalavraPasseio";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
 // Cada <Composition> é um vídeo que pode ser renderizado.
@@ -172,6 +178,54 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PalavraVaso"
         component={PalavraVaso}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraNatal"
+        component={PalavraNatal}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraNovo"
+        component={PalavraNovo}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraPasso"
+        component={PalavraPasso}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraMochila"
+        component={PalavraMochila}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraGirassol"
+        component={PalavraGirassol}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraPasseio"
+        component={PalavraPasseio}
         durationInFrames={600}
         fps={30}
         width={1080}
