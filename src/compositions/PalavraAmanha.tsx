@@ -10,11 +10,12 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
+import { Cabeca, Perna, Tronco, mistura } from "./PersonagemPalavra";
 
 // Story bíblico (Mateus 6:34): uma pessoa sobe o morro carregando o "amanhã"
 // nas costas, larga o peso no topo e segue leve enquanto o dia nasce.
 
-const FONTE = "Young Serif";
+export const FONTE = "Young Serif";
 if (typeof document !== "undefined") {
   const espera = delayRender("fonte");
   new FontFace(FONTE, `url(${staticFile("fonts/young-serif.woff2")})`)
@@ -25,7 +26,7 @@ if (typeof document !== "undefined") {
     });
 }
 
-const trava = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const trava = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const LARGA = 358; // quadro em que o saco cai
 const LUZ = [0, 90, 342, 384, 600];
 const cor = (f: number, c: string[]) => interpolateColors(f, LUZ, c);
@@ -46,24 +47,7 @@ const pe = (fase: number, amp: number) => {
     : { x: amp * (4 * p - 3), y: -20 * (amp / PASSO) * Math.sin((p - 0.5) * 2 * Math.PI) };
 };
 
-const Perna: React.FC<{ x: number; y: number; tom: string }> = ({ x, y, tom }) => {
-  const hy = -106;
-  const seg = 55.7;
-  const dist = Math.min(Math.hypot(x, y - hy), seg * 2 - 0.5);
-  const h = Math.sqrt(seg * seg - (dist / 2) ** 2);
-  const kx = x / 2 + (h * (y - hy)) / dist;
-  const ky = (hy + y) / 2 - (h * x) / dist;
-  return (
-    <path
-      d={`M 0 ${hy} L ${kx} ${ky} L ${x} ${y} l 15 2`}
-      fill="none"
-      stroke={tom}
-      strokeWidth={21}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  );
-};
+const TAM = 1.25; // tamanho da pessoa
 
 const Saco: React.FC = () => (
   <g>
@@ -87,12 +71,12 @@ const Pessoa: React.FC<{ f: number }> = ({ f }) => {
   });
   const x = ida + volta;
   const amp = interpolate(f, [204, 220, LARGA + 60, LARGA + 74], [PASSO, 13, 13, PASSO], trava);
-  const fase = (x - 290) / (4 * PASSO);
+  const fase = (x - 290) / (4 * PASSO * TAM);
   const a = pe(fase, amp);
   const b = pe(fase + 0.5, amp);
   const chao = morro(x);
-  a.y += morro(x + a.x) - chao;
-  b.y += morro(x + b.x) - chao;
+  a.y += (morro(x + a.x * TAM) - chao) / TAM;
+  b.y += (morro(x + b.x * TAM) - chao) / TAM;
 
   // Parada e sem peso, a pessoa estica as pernas.
   const ergue = interpolate(f, [LARGA - 2, LARGA + 24, LARGA + 60, LARGA + 74], [0, 5, 5, 0], trava);
@@ -105,12 +89,21 @@ const Pessoa: React.FC<{ f: number }> = ({ f }) => {
     easing: Easing.bezier(0.3, 1.3, 0.5, 1),
   });
   const balanco = Math.sin(fase * 4 * Math.PI) * 3 * (amp / PASSO);
-  const tom = cor(f, ["#070b1a", "#0b1024", "#1c1a35", "#1d2b45", "#1d2b45"]);
+  const noite = interpolate(f, LUZ, [1, 0.85, 0.5, 0.05, 0], trava);
+  const c = (v: string) => mistura(noite * 0.42, v, "#1a2144");
+  // Cansaço -> escuta, com o rosto voltado para o céu -> alívio.
+  const humor = interpolate(f, [0, 110, 200, 330, LARGA, LARGA + 26], [0, 0, 0.3, 0.45, 0.45, 1], trava);
+  const cabeca = interpolate(
+    f,
+    [0, 96, 150, LARGA - 6, LARGA + 26, LARGA + 70],
+    [-20, -20, -44, -44, -18, -4],
+    { ...trava, easing: Easing.inOut(Easing.cubic) },
+  );
   const solto = f >= LARGA;
   const t = f - LARGA;
 
   // Queda até o chão e depois rola ladeira abaixo, para a esquerda.
-  const ini = { x: 560 - 122, y: morro(560) - 232 };
+  const ini = { x: 560 - 150, y: morro(560) - 258 };
   const queda = Math.min(t / 11, 1);
   const rola = Math.max(0, t - 9);
   const sx = ini.x - t * 1.2 - rola * rola * 0.22;
@@ -131,26 +124,36 @@ const Pessoa: React.FC<{ f: number }> = ({ f }) => {
           <Saco />
         </g>
       ) : null}
-      <g transform={`translate(${x} ${chao - 6 + balanco - ergue})`}>
-        <Perna {...b} tom={tom} />
-        <Perna {...a} tom={tom} />
+      <g transform={`translate(${x} ${chao - 6 + balanco - ergue * TAM})`}>
         {!solto ? (
-          <g transform="translate(-122 -232)">
-            <g transform={`rotate(${balanco * 0.8})`}>
-              <Saco />
-            </g>
+          <g transform={`translate(-150 -258) rotate(${balanco * 0.8})`}>
+            <Saco />
           </g>
         ) : null}
-        <g transform={`translate(0 -106) rotate(${curva})`}>
-          <path d="M 0 0 L 0 -72" stroke={tom} strokeWidth={42} strokeLinecap="round" />
-          <circle cx={5} cy={-126 - (33 - curva) * 0.1} r={27} fill={tom} />
-          <path
-            d={`M 0 -76 Q ${mx * 0.5 + 10 * mao} ${-76 + my * 0.5} ${mx} ${-76 + my}`}
-            stroke={tom}
-            strokeWidth={16}
-            fill="none"
-            strokeLinecap="round"
-          />
+        <g transform={`scale(${TAM})`}>
+          <Perna {...b} hy={-106} cor={c("#2c4668")} sapato={c("#5a3527")} />
+          <Perna {...a} hy={-106} cor={c("#3b5c85")} sapato={c("#7a4a35")} />
+          <g transform={`translate(0 -106) rotate(${curva})`}>
+            <path
+              d={`M 4 -62 Q ${mx * 0.5 + 6} ${-62 + my * 0.5} ${mx * 0.9 - braco * 1.6 * mao + 6} ${-64 + my}`}
+              stroke={c("#b57c20")}
+              strokeWidth={16}
+              fill="none"
+              strokeLinecap="round"
+            />
+            <g transform="translate(-2 -116)">
+              <Cabeca f={f} humor={humor} noite={noite} giro={cabeca} olharY={f > 120 && f < LARGA ? -1.5 : 0} suor={f < 200} />
+            </g>
+            <Tronco cor={c("#dc9a2c")} luz={c("#f3bd55")} />
+            <path
+              d={`M 0 -62 Q ${mx * 0.5 - 8 * mao} ${-62 + my * 0.5} ${mx} ${-62 + my}`}
+              stroke={c("#c78825")}
+              strokeWidth={17}
+              fill="none"
+              strokeLinecap="round"
+            />
+            <circle cx={mx} cy={-60 + my} r={9} fill={c("#f2c6a5")} />
+          </g>
         </g>
       </g>
     </>
@@ -269,7 +272,7 @@ const Cenario: React.FC = () => {
 };
 
 // Linhas que entram palavra por palavra.
-const Texto: React.FC<{
+export const Texto: React.FC<{
   linhas: string[];
   dura: number;
   tamanho: number;
@@ -336,7 +339,14 @@ const Texto: React.FC<{
 };
 
 // O versículo inteiro, palavra por palavra, sozinho no céu.
-const Versiculo: React.FC<{ dura: number }> = ({ dura }) => {
+export const Versiculo: React.FC<{
+  dura: number;
+  grande: string[];
+  resto: string[];
+  fonte: string;
+  tamanho?: number;
+  tamanhoResto?: number;
+}> = ({ dura, grande, resto, fonte, tamanho = 116, tamanhoResto = 80 }) => {
   const f = useCurrentFrame();
   const foco = (em: number): React.CSSProperties => ({
     display: "inline-block",
@@ -366,14 +376,14 @@ const Versiculo: React.FC<{ dura: number }> = ({ dura }) => {
         opacity: interpolate(f, [dura - 10, dura - 1], [1, 0], trava),
       }}
     >
-      <div style={{ fontSize: 116, lineHeight: 1.12 }}>
-        {linhas(["“Não se", "preocupem com", "o amanhã,"], 14, 8)}
+      <div style={{ fontSize: tamanho, lineHeight: 1.12 }}>
+        {linhas(grande, 14, 8)}
       </div>
-      <div style={{ marginTop: 34, fontSize: 80, lineHeight: 1.22 }}>
-        {linhas(["pois o amanhã trará", "as suas próprias", "preocupações.”"], 80, 6)}
+      <div style={{ marginTop: 34, fontSize: tamanhoResto, lineHeight: 1.22 }}>
+        {linhas(resto, 80, 6)}
       </div>
-      <div style={{ marginTop: 44, fontSize: 56, color: "#ffd59a" }}>
-        <span style={foco(142)}>Jesus, em Mateus 6:34</span>
+      <div style={{ marginTop: 44, fontSize: 56, fontVariantNumeric: "lining-nums", color: "#ffd59a" }}>
+        <span style={foco(142)}>{fonte}</span>
       </div>
     </div>
   );
@@ -390,7 +400,12 @@ export const PalavraAmanha: React.FC = () => (
       <Texto linhas={["Cansado", "de um dia que", "nem chegou?"]} dura={96} tamanho={128} claro modo="peso" />
     </Sequence>
     <Sequence from={96} durationInFrames={258}>
-      <Versiculo dura={258} />
+      <Versiculo
+        dura={258}
+        grande={["“Não se", "preocupem com", "o amanhã,"]}
+        resto={["pois o amanhã trará", "as suas próprias", "preocupações.”"]}
+        fonte="Jesus, em Mateus 6:34"
+      />
     </Sequence>
     <Sequence from={374} durationInFrames={118}>
       <Texto

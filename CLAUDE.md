@@ -46,6 +46,16 @@ Se `ffmpeg` não estiver instalado, rode `bash scripts/setup.sh`.
 6. Confira o resultado: extraia alguns quadros com `npx remotion still src/index.ts NomeDoVideo out/quadro.png --frame=N`
    ou `ffmpeg -ss 2 -i out/video.mp4 -frames:v 1 out/quadro.png`, e olhe as imagens antes de dizer que está pronto.
 
+## Revisão obrigatória
+
+Antes de entregar qualquer vídeo ou tela, revise sempre com a skill `impeccable` (critique + polish), olhando os quadros renderizados, e corrija o que aparecer. Pedido do dono.
+
+## Série "Palavra" (stories bíblicos)
+
+- Vídeos de cerca de 20 s, 1080x1920: gancho, versículo em destaque (com referência conferida), aplicação simples e frase final.
+- Use o personagem de `src/compositions/PersonagemPalavra.tsx`, com expressão que muda durante a história.
+- Ao entregar, sugira uma música para postar com cada vídeo.
+
 ## Regras do Remotion
 
 - Toda animação vem de `useCurrentFrame()` com `interpolate()` ou `spring()`. Nunca use animações CSS, `transition` ou `setTimeout`: elas não aparecem no vídeo renderizado.
