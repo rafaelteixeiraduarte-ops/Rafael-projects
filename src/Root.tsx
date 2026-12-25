@@ -28,6 +28,12 @@ import { PalavraMesa } from "./compositions/PalavraMesa";
 import { PalavraGigante } from "./compositions/PalavraGigante";
 import { PalavraMel } from "./compositions/PalavraMel";
 import { PalavraTesouro } from "./compositions/PalavraTesouro";
+import { PalavraMontanha } from "./compositions/PalavraMontanha";
+import { PalavraCaminho } from "./compositions/PalavraCaminho";
+import { PalavraSono } from "./compositions/PalavraSono";
+import { PalavraPalco } from "./compositions/PalavraPalco";
+import { PalavraCachorro } from "./compositions/PalavraCachorro";
+import { PalavraPassaros } from "./compositions/PalavraPassaros";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
 // Cada <Composition> é um vídeo que pode ser renderizado.
@@ -280,6 +286,54 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PalavraTesouro"
         component={PalavraTesouro}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraMontanha"
+        component={PalavraMontanha}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraCaminho"
+        component={PalavraCaminho}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraSono"
+        component={PalavraSono}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraPalco"
+        component={PalavraPalco}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraCachorro"
+        component={PalavraCachorro}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraPassaros"
+        component={PalavraPassaros}
         durationInFrames={600}
         fps={30}
         width={1080}
