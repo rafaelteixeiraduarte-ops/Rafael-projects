@@ -33,7 +33,7 @@ Skills extras (todas de código aberto, licença MIT salvo indicação no própr
 
 Algumas skills de marketing e redes sociais usam serviços pagos (Gemini, Apify, Notion e outros): peça a chave ao dono antes.
 
-`biblioteca/` guarda coleções grandes de ajudantes que NÃO carregam sozinhos: `agency-agents` (msitarzewski) e `voltagent-subagents` (VoltAgent). Quando precisar de um especialista, copie o arquivo `.md` dele para `.claude/agents/`.
+`biblioteca/` guarda coleções grandes de ajudantes que NÃO carregam sozinhos: `agency-agents` (msitarzewski) e `voltagent-subagents` (VoltAgent). Quando precisar de um especialista, copie o arquivo `.md` dele para `.claude/agents/`. Já ativos: `short-video-editing-coach`, `tiktok-strategist`, `instagram-curator`, `video-optimization-specialist`, `multi-platform-publisher`, `studio-producer`.
 
 Os projetos do Remotion ficam em `src/`. Projetos HyperFrames ficam cada um na sua pasta dentro de `hyperframes/`.
 Antes de usar o HyperFrames, rode `npx hyperframes telemetry disable` para desligar o envio de estatísticas de uso.
