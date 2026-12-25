@@ -42,10 +42,12 @@ export const Cabeca: React.FC<{
   giro?: number;
   olharY?: number;
   suor?: boolean;
-}> = ({ f, humor: h, noite, giro = 0, olharY = 0, suor }) => {
+  penteado?: "topete" | "coque";
+  fechado?: boolean; // olhos fechados, sorrindo
+}> = ({ f, humor: h, noite, giro = 0, olharY = 0, suor, penteado = "topete", fechado }) => {
   const c = (x: string) => mistura(noite * 0.3, x, NOITE);
   const pele = c("#f2c6a5");
-  const cabelo = c("#17151c");
+  const cabelo = c(penteado === "coque" ? "#6b3d29" : "#17151c");
   const traco = c("#2a1814");
   const pisca = (f + 40) % 97 < 5 ? 0.12 : 1;
   const olho = (3 + 2.6 * h) * pisca;
@@ -58,6 +60,17 @@ export const Cabeca: React.FC<{
         d="M -14 -12 C -10 -30 26 -32 33 -12 C 35 -5 35 -1 36 3 C 43 8 42 14 35 14 C 34 28 24 36 12 35 C -6 34 -18 18 -14 -12 Z"
         fill={pele}
       />
+      {penteado === "coque" ? (
+        <>
+          <circle cx={-31} cy={-28} r={17} fill={cabelo} />
+          <path
+            d="M -20 24 C -40 14 -42 -34 -10 -44 C 14 -52 40 -36 35 -11 C 28 -22 16 -24 6 -20 C 0 -14 -4 -6 -5 3 L -10 -1 C -19 -2 -22 8 -20 24 Z"
+            fill={cabelo}
+          />
+          <path d="M -24 -22 Q -6 -38 18 -34 M -26 -8 Q -16 -24 -2 -28" stroke={c("#96603f")} strokeWidth={2.4} strokeLinecap="round" fill="none" />
+        </>
+      ) : (
+        <>
       {/* cabelo preto, curto e liso, meio arrepiado, com topete curto */}
       <path
         d="M -20 23 C -30 15 -34 0 -31 -14 L -34 -19 L -29 -23 L -29 -30 Q -24 -31 -20 -34 L -18 -39 Q -12 -38 -7 -39 L -2 -44 Q 3 -40 8 -40 L 15 -47 Q 18 -42 22 -41 L 32 -48 Q 32 -42 34 -38 L 41 -39 C 40 -30 37 -22 33 -14 C 27 -21 17 -23 7 -20 L 2 -12 L -3 -8 L -5 4 L -10 -1 C -19 -2 -22 8 -17 17 Z"
@@ -73,11 +86,15 @@ export const Cabeca: React.FC<{
         strokeLinecap="round"
         fill="none"
       />
+        </>
+      )}
       <ellipse cx={-13} cy={7} rx={7} ry={8.5} fill={pele} />
       <path d="M -15 4 Q -9 6 -13 11" stroke={c("#bd8262")} strokeWidth={2} fill="none" strokeLinecap="round" />
       <circle cx={7} cy={15} r={6} fill="#e0704f" opacity={0.15 + 0.4 * h} />
       {/* olhos */}
-      {[12, 27].map((x) => (
+      {[12, 27].map((x) => fechado ? (
+        <path key={x} d={`M ${x - 5} 4 Q ${x} -3 ${x + 5} 4`} stroke={traco} strokeWidth={3} strokeLinecap="round" fill="none" />
+      ) : (
         <g key={x} transform={`translate(${x} ${2 + olharY})`}>
           <ellipse rx={3.7} ry={olho} fill={traco} />
           {pisca === 1 ? <circle cx={1.3} cy={-olho * 0.4} r={1.3} fill="#fff" /> : null}
