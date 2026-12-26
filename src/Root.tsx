@@ -460,10 +460,18 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TreinoKanban"
         component={TreinoKanban}
-        durationInFrames={3660}
+        durationInFrames={3960}
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="TreinoKanbanYouTube"
+        component={TreinoKanban}
+        durationInFrames={3960}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );
