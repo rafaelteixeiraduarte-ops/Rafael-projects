@@ -1,7 +1,7 @@
-# Instrumentos usados nas trilhas originais da série "Palavra" (20 s, 48 kHz).
+# Instrumentos usados nas trilhas originais da série "Palavra" (20 s por padrão, 48 kHz).
 import os, subprocess, wave
 import numpy as np
-R=48000; T=20; N=R*T; t=np.arange(N)/R; rng=np.random.default_rng(3)
+R=48000; T=int(os.environ.get('TEMPO',20)); N=R*T; t=np.arange(N)/R; rng=np.random.default_rng(3)
 m=np.zeros((N,2)); hz=lambda n:440*2**((n-69)/12)
 def soma(s,x,pan=.5):
     i=int(s*R); x=x[:N-i]; m[i:i+len(x),0]+=x*np.cos(pan*np.pi/2); m[i:i+len(x),1]+=x*np.sin(pan*np.pi/2)
