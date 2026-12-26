@@ -3,7 +3,7 @@ import { CSSProperties, ReactNode } from "react";
 import { Boneco, passos } from "./BonecoPalavra";
 import { trava } from "./PalavraAmanha";
 
-// Treinamento (100 s): como montar o kanban automático no IFS Cloud.
+// Treinamento (122 s): como montar o kanban automático no IFS Cloud.
 // Regras conferidas no manual público IFS Cloud 25R2 (docs.ifs.com). Números fictícios.
 
 const F = "Barlow Semi Condensed";
@@ -45,7 +45,12 @@ const Nota: React.FC<{ f: number; de: number; ate?: number; topo?: number; cor?:
   );
 };
 
-const PASSOS = [450, 690, 1020, 1410, 1650, 1920];
+// explicação em palavras simples, logo abaixo do título do passo
+const Simples: React.FC<{ f: number; children: ReactNode }> = ({ f, children }) => (
+  <div style={{ position: "absolute", left: M, right: M, top: 438, fontSize: 50, lineHeight: 1.16, fontWeight: 500, textWrap: "balance", color: C.azulEsc, opacity: entra(f, 8) }}>{children}</div>
+);
+
+const PASSOS = [630, 900, 1230, 1680, 1920, 2190];
 const Passo: React.FC = () => {
   const f = useCurrentFrame();
   if (f < PASSOS[0] || f >= PASSOS[5]) return null;
@@ -67,7 +72,7 @@ const Passo: React.FC = () => {
 /* ---------- telas desenhadas ---------- */
 
 const Tela: React.FC<{ f: number; nome: string; ingles: string; topo?: number; chip?: ReactNode; children: ReactNode }> = ({ f, nome, ingles, topo = 580, chip, children }) => {
-  const t = entra(f, 10, 24);
+  const t = entra(f, 4, 22);
   return (
     <div style={{ position: "absolute", left: 44, right: 44, top: topo, opacity: t, transform: `translateY(${(1 - t) * 90}px)`, borderRadius: 22, overflow: "hidden", background: C.branco, border: `3px solid ${C.tinta}`, boxShadow: "0 26px 50px rgba(15,47,46,.18)" }}>
       <div style={{ background: C.amarelo, color: C.tinta, fontSize: 30, fontWeight: 700, padding: "9px 32px", letterSpacing: "0.02em" }}>TELA ILUSTRATIVA · SIMULAÇÃO</div>
@@ -168,7 +173,7 @@ const Fabrica: React.FC<{ f: number; caixas: number[]; usa?: number; cam: number
             <text x={1325} y={-453} textAnchor="middle" fontSize={46} fontWeight={700} fill={C.branco}>LINHA-E14</text>
           </g>
           {caixas.map((n, i) => (i === 0 && poe > 0 && poe < 1 ? null : <Caixa key={i} x={1186 + i * 140} y={CHAO - 150} n={i === 0 && poe >= 1 ? 50 : n} />))}
-          <Pessoa f={f} x={1664} y={CHAO + 20} lado={-1} cor={["#3f6f5d", "#5b9079", "#315848"]} mao={{ x: 58 + 14 * pega, y: -36 - 16 * pega }} />
+          <Pessoa f={f} x={1664} y={CHAO + 20} lado={-1} moreno cor={["#3f6f5d", "#5b9079", "#315848"]} mao={{ x: 58 + 14 * pega, y: -36 - 16 * pega }} />
           {/* operador e carrinho */}
           <Pessoa f={f} x={op} y={pe} lado={1} cor={["#d8742a", "#ef9450", "#b45c1c"]} mao={{ x: 66, y: -34 }} pes={anda > 0.05 ? rolo : undefined} />
           <path d={`M ${op + 88} ${pe - 212} H ${op + 104} V ${pe - 44}`} stroke={C.tinta} strokeWidth={11} fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -181,7 +186,7 @@ const Fabrica: React.FC<{ f: number; caixas: number[]; usa?: number; cam: number
   );
 };
 
-const Pessoa: React.FC<{ f: number; x: number; y: number; lado: number; cor: string[]; mao: { x: number; y: number }; pes?: ReturnType<typeof passos> }> = ({ f, x, y, lado, cor, mao, pes }) => {
+const Pessoa: React.FC<{ f: number; x: number; y: number; lado: number; moreno?: boolean; cor: string[]; mao: { x: number; y: number }; pes?: ReturnType<typeof passos> }> = ({ f, x, y, lado, moreno, cor, mao, pes }) => {
   const E = 1.36;
   const g = (5 * Math.PI) / 180;
   const hx = 1 * Math.cos(g) + 147 * Math.sin(g);
@@ -189,7 +194,7 @@ const Pessoa: React.FC<{ f: number; x: number; y: number; lado: number; cor: str
   return (
     <g>
       <ellipse cx={x} cy={y + 3} rx={70} ry={10} fill={C.tinta} opacity={0.22} />
-      <Boneco x={x} y={y} esc={E} lado={lado} gira={0} pes={pes ?? [{ x: 12, y: 0 }, { x: -13, y: 0 }]} inclina={5} mao={mao} maoFundo={{ x: mao.x - 4, y: mao.y - 6 }} calca={["#27414f", "#385a6b"]} sapato={["#1a2a2a", "#33494a"]} roupa={{ cor: cor[0], luz: cor[1], manga: cor[2], mangaFundo: cor[2] }} cabeca={{ f, humor: 0.8, noite: 0, giro: 0 }} />
+      <Boneco x={x} y={y} esc={E} lado={lado} gira={0} pes={pes ?? [{ x: 12, y: 0 }, { x: -13, y: 0 }]} inclina={5} mao={mao} maoFundo={{ x: mao.x - 4, y: mao.y - 6 }} calca={["#27414f", "#385a6b"]} sapato={["#1a2a2a", "#33494a"]} roupa={{ cor: cor[0], luz: cor[1], manga: cor[2], mangaFundo: cor[2] }} cabeca={{ f, humor: 0.8, noite: 0, giro: 0, penteado: moreno ? "curto" : "topete", tomPele: moreno ? "moreno" : "claro" }} />
       <g transform={`translate(${x + hx * E * lado} ${y + (hy - 107) * E}) rotate(${5 * lado}) scale(${E * lado} ${E})`}>
         <path d="M -37 4 Q -39 -39 0 -41 Q 39 -39 38 4 Z" fill={C.branco} />
         <path d="M -7 -40 Q 0 -45 7 -40 L 8 4 H -8 Z" fill="#d5dfdc" />
@@ -246,6 +251,12 @@ const Ciclo: React.FC = () => {
     <AbsoluteFill>
       <Titulo f={f} topo={190} tam={104}>Como funciona</Titulo>
       <Fabrica f={f} caixas={[Math.round(n), Math.round(n2), 50]} usa={f < 112 ? 1 : 0} cam={cam} op={op} anda={interpolate(f, [206, 214, 258, 266], [0, 1, 1, 0], trava)} leva={f > 190 ? 1 : 0} poe={interpolate(f, [270, 288], [0, 1], vaivem)} y={40} />
+      {f >= 170 && f < 222 ? (
+        <div style={{ position: "absolute", left: 500, width: 470, top: 1010, borderRadius: 16, padding: "20px 28px 24px", background: C.amarelo, border: `4px solid ${C.tinta}`, opacity: Math.min(entra(f, 170, 10), interpolate(f, [212, 221], [1, 0], trava)), transform: `translateY(${(1 - entra(f, 170, 14)) * -40}px)` }}>
+          <div style={{ fontSize: 40, fontWeight: 500 }}>Novo pedido:</div>
+          <div style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.1 }}>levar 1 caixa</div>
+        </div>
+      ) : null}
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <path d={`M ${M + 28} 376 V 832`} stroke={C.linha} strokeWidth={10} />
         <path d={`M ${M + 28} 376 V ${376 + 114 * interpolate(f, v, [0, 1, 2, 3, 4], trava)}`} stroke={C.tinta} strokeWidth={10} />
@@ -261,16 +272,17 @@ const P1: React.FC = () => {
   const on = interpolate(f, [102, 110], [0, 1], trava);
   return (
     <AbsoluteFill>
-      <Titulo f={f}>Ligue a tarefa de transporte no site</Titulo>
+      <Titulo f={f}>Ligue a lista de tarefas</Titulo>
+      <Simples f={f}>Site é a sua fábrica dentro do IFS. Você liga uma vez só em cada uma.</Simples>
       <Tela f={f} nome="Tipos de tarefa" ingles="Warehouse Task Type Setup" topo={600}>
-        <Campo f={f} de={24} rotulo="Site" valor="SITE-01" />
+        <Campo f={f} de={24} rotulo="Site (fábrica)" valor="SITE-01" />
         <Campo f={f} de={44} rotulo="Tipo de tarefa" valor="Transport Task (Transporte)" />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "26px 0 8px" }}>
           <div><div style={{ fontSize: 36, fontWeight: 500, color: C.suave }}>Status</div><div style={{ fontSize: 50, fontWeight: 700, color: on > 0.5 ? C.verde : C.tinta }}>{on > 0.5 ? "Ativo" : "Inativo"}</div></div>
           <div style={{ width: 170, height: 92, borderRadius: 46, background: on > 0.5 ? C.verde : "#93a5a1", position: "relative" }}><div style={{ position: "absolute", top: 9, left: 9 + 78 * on, width: 74, height: 74, borderRadius: 37, background: C.branco }} /></div>
         </div>
       </Tela>
-      <Nota f={f} de={122}>Você faz isso uma vez só para cada site.</Nota>
+      <Nota f={f} de={122} topo={1310}>Assim o pedido aparece na lista de trabalho do almoxarifado.</Nota>
       <Toque f={f} toque={102} x={900} y={1174} />
     </AbsoluteFill>
   );
@@ -281,20 +293,21 @@ const P2: React.FC = () => {
   return (
     <AbsoluteFill>
       <Titulo f={f}>Crie o circuito da peça</Titulo>
-      <Tela f={f} nome="Circuito Kanban" ingles="Kanban Circuit" topo={500}>
+      <Simples f={f}>Circuito é a regra: qual peça, de onde ela sai e para onde ela vai.</Simples>
+      <Tela f={f} nome="Circuito Kanban" ingles="Kanban Circuit" topo={590}>
         <Campo f={f} de={36} rotulo="Material" valor="ESP-E14-001" />
         <Campo f={f} de={78} rotulo="Local de uso (para onde vai)" valor="LINHA-E14" />
         <Campo f={f} de={120} rotulo="Origem (de onde sai)" valor="Grupo de local ALMOX" />
         <Campo f={f} de={162} rotulo="Ordem de reposição" valor="Tarefa de Transporte" />
         <Campo f={f} de={204} rotulo="Tipo de sinal" valor="Automático (Ponto de Reposição)" destaque ultimo />
       </Tela>
-      <Nota f={f} de={232} topo={1450}>O sinal automático é o que faz a linha pedir sozinha.</Nota>
+      <Nota f={f} de={232} topo={1540}>O sinal automático é o que faz a linha pedir sozinha.</Nota>
     </AbsoluteFill>
   );
 };
 
 const Conta: React.FC<{ f: number; de: number; itens: [string, string][] }> = ({ f, de, itens }) => (
-  <div style={{ position: "absolute", left: 44, right: 44, top: 1300, display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
+  <div style={{ position: "absolute", left: 44, right: 44, top: 1390, display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
     {itens.map(([a, b], i) => {
       const t = entra(f, de + i * 7, 14);
       const fim = i === itens.length - 1;
@@ -313,21 +326,21 @@ const P3: React.FC = () => {
   return (
     <AbsoluteFill>
       <Titulo f={f}>Diga as quantidades</Titulo>
-      <Tela f={f} nome="Quantidades" ingles="Kanban Circuit" topo={500}>
+      <Simples f={f}>Ponto de reposição é o mínimo da linha. Abaixo dele, o sistema pede.</Simples>
+      <Tela f={f} nome="Quantidades" ingles="Kanban Circuit" topo={590}>
         <Campo f={f} de={20} rotulo="Peças por caixa" valor="50" />
         <Campo f={f} de={40} rotulo="Número de caixas" valor="3 (máximo de 150 peças)" />
         <Campo f={f} de={60} rotulo="Ponto de reposição" valor="100" destaque ultimo />
       </Tela>
-      {f < 238 ? (
+      {f < 268 ? (
         <>
-          <Nota f={f} de={84} topo={1190}>De onde vem o ponto de 100?</Nota>
-          <Conta f={f} de={100} itens={[["200", "usadas\npor dia"], ["×", ""], ["0,25", "dia para\nrepor"], ["+", ""], ["50", "de\nsegurança"], ["=", ""], ["100", "ponto"]]} />
-          <Nota f={f} de={160} topo={1520} cor={C.azulEsc}>É o mínimo da linha.</Nota>
+          <Nota f={f} de={84} topo={1284}>De onde vem o ponto de 100?</Nota>
+          <Conta f={f} de={100} itens={[["200", "usadas\npor dia"], ["×", ""], ["0,25", "do dia\naté repor"], ["+", ""], ["50", "de\nsegurança"], ["=", ""], ["100", "ponto"]]} />
         </>
       ) : (
         <>
-          <Nota f={f} de={238} topo={1190}>E as 3 caixas?</Nota>
-          <Conta f={f} de={250} itens={[["100", "ponto"], ["+", ""], ["50", "do lote"], ["=", ""], ["150", "máximo"], ["÷", ""], ["50", "por caixa"], ["=", ""], ["3", "caixas"]]} />
+          <Nota f={f} de={268} topo={1284}>E as 3 caixas?</Nota>
+          <Conta f={f} de={282} itens={[["100", "ponto"], ["+", ""], ["50", "do lote"], ["=", ""], ["150", "máximo"], ["÷", ""], ["50", "por caixa"], ["=", ""], ["3", "caixas"]]} />
         </>
       )}
     </AbsoluteFill>
@@ -348,7 +361,8 @@ const P4: React.FC = () => {
   return (
     <AbsoluteFill>
       <Titulo f={f}>Valide e depois ative</Titulo>
-      <Tela f={f} nome="Circuito Kanban" ingles="Kanban Circuit" topo={500} chip={<Chip on={interpolate(f, [130, 138], [0, 1], trava)} a="Inativo" b="Ativo" />}>
+      <Simples f={f}>Validar é pedir para o sistema procurar erros no cadastro.</Simples>
+      <Tela f={f} nome="Circuito Kanban" ingles="Kanban Circuit" topo={590} chip={<Chip on={interpolate(f, [130, 138], [0, 1], trava)} a="Inativo" b="Ativo" />}>
         <Campo f={f} de={-60} rotulo="Material" valor="ESP-E14-001" />
         <Campo f={f} de={-60} rotulo="Local de uso" valor="LINHA-E14" ultimo />
         <div style={{ display: "flex", gap: 24, marginTop: 18 }}>
@@ -357,9 +371,9 @@ const P4: React.FC = () => {
         </div>
         <div style={{ height: 66, marginTop: 22, fontSize: 44, fontWeight: 700, color: C.verde, opacity: ok }}>Validação sem erros</div>
       </Tela>
-      <Nota f={f} de={152} topo={1360}>Circuito inativo ou suspenso não pede nada.</Nota>
-      <Toque f={f} toque={70} x={290} y={1080} />
-      <Toque f={f} toque={130} x={790} y={1080} />
+      <Nota f={f} de={152} topo={1420}>Circuito inativo ou suspenso não pede nada.</Nota>
+      <Toque f={f} toque={70} x={290} y={1170} />
+      <Toque f={f} toque={130} x={790} y={1170} />
     </AbsoluteFill>
   );
 };
@@ -369,7 +383,8 @@ const P5: React.FC = () => {
   const volta = interpolate(f, [70, 130, 150, 210], [0, 0.5, 0.5, 1], vaivem);
   return (
     <AbsoluteFill>
-      <Titulo f={f}>Agende a rotina que confere o saldo</Titulo>
+      <Titulo f={f}>Agende a conferência</Titulo>
+      <Simples f={f}>Rotina é um programa que roda sozinho, no horário que você marcar.</Simples>
       <Tela f={f} nome="Rotina agendada" ingles="Kanban Reorder Point Request" topo={600}>
         <Campo f={f} de={30} rotulo="O que ela faz" valor="Compara o saldo com o ponto" />
         <Campo f={f} de={56} rotulo="Repetir" valor="A cada 30 minutos (exemplo)" destaque ultimo />
@@ -465,7 +480,54 @@ const Fecho: React.FC = () => {
   );
 };
 
-const CENAS: [React.FC, number, number][] = [[Abertura, 0, 150], [Ciclo, 150, 300], [P1, 450, 240], [P2, 690, 330], [P3, 1020, 390], [P4, 1410, 240], [P5, 1650, 270], [Funciona, 1920, 630], [NaoGerou, 2550, 300], [Fecho, 2850, 150]];
+const ANTES: [string, string][] = [["Material cadastrado", "A peça já existe no IFS."], ["Locais cadastrados", "O almoxarifado e o ponto da linha."], ["Consumo com baixa", "Usou a peça, o saldo da linha diminui."], ["Estoque próprio", "Material consignado não entra."]];
+const Antes: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill>
+      <Titulo f={f} topo={210} tam={124}>Antes de começar, tenha pronto:</Titulo>
+      {ANTES.map(([a, b], i) => {
+        const k = entra(f, 14 + i * 22, 16);
+        return (
+          <div key={a} style={{ position: "absolute", left: M, right: M, top: 590 + i * 220, paddingTop: 30, borderTop: `5px solid ${C.tinta}`, opacity: k, transform: `translateY(${(1 - k) * 30}px)` }}>
+            <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>{a}</div>
+            <div style={{ fontSize: 52, fontWeight: 500, lineHeight: 1.25, color: C.suave }}>{b}</div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+const Forma: React.FC<{ f: number; de: number; topo: number; nome: string; ingles: string; texto: string }> = ({ f, de, topo, nome, ingles, texto }) => {
+  const k = entra(f, de, 16);
+  return (
+    <div style={{ position: "absolute", left: M, right: 40, top: topo, opacity: k, transform: `translateY(${(1 - k) * 30}px)` }}>
+      <div style={{ fontSize: 62, fontWeight: 700, lineHeight: 1.08 }}>{nome}</div>
+      <div style={{ fontSize: 48, fontWeight: 500, lineHeight: 1.2 }}>{texto}</div>
+      <div style={{ fontSize: 36, fontWeight: 500, lineHeight: 1.35, color: C.suave }}>No IFS em inglês: {ingles}</div>
+    </div>
+  );
+};
+const Faixa: React.FC<{ f: number; de: number; topo: number; cor: string; children: ReactNode }> = ({ f, de, topo, cor, children }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top: topo, background: cor, color: C.branco, fontSize: 50, fontWeight: 700, padding: `16px ${M}px 18px`, clipPath: `inset(0 ${(1 - entra(f, de, 20)) * 100}% 0 0)` }}>{children}</div>
+);
+const Outras: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill>
+      <Titulo f={f} topo={190} tam={104}>Outras formas de pedir no automático</Titulo>
+      <Faixa f={f} de={16} topo={460} cor={C.azul}>Para abastecer a linha</Faixa>
+      <Forma f={f} de={34} topo={572} nome="Kanban com leitura" texto="O operador lê o cartão e o pedido sai na hora." ingles="Electronic" />
+      <Forma f={f} de={100} topo={800} nome="Reabastecer zona" texto="O sistema completa o local quando ele baixa." ingles="Refill Putaway Zones" />
+      <Faixa f={f} de={170} topo={1040} cor={C.tinta}>Para comprar ou fabricar</Faixa>
+      <Forma f={f} de={188} topo={1152} nome="Ponto de pedido" texto="Estoque geral abaixo do mínimo: gera o pedido." ingles="Order Proposal" />
+      <Forma f={f} de={254} topo={1380} nome="MRP" texto="Olha o que será produzido e pede o que vai faltar." ingles="Material Requirements Planning" />
+    </AbsoluteFill>
+  );
+};
+
+const CENAS: [React.FC, number, number][] = [[Abertura, 0, 150], [Ciclo, 150, 300], [Antes, 450, 180], [P1, 630, 270], [P2, 900, 330], [P3, 1230, 450], [P4, 1680, 240], [P5, 1920, 270], [Funciona, 2190, 630], [NaoGerou, 2820, 300], [Outras, 3120, 390], [Fecho, 3510, 150]];
 
 export const TreinoKanban: React.FC = () => {
   const raiz: CSSProperties = { background: C.parede, color: C.tinta, fontFamily: `"${F}"` };
