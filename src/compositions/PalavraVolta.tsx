@@ -138,7 +138,7 @@ export const PalavraVolta: React.FC = () => (
       <Texto linhas={["Acha que é tarde", "pra voltar?"]} dura={94} tamanho={114} claro modo="peso" />
     </Sequence>
     <Sequence from={96} durationInFrames={240}>
-      <Versiculo dura={240} tamanho={92} tamanhoResto={76} grande={["“...seu pai o viu e,", "cheio de compaixão,", "correu para", "seu filho,"]} resto={["e o abraçou e beijou.”"]} fonte="Lucas 15:20" quandoFonte={118} />
+      <Versiculo dura={240} tamanho={92} tamanhoResto={76} grande={["“...seu pai o viu e,", "cheio de compaixão,", "correu para", "seu filho,"]} resto={["e o abraçou e beijou.”"]} fonte="Lucas 15:20" passo={6} quandoResto={88} quandoFonte={122} />
     </Sequence>
     <Sequence from={344} durationInFrames={108}>
       <Texto linhas={["O Pai corre", "até você."]} dura={108} tamanho={144} passo={7} claro />

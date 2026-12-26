@@ -347,7 +347,9 @@ export const Versiculo: React.FC<{
   tamanho?: number;
   tamanhoResto?: number;
   quandoFonte?: number;
-}> = ({ dura, grande, resto, fonte, tamanho = 116, tamanhoResto = 80, quandoFonte = 142 }) => {
+  passo?: number;
+  quandoResto?: number;
+}> = ({ dura, grande, resto, fonte, tamanho = 116, tamanhoResto = 80, quandoFonte = 142, passo = 8, quandoResto = 80 }) => {
   const f = useCurrentFrame();
   const foco = (em: number): React.CSSProperties => ({
     display: "inline-block",
@@ -378,10 +380,10 @@ export const Versiculo: React.FC<{
       }}
     >
       <div style={{ fontSize: tamanho, lineHeight: 1.12 }}>
-        {linhas(grande, 14, 8)}
+        {linhas(grande, 14, passo)}
       </div>
       <div style={{ marginTop: 34, fontSize: tamanhoResto, lineHeight: 1.22 }}>
-        {linhas(resto, 80, 6)}
+        {linhas(resto, quandoResto, 6)}
       </div>
       <div style={{ marginTop: 44, fontSize: 56, fontVariantNumeric: "lining-nums", color: "#ffd59a" }}>
         <span style={foco(quandoFonte)}>{fonte}</span>

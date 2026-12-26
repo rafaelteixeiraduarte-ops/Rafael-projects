@@ -133,7 +133,7 @@ export const PalavraVale: React.FC = () => (
       <Texto linhas={["Passando por", "um vale escuro?"]} dura={94} tamanho={118} claro modo="peso" />
     </Sequence>
     <Sequence from={96} durationInFrames={240}>
-      <Versiculo dura={240} tamanho={83} tamanhoResto={83} grande={["“Mesmo quando eu", "andar por um vale de", "trevas e morte, não", "temerei perigo algum,"]} resto={["pois tu estás", "comigo...”"]} fonte="Salmo 23:4" quandoFonte={126} />
+      <Versiculo dura={240} tamanho={83} tamanhoResto={83} grande={["“Mesmo quando eu", "andar por um vale de", "trevas e morte, não", "temerei perigo algum,"]} resto={["pois tu estás", "comigo...”"]} fonte="Salmo 23:4" passo={6} quandoResto={106} quandoFonte={140} />
     </Sequence>
     <Sequence from={344} durationInFrames={108}>
       <Texto linhas={["Olhe o chão:", "Deus anda", "do seu lado."]} dura={108} tamanho={126} passo={5} claro />
