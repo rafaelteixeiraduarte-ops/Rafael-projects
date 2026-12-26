@@ -53,7 +53,7 @@ const splashes = [
   { f: 285, x: 0, n: 26, v: 24 },
 ];
 
-const Splash: React.FC<{ t: number; n: number; v: number; seed: number }> = ({ t, n, v, seed }) => {
+export const Splash: React.FC<{ t: number; n: number; v: number; seed: number }> = ({ t, n, v, seed }) => {
   if (t < 0 || t > 34) return null;
   return (
     <g>
@@ -96,7 +96,7 @@ const Reeds: React.FC<{ x: number; y: number; f: number; s: number }> = ({ x, y,
   </g>
 );
 
-const Cenario: React.FC<{ f: number }> = ({ f }) => (
+export const Cenario: React.FC<{ f: number; arco?: number }> = ({ f, arco = 1 }) => (
   <g>
     <defs>
       <linearGradient id="ceu" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ffc98f" /><stop offset="0.65" stopColor="#fff0c4" /></linearGradient>
@@ -105,7 +105,8 @@ const Cenario: React.FC<{ f: number }> = ({ f }) => (
     </defs>
     <rect width={1920} height={1080} fill="url(#ceu)" />
     {["#ff8a7a", "#ffb65c", "#ffe27a", "#9bdc8c", "#83cdec"].map((c, i) => (
-      <circle key={c} cx={960} cy={860} r={790 - i * 36} fill="none" stroke={c} strokeWidth={37} opacity={0.6} />
+      <circle key={c} cx={960} cy={860} r={790 - i * 36} fill="none" stroke={c} strokeWidth={37} opacity={0.6}
+        pathLength={1} strokeDasharray={arco < 1 ? `${arco * 0.5} 2` : undefined} transform="rotate(180 960 860)" />
     ))}
     <Cloud x={250 + f * 0.35} y={230} s={1.25} />
     <Cloud x={1610 + f * 0.25} y={330} s={1.05} />
@@ -143,13 +144,17 @@ const Letreiro: React.FC<{ text: string; from: number; to: number; f: number }> 
   );
 };
 
-export const GalochaVideo: React.FC = () => {
-  const f = useCurrentFrame();
+export const useFonte = () => {
   const [handle] = useState(() => delayRender("fonte"));
   useEffect(() => {
     const font = new FontFace("Baloo2", `url(${staticFile("baloo2-800.woff2")})`);
     font.load().then(() => { (document.fonts as unknown as Set<FontFace>).add(font); continueRender(handle); });
   }, [handle]);
+};
+
+export const GalochaVideo: React.FC = () => {
+  const f = useCurrentFrame();
+  useFonte();
   const p = poseAt(f);
   const sh = 1 - p.y / 420;
   return (
