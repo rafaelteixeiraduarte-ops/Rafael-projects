@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Intro, introSchemaDefaults } from "./compositions/Intro";
+import { AnuncioMestre, DURACAO_ANUNCIO } from "./compositions/mestre/AnuncioMestre";
 import { ChamadaFinal } from "./compositions/mestre/ChamadaFinal";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
@@ -38,6 +39,14 @@ export const RemotionRoot: React.FC = () => {
         id="MestreChamadaFinal"
         component={ChamadaFinal}
         durationInFrames={210}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="AnuncioMestre"
+        component={AnuncioMestre}
+        durationInFrames={DURACAO_ANUNCIO}
         fps={30}
         width={1080}
         height={1920}
