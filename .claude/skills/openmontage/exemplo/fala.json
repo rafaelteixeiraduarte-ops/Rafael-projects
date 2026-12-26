@@ -1,0 +1,41 @@
+{
+ "voz": "galocha",
+ "duracao": 15.695,
+ "frases": [
+  {
+   "texto": "Oi!",
+   "inicio": 0,
+   "fim": 0.465
+  },
+  {
+   "texto": "Eu sou a Galocha!",
+   "inicio": 0.745,
+   "fim": 1.9
+  },
+  {
+   "texto": "Você sabia que a capivara é o maior roedor do mundo?",
+   "inicio": 2.18,
+   "fim": 5.29
+  },
+  {
+   "texto": "Uma capivara adulta pode passar de sessenta quilos!",
+   "inicio": 5.57,
+   "fim": 8.585
+  },
+  {
+   "texto": "E ela prende a respiração por até cinco minutos debaixo d'água.",
+   "inicio": 8.865,
+   "fim": 12.565
+  },
+  {
+   "texto": "Por isso, eu adoro uma poça!",
+   "inicio": 12.845,
+   "fim": 14.62
+  },
+  {
+   "texto": "Tchau, tchau!",
+   "inicio": 14.9,
+   "fim": 15.695
+  }
+ ]
+}

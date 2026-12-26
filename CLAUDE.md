@@ -18,6 +18,10 @@ Ele trabalha pelo celular, então mensagens curtas e diretas.
 - `diagram-design` (cathrynlavery/diagram-design, MIT): diagramas e fluxos bonitos (processos, fluxogramas, organogramas, linhas do tempo, gráficos) em HTML/SVG/PNG. Use para apresentações do dia a dia.
 - `unslop` (heydamir/unslop, CC BY 4.0, crédito a Damir Sokolovsky): tira a "cara de IA" de painéis, páginas e telas, dando um visual profissional.
 - `impeccable` (pbakaus/impeccable, Apache 2.0): design de telas, sites, painéis e componentes; cria, critica, audita, refina e anima (comandos como `audit`, `critique`, `polish`, `animate`, `bolder`). Os ajudantes dela ficam em `.claude/agents/impeccable-*.md`. A checagem automática de design dela está ligada em `.claude/settings.json`: roda a cada arquivo editado e no fim de cada resposta (o programa dela é baixado do GitHub na primeira vez).
+- `voz-gratis` (feita aqui, usa o Kokoro, Apache 2.0): voz e narração grátis em português do Brasil, incluindo a voz da Galocha. É a primeira opção para qualquer fala.
+- `openmontage` (OpenMontageInc/OpenMontage, AGPL-3.0): vídeos narrados completos. O programa é baixado em `openmontage/` por `bash scripts/openmontage.sh` e não entra no Git.
+
+A personagem original do dono é a **Galocha**, uma capivara verde-água de galochas amarelas (`src/compositions/galocha/`), com os amigos Sapo e Pato. `GalochaNarra` é ela apresentando, para fundo de vídeo narrado.
 
 Os projetos do Remotion ficam em `src/`. Projetos HyperFrames ficam cada um na sua pasta dentro de `hyperframes/`.
 Antes de usar o HyperFrames, rode `npx hyperframes telemetry disable` para desligar o envio de estatísticas de uso.

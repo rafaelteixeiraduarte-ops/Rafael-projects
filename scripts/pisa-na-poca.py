@@ -1,6 +1,6 @@
 """Música original "Pisa na Poça" (letra, melodia e arranjo feitos para a Galocha).
 120 bpm, 30 compassos = 60 s. Gera a trilha e o tempo de cada sílaba.
-Precisa de: pip install numpy scipy pyworld
+Precisa de: pip install numpy scipy pyworld "setuptools<81"
 Uso: python3 scripts/pisa-na-poca.py"""
 import json, os, sys, wave
 import numpy as np

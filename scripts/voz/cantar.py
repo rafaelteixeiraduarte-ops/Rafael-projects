@@ -1,5 +1,5 @@
 """Transforma a fala (falas.wav) no canto da Galocha: encaixa cada vogal na batida e afina na melodia.
-Precisa de: pip install pyworld scipy numpy"""
+Precisa de: pip install pyworld scipy numpy "setuptools<81""""
 import os, re, sys, wave
 import numpy as np, pyworld as pw
 from scipy.signal import butter, sosfiltfilt, resample_poly

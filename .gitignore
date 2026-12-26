@@ -3,3 +3,6 @@ out/
 .DS_Store
 *.log
 __pycache__/
+
+# OpenMontage: baixado por scripts/openmontage.sh, licença AGPL, não entra no repositório
+/openmontage/

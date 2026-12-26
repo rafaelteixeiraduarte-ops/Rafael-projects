@@ -3,6 +3,7 @@ import { Intro, introSchemaDefaults } from "./compositions/Intro";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 import { GalochaVideo } from "./compositions/galocha/GalochaVideo";
 import { PisaNaPoca } from "./compositions/galocha/PisaNaPoca";
+import { GalochaNarra } from "./compositions/galocha/GalochaNarra";
 
 // Cada <Composition> é um vídeo que pode ser renderizado.
 // 16:9 para YouTube, 9:16 para Reels / Shorts / TikTok.
@@ -50,6 +51,16 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
+      />
+      <Composition
+        id="GalochaNarra"
+        component={GalochaNarra}
+        durationInFrames={90}
+        calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, props.boca.length) })}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ boca: new Array(90).fill(0.3), quadro: [30, 60] as [number, number], trocas: [30] }}
       />
     </>
   );
