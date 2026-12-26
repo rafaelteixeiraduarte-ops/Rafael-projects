@@ -47,6 +47,20 @@ import { PalavraFonte } from "./compositions/PalavraFonte";
 import { PalavraVale } from "./compositions/PalavraVale";
 import { PalavraVolta } from "./compositions/PalavraVolta";
 import { TreinoKanban } from "./compositions/TreinoKanban";
+import { PalavraCelular } from "./compositions/PalavraCelular";
+import { PalavraFofoca } from "./compositions/PalavraFofoca";
+import { PalavraCarteira } from "./compositions/PalavraCarteira";
+import { PalavraCompras } from "./compositions/PalavraCompras";
+import { PalavraEspera } from "./compositions/PalavraEspera";
+import { PalavraManha } from "./compositions/PalavraManha";
+import { PalavraGeladeira } from "./compositions/PalavraGeladeira";
+import { PalavraPausa } from "./compositions/PalavraPausa";
+import { PalavraProva } from "./compositions/PalavraProva";
+import { PalavraSaudade } from "./compositions/PalavraSaudade";
+import { PalavraChuva } from "./compositions/PalavraChuva";
+import { PalavraEmprego } from "./compositions/PalavraEmprego";
+import { PalavraVerdade } from "./compositions/PalavraVerdade";
+import { PalavraLouca } from "./compositions/PalavraLouca";
 import { PalavraAnjos } from "./compositions/PalavraAnjos";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
@@ -472,6 +486,118 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
+      />
+      <Composition
+        id="PalavraCelular"
+        component={PalavraCelular}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraFofoca"
+        component={PalavraFofoca}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraCarteira"
+        component={PalavraCarteira}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraCompras"
+        component={PalavraCompras}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraEspera"
+        component={PalavraEspera}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraManha"
+        component={PalavraManha}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraGeladeira"
+        component={PalavraGeladeira}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraPausa"
+        component={PalavraPausa}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraProva"
+        component={PalavraProva}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraSaudade"
+        component={PalavraSaudade}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraChuva"
+        component={PalavraChuva}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraEmprego"
+        component={PalavraEmprego}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraVerdade"
+        component={PalavraVerdade}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraLouca"
+        component={PalavraLouca}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
       />
     </>
   );

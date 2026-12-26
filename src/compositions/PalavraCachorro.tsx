@@ -10,7 +10,7 @@ const CHAO = 1610;
 const ESC = 1.42;
 const X = 350;
 
-const Cachorro: React.FC<{ f: number; corre: number; senta: number; bola: boolean; feliz: number }> = ({ f, corre, senta, bola, feliz }) => {
+export const Cachorro: React.FC<{ f: number; corre: number; senta: number; bola: boolean; feliz: number }> = ({ f, corre, senta, bola, feliz }) => {
   const p = f / 2.4;
   const perna = (d: number) => Math.sin(p + d) * 24 * corre;
   const abana = Math.sin(f / 1.8) * 24;
