@@ -38,6 +38,14 @@ import { PalavraPecas } from "./compositions/PalavraPecas";
 import { PalavraOuvir } from "./compositions/PalavraOuvir";
 import { PalavraVela } from "./compositions/PalavraVela";
 import { PalavraAcima } from "./compositions/PalavraAcima";
+import { PalavraLeoes } from "./compositions/PalavraLeoes";
+import { PalavraMar } from "./compositions/PalavraMar";
+import { PalavraBaleia } from "./compositions/PalavraBaleia";
+import { PalavraArca } from "./compositions/PalavraArca";
+import { PalavraMuralha } from "./compositions/PalavraMuralha";
+import { PalavraFonte } from "./compositions/PalavraFonte";
+import { PalavraVale } from "./compositions/PalavraVale";
+import { PalavraVolta } from "./compositions/PalavraVolta";
 import { PalavraAnjos } from "./compositions/PalavraAnjos";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
@@ -380,6 +388,70 @@ export const RemotionRoot: React.FC = () => {
         id="PalavraAnjos"
         component={PalavraAnjos}
         durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraLeoes"
+        component={PalavraLeoes}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraMar"
+        component={PalavraMar}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraBaleia"
+        component={PalavraBaleia}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraArca"
+        component={PalavraArca}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraMuralha"
+        component={PalavraMuralha}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraFonte"
+        component={PalavraFonte}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraVale"
+        component={PalavraVale}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraVolta"
+        component={PalavraVolta}
+        durationInFrames={600}
         fps={30}
         width={1080}
         height={1920}

@@ -21,7 +21,7 @@ const Asa: React.FC<{ cor: string; luz: string; linha: string }> = ({ cor, luz, 
     {[...PENAS].reverse().map(([a, n]) => <ellipse key={a} transform={`rotate(${a})`} cx={-n * 0.29} rx={n * 0.29} ry={16} fill={luz} />)}
   </g>
 );
-const Anjo: React.FC<{ f: number; ouro: number; abre: number; i: number }> = ({ f, ouro, abre, i }) => {
+export const Anjo: React.FC<{ f: number; ouro: number; abre: number; i: number }> = ({ f, ouro, abre, i }) => {
   const bate = Math.sin(f / 15 + i * 1.7) * 6 + (1 - abre) * -34;
   const corpo = mistura(ouro, "#04060d", "#fff3cf");
   const asa = mistura(ouro, "#04060d", "#ffdc8c");
