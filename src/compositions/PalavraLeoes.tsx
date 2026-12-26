@@ -114,7 +114,7 @@ const Cenario: React.FC = () => {
         {/* anjo */}
         <circle cx={X} cy={1180} r={420} fill="url(#haloLe)" opacity={desce * some * 0.9} />
         {desce > 0 && some > 0 ? (
-          <g transform={`translate(${X} ${1270 - 260 * (1 - desce) - 200 * (1 - some) + Math.sin(f / 18) * 8}) scale(1.08)`} opacity={Math.min(desce * 1.5, 1) * some}>
+          <g transform={`translate(${X} ${1270 - 60 * (1 - desce) - 200 * (1 - some) + Math.sin(f / 18) * 8}) scale(1.08)`} opacity={Math.min(desce * 1.5, 1) * some}>
             <Anjo f={f} ouro={1} abre={desce} i={0} />
           </g>
         ) : null}
