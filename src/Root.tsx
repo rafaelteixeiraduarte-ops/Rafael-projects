@@ -39,6 +39,16 @@ import { PalavraOuvir } from "./compositions/PalavraOuvir";
 import { PalavraVela } from "./compositions/PalavraVela";
 import { PalavraAcima } from "./compositions/PalavraAcima";
 import { PalavraAnjos } from "./compositions/PalavraAnjos";
+import { PalavraSorte } from "./compositions/PalavraSorte";
+import { PalavraPais } from "./compositions/PalavraPais";
+import { PalavraRapaz } from "./compositions/PalavraRapaz";
+import { PalavraSeguro } from "./compositions/PalavraSeguro";
+import { PalavraCadeira } from "./compositions/PalavraCadeira";
+import { PalavraTrem } from "./compositions/PalavraTrem";
+import { PalavraSaudade } from "./compositions/PalavraSaudade";
+import { PalavraParaiso } from "./compositions/PalavraParaiso";
+import { PalavraSol } from "./compositions/PalavraSol";
+import { PalavraLuta } from "./compositions/PalavraLuta";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
 // Cada <Composition> é um vídeo que pode ser renderizado.
@@ -380,6 +390,86 @@ export const RemotionRoot: React.FC = () => {
         id="PalavraAnjos"
         component={PalavraAnjos}
         durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraSorte"
+        component={PalavraSorte}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraPais"
+        component={PalavraPais}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraRapaz"
+        component={PalavraRapaz}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraSeguro"
+        component={PalavraSeguro}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraCadeira"
+        component={PalavraCadeira}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraTrem"
+        component={PalavraTrem}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraSaudade"
+        component={PalavraSaudade}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraParaiso"
+        component={PalavraParaiso}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraSol"
+        component={PalavraSol}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraLuta"
+        component={PalavraLuta}
+        durationInFrames={600}
         fps={30}
         width={1080}
         height={1920}
