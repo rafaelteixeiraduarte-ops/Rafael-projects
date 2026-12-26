@@ -37,6 +37,7 @@ import { PalavraPassaros } from "./compositions/PalavraPassaros";
 import { PalavraPecas } from "./compositions/PalavraPecas";
 import { PalavraOuvir } from "./compositions/PalavraOuvir";
 import { PalavraVela } from "./compositions/PalavraVela";
+import { PalavraAcima } from "./compositions/PalavraAcima";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
 // Cada <Composition> é um vídeo que pode ser renderizado.
@@ -361,6 +362,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PalavraVela"
         component={PalavraVela}
+        durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraAcima"
+        component={PalavraAcima}
         durationInFrames={600}
         fps={30}
         width={1080}
