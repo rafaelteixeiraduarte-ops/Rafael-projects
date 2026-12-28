@@ -160,3 +160,11 @@ Material independente, sem ligação com a Prefeitura nem com a banca.
 ### /resende
 Oi! Que bom que você vai fazer a Guarda Municipal de Resende. 🚔 Aqui está o módulo de crase, grátis: (link)
 O kit completo abre em breve. Quer que eu te avise? Já está estudando ou vai começar agora?
+
+### 12 Quanto ganha um Guarda Municipal em Resende
+Quanto ganha um Guarda Municipal em Resende? 🚔
+A previsão é de R$ 2.459,60 por mês, para 40 horas semanais. São 30 vagas previstas, de nível médio.
+O edital ainda não saiu. Quando sair, confira tudo nele.
+Você vai fazer essa prova? Comente RESENDE e receba o módulo de crase grátis.
+Perfil independente, sem ligação com a Prefeitura nem com a banca.
+#concursoresende #guardamunicipal #resenderj #concursopublico
