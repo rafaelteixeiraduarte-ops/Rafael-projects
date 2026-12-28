@@ -50,7 +50,7 @@ Comente CRASE e eu mando o módulo por mensagem: 7 páginas, 10 questões e gaba
 #concursopublico #portuguesparaconcursos #materialgratis
 
 ### 10 Kit
-O Kit Guarda de Resende está aberto: 11 módulos, 120 questões inéditas comentadas, 9 mapas mentais, 48 flashcards e plano de estudo.
+O Kit Guarda Municipal de Resende está aberto: 11 módulos, 120 questões inéditas comentadas, 9 mapas mentais, 48 flashcards e plano de estudo.
 O edital ainda não foi publicado. O kit cobre a base que costuma cair e deve ser comparado com o programa oficial quando ele sair.
 Material independente, sem ligação com a Prefeitura.
 Link na bio.
@@ -70,7 +70,7 @@ Oi! Aqui está o módulo de crase. Faça as 10 questões e me conte quantas acer
 O kit tem 11 módulos (Português, Matemática, Constituição, Leis da Guarda, Leis de Resende e Conheça Resende), 9 mapas mentais, 48 flashcards e plano de 8 semanas. Custa R$ 47. O simulado de 40 questões é opcional, por mais R$ 19. O edital ainda não saiu, então o conteúdo pode mudar. Aqui está o link:
 
 ### /edital
-O edital da Guarda de Resende ainda não foi publicado. Quando sair, aviso você. O site oficial é o da Prefeitura de Resende.
+O edital da Guarda Municipal de Resende ainda não foi publicado. Quando sair, aviso você. O site oficial é o da Prefeitura de Resende.
 
 ## Página de venda
 
@@ -131,7 +131,7 @@ Você tem 7 dias para pedir o dinheiro de volta.
 (Só use se o limite estiver ligado na loja.)
 
 **Outros títulos para testar**
-- Guarda de Resende: a lei da cidade, a Constituição de 2026 e 120 questões
+- Guarda Municipal de Resende: a lei da cidade, a Constituição de 2026 e 120 questões
 - Uma hora por dia, 8 semanas, com as leis de Resende
 
 ## Roteiros de vídeo de 30 segundos
@@ -158,5 +158,5 @@ Material independente, sem ligação com a Prefeitura nem com a banca.
 #concursoresende #guardamunicipal #resenderj #concursopublico
 
 ### /resende
-Oi! Que bom que você vai fazer a Guarda de Resende. 🚔 Aqui está o módulo de crase, grátis: (link)
+Oi! Que bom que você vai fazer a Guarda Municipal de Resende. 🚔 Aqui está o módulo de crase, grátis: (link)
 O kit completo abre em breve. Quer que eu te avise? Já está estudando ou vai começar agora?

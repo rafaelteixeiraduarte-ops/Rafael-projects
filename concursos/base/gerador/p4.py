@@ -49,7 +49,7 @@ qs=[
 cor=[4,7,10,15,20,25,30,35,40]
 modulo('guarda/02-simulado','Guarda Municipal de Resende','Simulado','40','40 questões inéditas, 4 alternativas e 3 horas de prova. Com gabarito comentado.',[
 ('Como fazer este simulado',
- '<p>O edital da Guarda de Resende ainda não saiu. Este simulado segue o formato que o <b>IGECS</b>, a banca contratada, anunciou para a Guarda de Monte Mor (SP), em dezembro de 2026: <b class="c">40 questões, 4 alternativas e 3 horas</b>. A divisão por matéria é nossa.</p>'
+ '<p>O edital da Guarda Municipal de Resende ainda não saiu. Este simulado segue o formato que o <b>IGECS</b>, a banca contratada, anunciou para a Guarda Municipal de Monte Mor (SP), em dezembro de 2026: <b class="c">40 questões, 4 alternativas e 3 horas</b>. A divisão por matéria é nossa.</p>'
  +tab([['Português','1 a 10'],['Matemática e raciocínio lógico','11 a 20'],['Leis de Resende e município','21 a 30'],['Guarda Municipal e Constituição','31 a 40']],['Matéria','Questões'],60)
  +'<h3>Regras</h3><ul><li>Separe 3 horas, sem celular e sem consulta.</li><li>Marque tudo na folha de respostas antes de ver o gabarito.</li><li>Depois, corrija e anote o motivo de cada erro.</li></ul>'
  +'<h3>Seu resultado</h3>'+tab([['Português','','','' ],['Matemática','','',''],['Leis de Resende','','',''],['Guarda','','',''],['<b>Total</b>','','','']],['Matéria','Acertos','Faltou estudar','Errei por pressa'],34)

@@ -43,11 +43,11 @@ export const AnuncioResende: React.FC = () => (
     <Audio src={staticFile("vespera/anuncio-trilha.wav")} />
     <Cena i={0}>
       <AbsoluteFill style={{ background: AZUL, color: "#fff", fontFamily: "GabaritoVespera", padding: "300px 150px 430px 88px" }}>
-        <div style={{ ...h1, fontSize: 148 }}>Vai fazer a Guarda de Resende?</div>
+        <div style={{ ...h1, fontSize: 122 }}>Vai fazer a Guarda Municipal de Resende?</div>
         <Entra de={18} style={texto}>
           Tem material feito para esse concurso.
         </Entra>
-        <Figura nome="police-car" de={-16} tam={470} style={{ position: "absolute", right: 170, top: 1010 }} />
+        <Figura nome="police-car" de={-16} tam={470} style={{ position: "absolute", right: 170, top: 1040 }} />
       </AbsoluteFill>
     </Cena>
     <Cena i={1}>

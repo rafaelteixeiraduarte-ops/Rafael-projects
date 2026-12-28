@@ -113,8 +113,7 @@ const Pergunta: React.FC<P> = ({ n, fundo, figura, pergunta, opcoes, certa, porq
   const resta = 3 - Math.floor((f - 45) / 30);
   return (
     <Tela fundo={fundo}>
-      <Entra style={{ fontSize: 48, fontWeight: 700 }}>Pergunta {n} de 3</Entra>
-      <Entra de={4} style={{ ...h1, fontSize: 92, marginTop: 24, minHeight: 280 }}>
+      <Entra de={4} style={{ ...h1, fontSize: 100, minHeight: 310 }}>
         {pergunta}
       </Entra>
       <div style={{ display: "grid", gap: 26, marginTop: 40 }}>
@@ -144,18 +143,18 @@ const Pergunta: React.FC<P> = ({ n, fundo, figura, pergunta, opcoes, certa, porq
           );
         })}
       </div>
-      <div style={{ position: "absolute", left: 88, right: 150, top: 1130, height: 340 }}>
+      <div style={{ position: "absolute", left: 88, right: 150, top: 1115, height: 290 }}>
         {abriu ? (
           <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
             <Entra de={REVELA + 4} style={{ fontSize: 54, lineHeight: 1.2, fontWeight: 600, flex: 1 }}>
               {porque}
             </Entra>
-            <Figura nome={figura} de={REVELA + 2} tam={270} />
+            <Figura nome={figura} de={REVELA + 2} tam={250} />
           </div>
         ) : f >= 45 ? (
           <div
             style={{
-              fontSize: 260,
+              fontSize: 240,
               lineHeight: 1.1,
               fontWeight: 900,
               textAlign: "center",
@@ -165,6 +164,10 @@ const Pergunta: React.FC<P> = ({ n, fundo, figura, pergunta, opcoes, certa, porq
             {resta}
           </div>
         ) : null}
+      </div>
+      <div style={{ position: "absolute", left: 88, right: 150, top: 1420, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <Logo acento="#c8321f" tam={64} />
+        <span style={{ fontSize: 46, fontWeight: 700 }}>{n} de 3</span>
       </div>
     </Tela>
   );
@@ -205,11 +208,11 @@ export const ReelResende: React.FC = () => (
     <Audio src={staticFile("vespera/resende-trilha.wav")} />
     <Sequence durationInFrames={ABERTURA + 15}>
       <AbsoluteFill style={{ background: AZUL, color: "#fff", fontFamily: "GabaritoVespera", padding: "300px 150px 430px 88px" }}>
-        <div style={{ ...h1, fontSize: 150 }}>Você passa na prova de Resende?</div>
+        <div style={{ ...h1, fontSize: 122 }}>Você passa na Guarda Municipal de Resende?</div>
         <Entra de={18} style={{ fontSize: 66, fontWeight: 600, marginTop: 44, lineHeight: 1.2 }}>
           3 perguntas. 3 segundos cada.
         </Entra>
-        <Figura nome="police-car" de={-16} tam={470} style={{ position: "absolute", right: 170, top: 1010 }} />
+        <Figura nome="police-car" de={-16} tam={470} style={{ position: "absolute", right: 170, top: 1040 }} />
       </AbsoluteFill>
     </Sequence>
     {PERGUNTAS.map((p, i) => (

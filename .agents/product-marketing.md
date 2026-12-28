@@ -5,7 +5,7 @@
 
 ## Produto
 **Em uma linha:** material de concurso em PDF, curto e ilustrado, com as leis da cidade.
-**Produto atual:** Kit Guarda de Resende: 11 módulos, 120 questões comentadas, 9 mapas mentais, 48 flashcards, plano de 8 semanas.
+**Produto atual:** Kit Guarda Municipal de Resende: 11 módulos, 120 questões comentadas, 9 mapas mentais, 48 flashcards, plano de 8 semanas.
 **Preço:** R$ 47. Pré-venda R$ 37 para as 20 primeiras vendas. Simulado de 40 questões por mais R$ 19.
 **Grátis:** módulo de crase, em troca do contato.
 **Venda:** Kiwify primeiro.
@@ -14,7 +14,7 @@
 Adulto com ensino médio, trabalha de dia, estuda à noite no celular, parou de estudar há anos.
 
 ## Concorrentes
-Apostilas em PDF de concursos parecidos: R$ 36 a R$ 62. Há curso online para a Guarda de Resende. Material grátis na internet.
+Apostilas em PDF de concursos parecidos: R$ 36 a R$ 62. Há curso online para a Guarda Municipal de Resende. Material grátis na internet.
 
 ## O que é só nosso
 - Lei Orgânica e Estatuto de Resende em 12 páginas, com o número de cada artigo.
