@@ -147,3 +147,16 @@ Você tem 7 dias para pedir o dinheiro de volta.
 2. Mostre: 10% é 8.
 3. Mostre: 5% é a metade, 4.
 4. Mostre: 8 mais 4, 12. Fale: "Agora você: 15% de 240."
+
+## Reel: anúncio do material de Resende
+
+Vai fazer o concurso da Guarda Municipal de Resende? 🚔
+Fiz um material só para ele: leis da cidade, Português, Matemática, Direito, mapas mentais e 120 questões comentadas.
+O edital ainda não saiu, então dá tempo de começar. Quando sair, compare com o programa oficial.
+Comente RESENDE e receba o módulo de crase grátis.
+Material independente, sem ligação com a Prefeitura nem com a banca.
+#concursoresende #guardamunicipal #resenderj #concursopublico
+
+### /resende
+Oi! Que bom que você vai fazer a Guarda de Resende. 🚔 Aqui está o módulo de crase, grátis: (link)
+O kit completo abre em breve. Quer que eu te avise? Já está estudando ou vai começar agora?
