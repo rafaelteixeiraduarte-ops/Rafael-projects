@@ -17,4 +17,4 @@ Leis especiais: Maria da Penha 10, ECA 7, SUSP 7, crimes ambientais 7, trânsito
 
 Peso no estado: Angra dos Reis, Edital nº 01/2026 (IDIB), item 14.1: específicos 20 questões com peso 2; Administrativo e Constitucional 20; Português 10; Lógica 5; Informática 5.
 
-**Falta no kit:** leis especiais, Informática, Penal e Processual, Administrativo, ortografia e acentuação.
+**No kit desde 28/12/2026:** leis especiais (2 módulos), Informática, Penal, Administrativo e ortografia. Com isso, o kit cobre as matérias de 361 das 400 questões. Ficam fora: rotina da Guarda e outros (22) e atualidades (17).

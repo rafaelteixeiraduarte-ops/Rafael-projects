@@ -50,7 +50,7 @@ Comente CRASE e eu mando o módulo por mensagem: 7 páginas, 10 questões e gaba
 #concursopublico #portuguesparaconcursos #materialgratis
 
 ### 10 Kit
-O Kit Guarda Municipal de Resende está aberto: 11 módulos, 120 questões inéditas comentadas, 9 mapas mentais, 48 flashcards, plano de estudo e edital verticalizado.
+O Kit Guarda Municipal de Resende está aberto: 17 módulos, 192 questões inéditas comentadas, 9 mapas mentais, 48 flashcards, plano de estudo e edital verticalizado.
 O edital ainda não foi publicado. O kit cobre a base que costuma cair e deve ser comparado com o programa oficial quando ele sair.
 Material independente, sem ligação com a Prefeitura.
 Link na bio.
@@ -67,7 +67,7 @@ Quer testar antes? Comente CRASE e receba um módulo grátis.
 Oi! Aqui está o módulo de crase. Faça as 10 questões e me conte quantas acertou. Qual prova você vai fazer? Posso te mandar mais material por aqui?
 
 ### /kit
-O kit tem 11 módulos (Português, Matemática, Constituição, Leis da Guarda, Leis de Resende e Conheça Resende), 9 mapas mentais, 48 flashcards, plano de 8 semanas e edital verticalizado (versão antes do edital). Custa R$ 47. O simulado de 40 questões é opcional, por mais R$ 19. O edital ainda não saiu, então o conteúdo pode mudar. Aqui está o link:
+O kit tem 17 módulos (Português, Matemática, Informática, Constituição, Penal, Administrativo, leis especiais, Leis da Guarda, Leis de Resende e Conheça Resende), 9 mapas mentais, 48 flashcards, plano de 8 semanas e edital verticalizado (versão antes do edital). Custa R$ 47. O simulado de 40 questões é opcional, por mais R$ 19. O edital ainda não saiu, então o conteúdo pode mudar. Aqui está o link:
 
 ### /edital
 O edital da Guarda Municipal de Resende ainda não foi publicado. Quando sair, aviso você. O site oficial é o da Prefeitura de Resende.
@@ -95,13 +95,15 @@ A Emenda nº 142, de dezembro de 2026, mudou o artigo 144. O módulo mostra como
 São 9 mapas mentais, com uma figura em cada linha.
 
 **O que vem no kit**
-- Português: 6 módulos (crase, concordância, interpretação, pontuação, regência e pronomes)
+- Português: 7 módulos (crase, concordância, interpretação, pontuação, regência, pronomes e ortografia)
+- Leis especiais: 2 módulos (Maria da Penha, ECA, racismo, crimes ambientais, SUSP, armas, drogas, abuso de autoridade e trânsito)
+- Direito Penal, Direito Administrativo e Informática
 - Matemática e raciocínio lógico
 - Constituição: artigos 5º, 37 e 41
 - Leis da Guarda
 - Leis de Resende
 - Conheça Resende: história e geografia
-- 120 questões com gabarito comentado
+- 192 questões com gabarito comentado
 - 9 mapas mentais, 48 flashcards, plano de 8 semanas e edital verticalizado (versão antes do edital)
 
 **Simulado, por mais R$ 19**
@@ -131,7 +133,7 @@ Você tem 7 dias para pedir o dinheiro de volta.
 (Só use se o limite estiver ligado na loja.)
 
 **Outros títulos para testar**
-- Guarda Municipal de Resende: a lei da cidade, a Constituição de 2026 e 120 questões
+- Guarda Municipal de Resende: a lei da cidade, a Constituição de 2026 e 192 questões
 - Uma hora por dia, 8 semanas, com as leis de Resende
 
 ## Roteiros de vídeo de 30 segundos
@@ -151,7 +153,7 @@ Você tem 7 dias para pedir o dinheiro de volta.
 ## Reel: anúncio do material de Resende
 
 Vai fazer o concurso da Guarda Municipal de Resende? 🚔
-Fiz um material só para ele: leis da cidade, Português, Matemática, Direito, mapas mentais e 120 questões comentadas.
+Fiz um material só para ele: leis da cidade, Português, Matemática, Direito, mapas mentais e 192 questões comentadas.
 O edital ainda não saiu, então dá tempo de começar. Quando sair, compare com o programa oficial.
 Comente RESENDE e receba o módulo de crase grátis.
 Material independente, sem ligação com a Prefeitura nem com a banca.

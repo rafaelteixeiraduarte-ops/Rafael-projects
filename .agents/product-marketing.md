@@ -5,7 +5,7 @@
 
 ## Produto
 **Em uma linha:** material de concurso em PDF, curto e ilustrado, com as leis da cidade.
-**Produto atual:** Kit Guarda Municipal de Resende: 11 módulos, 120 questões comentadas, 9 mapas mentais, 48 flashcards, plano de 8 semanas, edital verticalizado (o que mais cai, peso, cronograma; versão antes do edital).
+**Produto atual:** Kit Guarda Municipal de Resende: 17 módulos, 192 questões comentadas, 9 mapas mentais, 48 flashcards, plano de 8 semanas, edital verticalizado (o que mais cai, peso, cronograma; versão antes do edital).
 **Preço:** R$ 47. Pré-venda R$ 37 para as 20 primeiras vendas. Simulado de 40 questões por mais R$ 19.
 **Grátis:** módulo de crase, em troca do contato.
 **Venda:** Kiwify primeiro.
