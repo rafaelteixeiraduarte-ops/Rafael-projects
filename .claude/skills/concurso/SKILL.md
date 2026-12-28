@@ -60,6 +60,14 @@ Regras prontas na pasta: visual em `concursos/base/estilo.css`, PDF com `node co
 
 Peso na prova x dificuldade da pessoa. Revisão em 1, 7 e 30 dias. Questão desde o primeiro dia. Simulado com tempo a cada 2 semanas. Semana com folga, porque a pessoa trabalha. Se a Guarda exigir teste físico, treino entra no plano, com aviso de procurar médico.
 
+### Edital verticalizado
+
+Todo kit leva um. Uma linha por assunto, com a página do módulo e quadros para marcar: li, fiz questões, revisei em 1, 7 e 30 dias.
+
+- Gerador: `concursos/base/gerador/p8.py`. Saída: `concursos/extras/edital-verticalizado`.
+- Antes do edital: a capa diz "Versão antes do edital" e as linhas são só os assuntos do kit.
+- Edital publicado: copie o programa oficial **na ordem e com as palavras do edital**, mude `OFICIAL` para `True`, mostre questões e peso por disciplina e marque "não está no kit" onde faltar. Refaça a cada retificação.
+
 ## 7. Escolher o próximo concurso
 
 Dê nota de 1 a 5 e mostre a conta: gente interessada, tempo até a prova, quanto do nosso material já serve, concorrência, facilidade de achar as leis. Prefira edital com 45 dias ou mais até a prova. Guarda de outra cidade reaproveita Português, Matemática, Constituição e Lei nº 13.022; só a lei local muda.

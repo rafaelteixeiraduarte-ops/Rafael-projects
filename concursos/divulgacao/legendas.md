@@ -50,7 +50,7 @@ Comente CRASE e eu mando o módulo por mensagem: 7 páginas, 10 questões e gaba
 #concursopublico #portuguesparaconcursos #materialgratis
 
 ### 10 Kit
-O Kit Guarda Municipal de Resende está aberto: 11 módulos, 120 questões inéditas comentadas, 9 mapas mentais, 48 flashcards e plano de estudo.
+O Kit Guarda Municipal de Resende está aberto: 11 módulos, 120 questões inéditas comentadas, 9 mapas mentais, 48 flashcards, plano de estudo e edital verticalizado.
 O edital ainda não foi publicado. O kit cobre a base que costuma cair e deve ser comparado com o programa oficial quando ele sair.
 Material independente, sem ligação com a Prefeitura.
 Link na bio.
@@ -67,7 +67,7 @@ Quer testar antes? Comente CRASE e receba um módulo grátis.
 Oi! Aqui está o módulo de crase. Faça as 10 questões e me conte quantas acertou. Qual prova você vai fazer? Posso te mandar mais material por aqui?
 
 ### /kit
-O kit tem 11 módulos (Português, Matemática, Constituição, Leis da Guarda, Leis de Resende e Conheça Resende), 9 mapas mentais, 48 flashcards e plano de 8 semanas. Custa R$ 47. O simulado de 40 questões é opcional, por mais R$ 19. O edital ainda não saiu, então o conteúdo pode mudar. Aqui está o link:
+O kit tem 11 módulos (Português, Matemática, Constituição, Leis da Guarda, Leis de Resende e Conheça Resende), 9 mapas mentais, 48 flashcards, plano de 8 semanas e edital verticalizado (versão antes do edital). Custa R$ 47. O simulado de 40 questões é opcional, por mais R$ 19. O edital ainda não saiu, então o conteúdo pode mudar. Aqui está o link:
 
 ### /edital
 O edital da Guarda Municipal de Resende ainda não foi publicado. Quando sair, aviso você. O site oficial é o da Prefeitura de Resende.
@@ -102,7 +102,7 @@ São 9 mapas mentais, com uma figura em cada linha.
 - Leis de Resende
 - Conheça Resende: história e geografia
 - 120 questões com gabarito comentado
-- 9 mapas mentais, 48 flashcards e plano de 8 semanas
+- 9 mapas mentais, 48 flashcards, plano de 8 semanas e edital verticalizado (versão antes do edital)
 
 **Simulado, por mais R$ 19**
 40 questões, 4 alternativas, 3 horas, folha de respostas e gabarito comentado.
