@@ -62,6 +62,15 @@ O dono não tem computador aberto. Depois de renderizar:
 - Faça commit do código (não do vídeo, `out/` está no `.gitignore`).
 - Para ele assistir, copie o `.mp4` final para `videos/` (se tiver menos de 50 MB) e faça commit, ou explique onde baixar.
 
+## Revisão antes de entregar (sempre, sem o dono pedir)
+
+- Rode o `impeccable detect` nos arquivos alterados e corrija até zerar. Ele lê só parte dos arquivos `.tsx`, então olhe também os quadros.
+- Vídeo: veja quadros a cada meio segundo e as trocas de cena; procure texto cortado, tela parada ou vazia. O volume deve ficar perto de -14 LUFS.
+- Reels: nada importante nos 250 px de cima, nos 430 px de baixo e nos 150 px da direita.
+- Posts 4:5: tudo dentro do quadrado central, porque o Instagram pode cortar.
+- Confira nomes, números e leis na fonte oficial. O concurso é "Guarda Municipal de Resende".
+- Junto com cada post ou vídeo, mande: legenda pronta, hashtags, capa, sugestão de horário e resposta para o direct.
+
 ## Licença do Remotion
 
 Remotion é grátis para pessoas físicas e empresas com até 3 funcionários. Empresas maiores precisam de licença paga.

@@ -63,6 +63,29 @@ export const Figura: React.FC<{ nome: string; de?: number; tam?: number; style?:
   );
 };
 
+// A viatura aponta para a esquerda: entra pela direita e atravessa a tela.
+export const Viatura: React.FC = () => {
+  const f = useCurrentFrame();
+  const x = interpolate(f, [0, 22, 74, 100], [560, 440, 250, -620], { ...lim, easing: Easing.bezier(0.45, 0, 0.55, 1) });
+  const luz = Math.floor(f / 8) % 2;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 1010, translate: `${x}px ${Math.abs(Math.sin(f / 3)) * -8}px` }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 159,
+          top: 30,
+          width: 200,
+          height: 200,
+          borderRadius: "50%",
+          background: `radial-gradient(circle, ${luz ? "rgba(255,70,80,.75)" : "rgba(80,150,255,.75)"}, transparent 68%)`,
+        }}
+      />
+      <Img src={staticFile("vespera/police-car.svg")} style={{ width: 480, height: 480, position: "relative" }} />
+    </div>
+  );
+};
+
 export const Logo: React.FC<{ acento: string; tam?: number }> = ({ acento, tam = 76 }) => (
   <span style={{ fontSize: tam, fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1 }}>
     v
@@ -210,9 +233,10 @@ export const ReelResende: React.FC = () => (
       <AbsoluteFill style={{ background: AZUL, color: "#fff", fontFamily: "GabaritoVespera", padding: "300px 150px 430px 88px" }}>
         <div style={{ ...h1, fontSize: 122 }}>Você passa na Guarda Municipal de Resende?</div>
         <Entra de={18} style={{ fontSize: 66, fontWeight: 600, marginTop: 44, lineHeight: 1.2 }}>
-          3 perguntas. 3 segundos cada.
+          3 perguntas.
+          <br />3 segundos cada.
         </Entra>
-        <Figura nome="police-car" de={-16} tam={470} style={{ position: "absolute", right: 170, top: 1040 }} />
+        <Viatura />
       </AbsoluteFill>
     </Sequence>
     {PERGUNTAS.map((p, i) => (
