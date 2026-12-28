@@ -10,7 +10,7 @@ await p.evaluate(({marca,dono})=>{const lg=()=>{const s=document.createElement('
 const k=marca.nome.indexOf('é');if(k<0)s.textContent=marca.nome;else{const e=document.createElement('span');e.className='ac';e.textContent='e';s.append(marca.nome.slice(0,k),e,marca.nome.slice(k+1))}return s};
 document.querySelectorAll('.capa').forEach(c=>c.append(lg()));document.querySelectorAll('.pe').forEach(c=>c.append(lg()));
 if(dono)document.querySelectorAll('.pg').forEach(g=>{const x=document.createElement('div');x.className='dono';x.textContent='Cópia de '+dono+'. Uso pessoal. Compartilhar ou revender é proibido.';g.append(x)})},{marca,dono});
-await p.evaluate(()=>document.fonts.ready);
+await p.evaluate(()=>{const w=document.createTreeWalker(document.body,4);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/R\$ (?=\d)/g,'R$\u00a0').replace(/(nº|art\.|arts\.|Art\.|§) (?=\d)/g,'$1\u00a0');return document.fonts.ready});
 const ruins=await p.evaluate(()=>[...document.querySelectorAll('.pg')].map((g,i)=>{const pe=g.querySelector('.pe');const lim=pe?pe.getBoundingClientRect().top:g.getBoundingClientRect().bottom;
 const m=Math.max(...[...g.children].filter(x=>x!==pe&&x.tagName!=='svg'&&!x.matches('.lg,.dono')).map(x=>x.getBoundingClientRect().bottom));
 const largo=[...g.querySelectorAll('h1,h2,h3,p,td,th,li,.conta,.k')].some(x=>x.scrollWidth>x.clientWidth+1||x.getBoundingClientRect().right>g.getBoundingClientRect().right-20)||[...g.querySelectorAll('.k')].some(x=>x.scrollHeight>x.clientHeight+1)||[...g.querySelectorAll('.col')].some(x=>x.scrollHeight>x.clientHeight+1);

@@ -38,14 +38,14 @@ td{padding:2.3mm 3mm 2.3mm 0;border-bottom:.5pt solid var(--linha);vertical-alig
 .capa .lg{position:absolute;left:20mm;bottom:17mm;font-size:30pt}
 .capa .lg .ac::before{background:#ff6a4d}
 .pe .lg{font-size:12pt;position:absolute;left:50%;transform:translateX(-50%);bottom:0}
-.dono{position:absolute;left:20mm;right:20mm;bottom:5.5mm;font:500 8pt Gabarito;text-align:center}
+.dono{position:absolute;left:20mm;right:20mm;bottom:5.5mm;font:500 9.5pt Gabarito;text-align:center}
 /* mapa mental */
 @page mapa{size:297mm 210mm;margin:0}
 .mapa{page:mapa;width:297mm;height:210mm;padding:12mm 12mm 18mm}
 .mapa .galhos{position:absolute;inset:0;width:297mm;height:210mm}
 .mapa .lados{position:relative;height:178mm;display:grid;grid-template-columns:104mm 1fr 104mm}
 .mapa .col{display:flex;flex-direction:column;justify-content:space-around}
-.mapa .meio{display:flex;align-items:center;justify-content:center}
+.mapa .col,.mapa .meio{grid-row:1}.mapa .meio{grid-column:2;display:flex;align-items:center;justify-content:center}
 .mapa .miolo{width:62mm;height:62mm;flex:none;border-radius:50%;background:var(--tinta);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;padding:3mm;text-align:center;position:relative}
 .mapa .miolo .f{width:31mm;height:31mm}
 .mapa .miolo h2{margin:0;font-size:18pt;letter-spacing:-.01em}
@@ -69,5 +69,6 @@ td{padding:2.3mm 3mm 2.3mm 0;border-bottom:.5pt solid var(--linha);vertical-alig
 .cards .k .fig{position:absolute;right:6mm;bottom:10mm;width:25mm;height:25mm;color:var(--cor)}
 .cards .k small{font:500 9.5pt Gabarito;display:flex;justify-content:space-between}
 ul{padding-left:5mm}li{margin-bottom:1.3mm}
-.cred{position:absolute;right:20mm;bottom:12mm;font:500 8pt Gabarito,sans-serif}
+.cred{position:absolute;right:20mm;bottom:12mm;font:500 9.5pt Gabarito,sans-serif}
 .cred.dentro{bottom:24mm;left:20mm;right:auto}
+.tf{padding-right:24mm;min-height:9mm}.tfig{position:absolute;right:20mm;top:12mm;width:19mm;height:19mm}.pg:not(.capa):not(.mapa)>table:first-of-type{clear:both}

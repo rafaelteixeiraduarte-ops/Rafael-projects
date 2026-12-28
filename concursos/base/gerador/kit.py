@@ -1,4 +1,5 @@
 import os
+from titulos import tit
 R='/home/user/Rafael-projects/concursos/'
 def tab(rows,head=None,w=None):
     o='<table>'
@@ -11,7 +12,7 @@ REV='<h3>Quando revisar</h3><p>Refaça as questões erradas depois de 1 dia, 7 d
 def modulo(pasta,rot,nome,letra,sub,paginas,qs,cortes,extra='',seo='Português para concursos',letra_css='',antes={},gcortes=None):
     """qs: (enunciado, [opcoes, a certa com *] | True | False, comentario)"""
     pags=[f'<section class="pg capa"><p class="rot">{rot}</p><div class="letra"{letra_css}>{letra}</div><h1{extra}>{nome}</h1><p class="sub">{sub}</p></section>']
-    corpo=[f'<h2>{t}</h2>\n{b}' for t,b in paginas]
+    corpo=[f'{tit(t)}\n{b}' for t,b in paginas]
     keys=[];blk=[]
     for i,(e,o,c) in enumerate(qs,1):
         if isinstance(o,bool):
@@ -23,11 +24,11 @@ def modulo(pasta,rot,nome,letra,sub,paginas,qs,cortes,extra='',seo='Português p
         keys.append(k);blk.append(antes.get(i,'')+h)
     a=0
     for n,z in enumerate(cortes):
-        corpo.append((f'<h2>{len(qs)} questões inéditas</h2>\n' if n==0 else '')+'\n'.join(blk[a:z]));a=z
+        corpo.append((tit(f'{len(qs)} questões inéditas')+'\n' if n==0 else '')+'\n'.join(blk[a:z]));a=z
     assert a==len(qs)
     gc=gcortes or [len(qs)];a=0
     for n,z in enumerate(gc):
-        corpo.append(f'<h2>Gabarito comentado{", continuação" if n else ""}</h2>\n'+'\n'.join(f'<div class="g"><strong>{i+1}. {keys[i]}</strong><p>{qs[i][2]}</p></div>' for i in range(a,z)));a=z
+        corpo.append(tit('Gabarito comentado'+(', continuação' if n else ''))+'\n'+'\n'.join(f'<div class="g"><strong>{i+1}. {keys[i]}</strong><p>{qs[i][2]}</p></div>' for i in range(a,z)));a=z
     for n,b in enumerate(corpo,2): pags.append(f'<section class="pg">{b}\n<div class="pe"><span>{nome.replace("<br>"," ")}</span><span>{n}</span></div></section>')
     d=R+pasta; os.makedirs(d,exist_ok=True)
     open(d+'/modulo.html','w').write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>{nome.replace("<br>"," ")}: {seo}</title><link rel="stylesheet" href="../../base/estilo.css"></head><body>\n'+'\n\n'.join(pags)+'\n</body></html>\n')

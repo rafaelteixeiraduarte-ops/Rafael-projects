@@ -1,0 +1,7 @@
+// Gera as imagens de divulgacao/posts.html. Uso: node concursos/base/posts.cjs
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
+(async()=>{const d=path.join(__dirname,'../divulgacao');fs.mkdirSync(d+'/marca',{recursive:true});const b=await chromium.launch();const p=await b.newPage({viewport:{width:1700,height:1400}});
+await p.goto('file://'+d+'/posts.html');await p.evaluate(()=>document.fonts.ready);
+for(const s of await p.$$('.s')){const a=await s.getAttribute('data-a');
+const r=await s.evaluate(e=>{const pe=e.querySelector('.pe');if(!pe)return 99;const l=pe.getBoundingClientRect().top;return Math.round(l-Math.max(...[...e.children].filter(x=>x!==pe).map(x=>x.getBoundingClientRect().bottom)))});
+if(r<20){console.log('APERTADO',a,r);process.exitCode=1}await s.screenshot({path:path.join(d,'posts',a+'.png')})}await b.close()})()
