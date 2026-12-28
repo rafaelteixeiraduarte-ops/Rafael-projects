@@ -50,7 +50,7 @@ Comente CRASE e eu mando o módulo por mensagem: 7 páginas, 10 questões e gaba
 #concursopublico #portuguesparaconcursos #materialgratis
 
 ### 10 Kit
-O Kit Guarda Municipal de Resende está aberto: 17 módulos, 192 questões inéditas comentadas, 9 mapas mentais, 48 flashcards, plano de estudo e edital verticalizado.
+O Kit Guarda Municipal de Resende está aberto: 17 módulos, 192 questões inéditas comentadas, 19 mapas mentais, 96 flashcards, plano de estudo e edital verticalizado.
 O edital ainda não foi publicado. O kit cobre a base que costuma cair e deve ser comparado com o programa oficial quando ele sair.
 Material independente, sem ligação com a Prefeitura.
 Link na bio.
@@ -61,13 +61,27 @@ Esta é uma página de verdade do kit. A Lei Orgânica e o Estatuto de Resende e
 Quer testar antes? Comente CRASE e receba um módulo grátis.
 #concursoresende #guardamunicipal #leiorganica
 
+### 13 Caderno de questões
+Você marcou qual? Quem oferece dinheiro é o particular: corrupção ativa. O funcionário que pede ou recebe comete a passiva.
+Esta é uma das 200 questões do Caderno Guarda Municipal de Resende. Todas inéditas, com 4 alternativas e gabarito comentado, divididas pelo que mais caiu em 7 provas de Guarda de outras cidades.
+O edital ainda não foi publicado. Material independente, sem ligação com a Prefeitura.
+Custa R$ 29. Link na bio.
+#guardamunicipal #questoesdeconcurso #direitopenal #concursoresende
+(Capa: 13-caderno-1. Horário: terça ou quarta, entre 19h e 21h. Poste só com a loja aberta.)
+
 ## Mensagens do WhatsApp
 
 ### /crase
 Oi! Aqui está o módulo de crase. Faça as 10 questões e me conte quantas acertou. Qual prova você vai fazer? Posso te mandar mais material por aqui?
 
 ### /kit
-O kit tem 17 módulos (Português, Matemática, Informática, Constituição, Penal, Administrativo, leis especiais, Leis da Guarda, Leis de Resende e Conheça Resende), 9 mapas mentais, 48 flashcards, plano de 8 semanas e edital verticalizado (versão antes do edital). Custa R$ 47. O simulado de 40 questões é opcional, por mais R$ 19. O edital ainda não saiu, então o conteúdo pode mudar. Aqui está o link:
+O kit tem 17 módulos (Português, Matemática, Informática, Constituição, Penal, Administrativo, leis especiais, Leis da Guarda, Leis de Resende e Conheça Resende), 19 mapas mentais, 96 flashcards, plano de 8 semanas e edital verticalizado (versão antes do edital). Custa R$ 47. O simulado de 40 questões é opcional, por mais R$ 19. O edital ainda não saiu, então o conteúdo pode mudar. Aqui está o link:
+
+### /caderno
+O caderno tem 200 questões inéditas, com 4 alternativas e gabarito comentado: Português, Matemática, Informática, Constituição, Penal, Administrativo, leis especiais, Leis da Guarda e Resende. Nenhuma repete as do kit nem as do simulado. É em PDF e custa R$ 29. O edital ainda não saiu, então o conteúdo pode mudar. Aqui está o link:
+
+### /kit ou caderno?
+O kit ensina a matéria e tem 192 questões. O caderno é só treino, com outras 200. Se você está começando, vá de kit. Se já tem apostila, vá de caderno. Quer que eu te ajude a escolher?
 
 ### /edital
 O edital da Guarda Municipal de Resende ainda não foi publicado. Quando sair, aviso você. O site oficial é o da Prefeitura de Resende.
@@ -92,7 +106,7 @@ Quantos votos derrubam um veto? Quando o Prefeito precisa de licença para viaja
 A Emenda nº 142, de dezembro de 2026, mudou o artigo 144. O módulo mostra como era e como ficou.
 
 **Mapas que dá para lembrar**
-São 9 mapas mentais, com uma figura em cada linha.
+São 19 mapas mentais, com uma figura em cada linha.
 
 **O que vem no kit**
 - Português: 7 módulos (crase, concordância, interpretação, pontuação, regência, pronomes e ortografia)
@@ -104,7 +118,7 @@ São 9 mapas mentais, com uma figura em cada linha.
 - Leis de Resende
 - Conheça Resende: história e geografia
 - 192 questões com gabarito comentado
-- 9 mapas mentais, 48 flashcards, plano de 8 semanas e edital verticalizado (versão antes do edital)
+- 19 mapas mentais, 96 flashcards, plano de 8 semanas e edital verticalizado (versão antes do edital)
 
 **Simulado, por mais R$ 19**
 40 questões, 4 alternativas, 3 horas, folha de respostas e gabarito comentado.
@@ -170,3 +184,34 @@ O edital ainda não saiu. Quando sair, confira tudo nele.
 Você vai fazer essa prova? Comente RESENDE e receba o módulo de crase grátis.
 Perfil independente, sem ligação com a Prefeitura nem com a banca.
 #concursoresende #guardamunicipal #resenderj #concursopublico
+
+## Página de venda do Caderno de questões
+
+**Título:** 200 questões inéditas para treinar para a Guarda Municipal de Resende.
+
+**Embaixo do título:** Para quem já tem a matéria e precisa praticar.
+
+**Botão:** Quero o caderno por R$ 29
+
+(imagens 13-caderno-1, 13-caderno-2 e 13-caderno-3)
+
+**Dez por dia, vinte dias**
+Cada matéria tem o seu bloco, e a página 2 tem um placar para você anotar os acertos.
+
+**O que tem dentro**
+- 40 de Português, 24 de Matemática e lógica, 20 de Informática
+- 24 de Constituição, 16 de Penal, 14 de Administrativo
+- 32 de leis especiais, 10 da Lei nº 13.022
+- 14 de leis de Resende e 6 sobre a cidade
+- Gabarito rápido em uma página e comentário de todas
+
+**Perguntas**
+
+São questões de prova antiga?
+Não. Todas foram escritas por nós.
+
+Quem compra o kit já recebe o caderno?
+Não. São produtos separados, e as questões são diferentes.
+
+O edital já saiu?
+Ainda não. A divisão segue 400 questões de 7 provas de Guarda de outras cidades. Quando o edital sair, compare com o programa.

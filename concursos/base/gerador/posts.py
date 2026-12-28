@@ -45,7 +45,9 @@ s('08-distritos-1','v','<h2>Os 7 distritos de Resende</h2><div class="op">'+''.j
 # 09 gratis
 s('09-crase-gratis-1','r','<h1>Módulo de crase grátis</h1><p>7 páginas, 10 questões inéditas e gabarito comentado. Comente <b>CRASE</b> e eu envio.</p>'+fig('wrapped-gift','big'),'Grátis')
 # 10 kit
-s('10-kit-1','n','<h1 style="font-size:96px;max-width:900px">Kit Guarda Municipal de Resende</h1>'+li(('open-book','17 módulos, de Português à Lei Orgânica'),('writing-hand','192 questões inéditas comentadas'),('world-map','9 mapas mentais e 48 flashcards'),('spiral-calendar','Plano de estudo de 8 semanas')),'Link na bio')
+s('10-kit-1','n','<h1 style="font-size:96px;max-width:900px">Kit Guarda Municipal de Resende</h1>'+li(('open-book','17 módulos, de Português à Lei Orgânica'),('writing-hand','192 questões inéditas comentadas'),('world-map','19 mapas mentais e 96 flashcards'),('spiral-calendar','Plano de estudo de 8 semanas')),'Link na bio')
+q('13-caderno','z','police-officer','Um motorista oferece R$&nbsp;100 ao guarda para não ser multado. Ele comete:',['corrupção passiva','corrupção ativa','concussão','prevaricação'],1,'Quem <b>oferece</b> é o particular: corrupção ativa, artigo 333 do Código Penal. O funcionário que pede ou recebe comete a passiva.')
+s('13-caderno-3','n','<h1 style="font-size:96px">200 questões para treinar</h1>'+li(('writing-hand','Todas inéditas, com 4 alternativas'),('speech-balloon','Gabarito comentado, uma por uma'),('bar-chart','Divididas pelo que mais caiu em 7 provas de Guarda')),'Link na bio')
 s('11-por-dentro-1','z','<h2>As leis de Resende em 12 páginas</h2><div class="par"><img src="pagina-leis.png"><img src="pagina-prefeito.png"></div>','Arraste')
 s('11-por-dentro-2','a','<h2>E um mapa para revisar rápido</h2><img class="img" src="mapa-lei.png"><p>A Lei Orgânica em uma página.</p>','Kit Guarda Municipal de Resende')
 html=f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Posts da Véspera</title><style>{CSS}</style></head><body>'+'\n'.join(x for _,x in P)

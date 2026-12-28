@@ -21,9 +21,9 @@ ICO=[
 ('mountains','compass stairs coffee git-fork map-trifold train'),
 ('shield-check','shield star clipboard-text users-three binoculars scroll')]
 from fig import fig,FIG
-def mapa(t,ramos,n):
+def mapa(t,ramos,n,F):
     assert len(ramos)==6
-    ce,rs=FIG[n-2];assert len(rs)==6
+    ce,rs=F;assert len(rs)==6
     def f(i):
         g,ls=rs[i];assert len(ls)==len(ramos[i][1]),(t,ramos[i])
         return f'<div class="ramo{"" if i<3 else " dir"}" style="--cor:{CORES[i]}"><div class="selo">{fig(g)}</div><div class="cx"><h3>{ramos[i][0]}</h3><ul>'+''.join(f'<li>{fig(k)}<span>{x}</span></li>' for k,x in zip(ls,ramos[i][1]))+'</ul></div></div>'
@@ -39,8 +39,12 @@ M=[
 ('História<br>de Resende',[('Origem',['Índios puris','1744: Simão da Cunha Gago','Campo Alegre da Paraíba Nova']),('Evolução',['1756: freguesia','29/9/1801: vila','13/7/1848: cidade']),('Economia',['Café no século XIX','Pecuária depois do café','Hoje: indústria e serviços']),('Saíram de Resende',['Itatiaia: 1988','Porto Real: 1995','Quatis não: saiu de Barra Mansa']),('Vizinhos',['RJ: Barra Mansa, Itatiaia, Porto Real, Quatis','SP: 5 municípios','MG: Bocaina de Minas, Itamonte e outros']),('Marcos',['1873: ferrovia','1905: Ponte Nilo Peçanha','1944: escola que virou a AMAN'])]),
 ('Guarda<br>Municipal',[('O que é',['Instituição civil','Subordinada ao Prefeito','Protege bens, serviços e instalações']),('5 princípios',['Direitos humanos','Preservação da vida','Patrulhamento preventivo','Evolução social','Uso progressivo da força']),('Requisitos',['Nível médio e 18 anos','Aptidão física, mental e psicológica','Idoneidade moral']),('Limites de efetivo',['Até 50 mil hab.: 0,4%','Entre 50 e 500 mil: 0,3%','Mais de 500 mil: 0,2%']),('Controle',['Corregedoria: mais de 50 ou com arma','Ouvidoria: sempre','Ministério Público: externo']),('EC nº 142/2026',['Entram as polícias municipais','A guarda não vira polícia sozinha','PRF cuida das ferrovias federais'])]),
 ]
+from novos import MAPAS,CARDS
+NV=[((t,[(a,[x for _,x in l]) for a,b,l in r]),(ce,[(b,[k for k,_ in l]) for a,b,l in r])) for t,ce,r in MAPAS]
+V=list(zip(M,FIG))
+TODOS=V[:5]+NV[:1]+NV[1:5]+NV[5:]+V[8:]+V[5:8];assert len(TODOS)==19
 capa=lambda rot,l,css,h,s,x='':f'<section class="pg capa"><p class="rot">{rot}</p><div class="letra" style="{css}">{l}</div><h1{x}>{h}</h1><p class="sub">{s}</p></section>'
-html('extras/mapas-mentais','Mapas mentais para concursos',capa('Resende e Guarda Municipal','9','font-size:210pt;height:82mm','Mapas mentais','Nove mapas, uma página cada: cinco de Português, três de Resende e um da Guarda Municipal.').replace('pg capa','pg capa mapa').replace('</section>','<p class="cred">Figuras: Fluent Emoji, © Microsoft, licença MIT</p></section>')+'\n'+'\n'.join(mapa(t,r,i) for i,(t,r) in enumerate(M,2)),JS)
+html('extras/mapas-mentais','Mapas mentais para concursos',capa('Resende e Guarda Municipal','19','font-size:210pt;height:82mm','Mapas mentais','Dezenove mapas, uma página cada: Português, Informática, Direito, leis da Guarda e Resende.').replace('pg capa','pg capa mapa').replace('</section>','<p class="cred">Figuras: Fluent Emoji, © Microsoft, licença MIT</p></section>')+'\n'+'\n'.join(mapa(t,r,i,f) for i,((t,r),f) in enumerate(TODOS,2)),JS)
 
 F=[('Português',[
 ('Qual é o teste da palavra masculina para a crase?','Troque a palavra feminina por uma masculina. Se aparecer “ao”, há crase: fui <b>ao</b> parque, fui <b>à</b> praça.'),
@@ -94,16 +98,18 @@ F=[('Português',[
 ('A guarda pode usar patentes iguais às militares?','<b>Não.</b> O art. 19 proíbe.'),
 ('Qual é a cor preferencial do uniforme?','<b>Azul-marinho.</b> Art. 21.'),
 ('O que diz o § 8º do art. 144 da Constituição?','Os Municípios podem criar guardas para proteger <b>bens, serviços e instalações</b> do Município.')])]
+F+=CARDS
 TI={'Português':('fountain-pen',CORES[1]),'Leis de Resende':('classical-building',CORES[0]),'Cidade de Resende':('mountain',CORES[2]),'Guarda Municipal':('shield',CORES[4])}
-L=[(t,q,a) for t,c in F for q,a in c];assert len(L)==48,len(L)
+for k,(t,_) in enumerate(CARDS): TI[t]=('',CORES[k])
+L=[(t,q,a) for t,c in F for q,a in c];assert len(L)==96,len(L)
 pp=[];n=1
-for a in range(0,48,8):
+for a in range(0,96,8):
     b=L[a:a+8]
     pp.append('<section class="pg cards"><div class="grade">'+''.join(f'<div class="k" style="--cor:{TI[t][1]}"><p>{q}</p><small><span>{t}</span><span>{a+i+1}</span></small></div>' for i,(t,q,r) in enumerate(b))+'</div><div class="pe"><span>Flashcards</span><span>Perguntas</span></div></section>')
     ordem=[1,0,3,2,5,4,7,6]
     pp.append('<section class="pg cards"><div class="grade">'+''.join(f'<div class="k v"><p>{b[i][2]}</p><small><span>{b[i][0]}</span><span>{a+i+1}</span></small></div>' for i in ordem)+'</div><div class="pe"><span>Flashcards</span><span>Respostas</span></div></section>')
-como='<section class="pg"><h2>Como usar os flashcards</h2><p>Leia a pergunta, responda em voz alta e só depois vire o cartão.</p><h3>Para imprimir</h3><ul><li>Imprima da página 3 em diante, frente e verso.</li><li>Escolha “virar na borda longa”. As respostas já estão invertidas para casar com as perguntas.</li><li>Corte nas linhas pontilhadas.</li></ul><h3>Três montes</h3>'+tab([['<b>Errei</b>','Volta amanhã'],['<b>Acertei com dúvida</b>','Volta em 3 dias'],['<b>Acertei fácil</b>','Volta em 7 dias']],['Monte','Quando ver de novo'],45)+av('Dez cartões por dia bastam. Um cartão que muda de monte vale mais do que uma página relida.')+'<h3>O que tem aqui</h3>'+tab([['Português','1 a 12'],['Leis de Resende','13 a 24'],['Cidade de Resende','25 a 32'],['Guarda Municipal','33 a 48']],['Tema','Cartões'],45)+'<p class="cred dentro">Figuras: Fluent Emoji, © Microsoft, licença MIT</p><div class="pe"><span>Flashcards</span><span>2</span></div></section>'
-html('extras/flashcards','Flashcards para concursos',capa('Resende e Guarda Municipal','?','','Flashcards','48 cartões de pergunta e resposta para imprimir, cortar e revisar em qualquer lugar.',' style="font-size:58pt"')+como+'\n'.join(pp))
+como='<section class="pg"><h2>Como usar os flashcards</h2><p>Leia a pergunta, responda em voz alta e só depois vire o cartão.</p><h3>Para imprimir</h3><ul><li>Imprima da página 3 em diante, frente e verso.</li><li>Escolha “virar na borda longa”. As respostas já estão invertidas para casar com as perguntas.</li><li>Corte nas linhas pontilhadas.</li></ul><h3>Três montes</h3>'+tab([['<b>Errei</b>','Volta amanhã'],['<b>Acertei com dúvida</b>','Volta em 3 dias'],['<b>Acertei fácil</b>','Volta em 7 dias']],['Monte','Quando ver de novo'],45)+av('Dez cartões por dia bastam. Um cartão que muda de monte vale mais do que uma página relida.')+'<h3>O que tem aqui</h3>'+tab([['Português','1 a 12','Informática','57 a 64'],['Leis de Resende','13 a 24','Direito Penal','65 a 72'],['Cidade de Resende','25 a 32','Direito Administrativo','73 a 80'],['Guarda Municipal','33 a 48','Leis de proteção','81 a 88'],['Ortografia','49 a 56','Leis de segurança','89 a 96']],['Tema','Cartões','Tema','Cartões'],30)+'<div class="pe"><span>Flashcards</span><span>2</span></div></section>'
+html('extras/flashcards','Flashcards para concursos',capa('Resende e Guarda Municipal','?','','Flashcards','96 cartões de pergunta e resposta para imprimir, cortar e revisar em qualquer lugar.',' style="font-size:58pt"')+como+'\n'.join(pp))
 
 S=[('1','Crase e Concordância','Leis de Resende: Município e Câmara','Porcentagem e regra de três'),('2','Pontuação','Leis de Resende: Prefeito e leis','Frações e média'),('3','Regência','Estatuto: entrada, férias e licenças','Juros simples'),('4','Pronomes','Estatuto: punições','Áreas e medidas'),('5','Interpretação: compreensão','Conheça Resende','Sequências'),('6','Interpretação: figuras e tipos','Constituição: artigos 5º, 37 e 41','Negação e “se, então”'),('7','Refazer as questões erradas','Leis da Guarda e art. 144','Probabilidade'),('8','Mapas mentais de Português','Mapas mentais de leis e flashcards','Simulado e correção')]
 pg=lambda t,b,n:f'<section class="pg"><h2>{t}</h2>{b}<div class="pe"><span>Plano de estudo</span><span>{n}</span></div></section>'
