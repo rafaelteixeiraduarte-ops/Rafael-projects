@@ -18,7 +18,10 @@ Ele trabalha pelo celular, então mensagens curtas e diretas.
 - `diagram-design` (cathrynlavery/diagram-design, MIT): diagramas e fluxos bonitos (processos, fluxogramas, organogramas, linhas do tempo, gráficos) em HTML/SVG/PNG. Use para apresentações do dia a dia.
 - `unslop` (heydamir/unslop, CC BY 4.0, crédito a Damir Sokolovsky): tira a "cara de IA" de painéis, páginas e telas, dando um visual profissional.
 - `impeccable` (pbakaus/impeccable, Apache 2.0): design de telas, sites, painéis e componentes; cria, critica, audita, refina e anima (comandos como `audit`, `critique`, `polish`, `animate`, `bolder`). Os ajudantes dela ficam em `.claude/agents/impeccable-*.md`. A checagem automática de design dela está ligada em `.claude/settings.json`: roda a cada arquivo editado e no fim de cada resposta (o programa dela é baixado do GitHub na primeira vez).
-- `copywriting`, `offers`, `lead-magnets`, `social`, `product-marketing` (coreyhaines31/marketingskills, MIT): textos de venda, oferta, material grátis e redes sociais. Leia antes `.agents/product-marketing.md`, que tem os dados da marca Véspera.
+- `concurso` (nossa): edital, banca, questões, módulos e conferência de lei. Use em todo material ou post com dado de concurso.
+- `vendas-vespera` (nossa): venda no Instagram, direct e lojas brasileiras. Use primeiro; ela indica qual das skills de marketing abaixo chamar.
+- Agente `revisor-de-concurso` (nosso): resolve as questões sem ver o gabarito e confere as leis. Serve para conferir material novo antes de liberar.
+- `copywriting`, `offers`, `lead-magnets`, `social`, `product-marketing`, `launch`, `customer-research`, `emails` (coreyhaines31/marketingskills, MIT): textos de venda, oferta, material grátis e redes sociais. Leia antes `.agents/product-marketing.md`, que tem os dados da marca Véspera.
 
 Os projetos do Remotion ficam em `src/`. Projetos HyperFrames ficam cada um na sua pasta dentro de `hyperframes/`.
 Antes de usar o HyperFrames, rode `npx hyperframes telemetry disable` para desligar o envio de estatísticas de uso.
