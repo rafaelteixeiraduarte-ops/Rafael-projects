@@ -27,3 +27,7 @@
 ## Fontes
 
 Gabarito e Literata: SIL Open Font License 1.1 (uso comercial permitido).
+
+## Fotos
+
+- `12-quanto-ganha-1`: Adobe Stock nº 318034896 (coleção gratuita, licenciada na conta do dono em 28/12/2026). O arquivo original não vai para o Git.
