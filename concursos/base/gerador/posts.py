@@ -11,7 +11,7 @@ p{font-size:46px;line-height:1.32;font-weight:500;margin-top:36px;text-wrap:pret
 .big{width:430px;height:430px;margin-top:auto;align-self:flex-end;margin-bottom:-10px}.op{display:grid;gap:22px;margin-top:52px}.op div{background:#fff;border-radius:26px;padding:30px 36px;font-size:46px;line-height:1.2;font-weight:600;display:flex;gap:26px}.op b{color:#c8321f}.op .ok{background:#1f7a45;color:#fff}.op .ok b{color:#fff}
 .li{display:grid;gap:34px;margin-top:56px}.li div{display:grid;grid-template-columns:120px 1fr;gap:34px;align-items:center;font-size:46px;line-height:1.24;font-weight:600}.li svg{width:120px;height:120px}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}.vs div{background:#fff;color:#18233f;border-radius:30px;padding:44px 36px;font-size:42px;line-height:1.25;font-weight:600}.vs strong{display:block;font-size:104px;line-height:1.05;letter-spacing:-.03em}
-em{font-style:normal;color:#c8321f}.n em{color:#ffb09f}.img{margin-top:50px;border-radius:24px;width:904px;box-shadow:0 0 0 3px #18233f}'''
+em{font-style:normal;color:#c8321f}.n em{color:#ffb09f}.par{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:60px}.par img{width:100%;border-radius:18px;box-shadow:0 0 0 3px #18233f}.img{margin-top:50px;border-radius:24px;width:904px;box-shadow:0 0 0 3px #18233f}'''
 P=[]
 def s(arq,cor,corpo,pe=''): P.append((arq,f'<section class="s {cor}" data-a="{arq}">{corpo}<div class="pe">{LG}<span>{pe}</span></div></section>'))
 def li(*x): return '<div class="li">'+''.join(f'<div>{fig(f)}<span>{t}</span></div>' for f,t in x)+'</div>'
@@ -46,6 +46,8 @@ s('08-distritos-1','v','<h2>Os 7 distritos de Resende</h2><div class="op">'+''.j
 s('09-crase-gratis-1','r','<h1>Módulo de crase grátis</h1><p>7 páginas, 10 questões inéditas e gabarito comentado. Comente <b>CRASE</b> e eu envio.</p>'+fig('wrapped-gift','big'),'Grátis')
 # 10 kit
 s('10-kit-1','n','<h1>Kit Guarda de Resende</h1>'+li(('open-book','11 módulos, de Português à Lei Orgânica'),('writing-hand','120 questões inéditas comentadas'),('world-map','9 mapas mentais e 48 flashcards'),('spiral-calendar','Plano de estudo de 8 semanas')),'Link na bio')
+s('11-por-dentro-1','z','<h2>As leis de Resende em 12 páginas</h2><div class="par"><img src="pagina-leis.png"><img src="pagina-prefeito.png"></div>','Arraste')
+s('11-por-dentro-2','a','<h2>E um mapa para revisar rápido</h2><img class="img" src="mapa-lei.png"><p>Lei Orgânica em uma página. Cada linha tem uma figura para lembrar.</p>','Kit Guarda de Resende')
 html=f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Posts da Véspera</title><style>{CSS}</style></head><body>'+'\n'.join(x for _,x in P)
 # marca
 html+=f'<section class="s n" data-a="../marca/perfil" style="height:1080px;padding:60px;align-items:center;justify-content:center"><span class="lg" style="font-size:760px;line-height:.8;margin-top:10px">v<span class="ac" style="display:none"></span></span></section>'

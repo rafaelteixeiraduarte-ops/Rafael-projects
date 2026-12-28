@@ -56,6 +56,11 @@ Material independente, sem ligação com a Prefeitura.
 Link na bio.
 #concursoresende #guardamunicipalresende #resenderj
 
+### 11 Por dentro do kit
+Esta é uma página de verdade do kit. A Lei Orgânica e o Estatuto de Resende em 12 páginas, com o número do artigo ao lado.
+Quer testar antes? Comente CRASE e receba um módulo grátis.
+#concursoresende #guardamunicipal #leiorganica
+
 ## Mensagens do WhatsApp
 
 ### /crase
@@ -69,29 +74,65 @@ O edital da Guarda de Resende ainda não foi publicado. Quando sair, aviso você
 
 ## Página de venda
 
-**Título:** Estude para a Guarda de Resende sem apostila de 600 páginas
+**Título:** As leis de Resende em 12 páginas. Português, Matemática e Guarda no mesmo kit.
 
-**Abertura:** Português, Matemática, Constituição, Leis da Guarda e as leis de Resende em módulos curtos, para ler no celular e revisar na véspera.
-
-**O que vem no kit**
-- 6 módulos de Português
-- Matemática e raciocínio lógico
-- Constituição: artigos 5º, 37 e 41, com as mudanças de 2025 e 2026
-- Leis da Guarda, com a Emenda nº 142/2026
-- Leis de Resende: Lei Orgânica e Estatuto dos Servidores
-- Conheça Resende: história e geografia
-- 120 questões inéditas comentadas
-- 9 mapas mentais, 48 flashcards e plano de 8 semanas
-
-**Leve também:** simulado com 40 questões e gabarito comentado, por mais R$ 19.
-
-**Antes de comprar, saiba**
-- O edital de Resende ainda não foi publicado. Compare o kit com o programa quando ele sair.
-- O material é independente. Não tem ligação com a Prefeitura nem com a banca.
-- Você recebe arquivos em PDF, para ler no celular ou imprimir.
-- Se não gostar, peça o reembolso em até 7 dias.
+**Embaixo do título:** Para quem vai prestar a Guarda Municipal de Resende e estuda no celular, depois do trabalho.
 
 **Botão:** Quero o kit por R$ 47
+
+(imagens 11-por-dentro-1 e 11-por-dentro-2)
+
+**Você abre e começa em 30 minutos**
+A folha "Comece por aqui" mostra o que ler hoje, conforme a sua dificuldade. O plano de estudo organiza as 8 semanas seguintes, com uma hora por dia.
+
+**A lei da cidade, com o número do artigo**
+Quantos votos derrubam um veto? Quando o Prefeito precisa de licença para viajar? A Lei Orgânica e o Estatuto dos Servidores estão em tabelas curtas, com o artigo ao lado para você conferir.
+
+**A Constituição que vale agora**
+A Emenda nº 142, de dezembro de 2026, mudou o artigo 144. O módulo mostra como era e como ficou.
+
+**Mapas que dá para lembrar**
+São 9 mapas mentais, com uma figura em cada linha.
+
+**O que vem no kit**
+- Português: 6 módulos (crase, concordância, interpretação, pontuação, regência e pronomes)
+- Matemática e raciocínio lógico
+- Constituição: artigos 5º, 37 e 41
+- Leis da Guarda
+- Leis de Resende
+- Conheça Resende: história e geografia
+- 120 questões com gabarito comentado
+- 9 mapas mentais, 48 flashcards e plano de 8 semanas
+
+**Simulado, por mais R$ 19**
+40 questões, 4 alternativas, 3 horas, folha de respostas e gabarito comentado.
+
+**Perguntas**
+
+O edital já saiu?
+Ainda não. O kit cobre a base que costuma ser pedida para guarda. Quando o edital sair, compare com o programa.
+
+É material da Prefeitura?
+É independente, sem ligação com a Prefeitura nem com a banca.
+
+Como eu recebo?
+Em PDF, para ler no celular ou imprimir.
+
+Quero ver antes de comprar.
+Peça o módulo de crase. É grátis e tem o mesmo formato dos outros.
+
+E se eu não gostar?
+Você tem 7 dias para pedir o dinheiro de volta.
+
+**Botão final:** Quero o kit por R$ 47
+
+**Na pré-venda, troque o botão por:** Quero o kit por R$ 37
+**E escreva embaixo:** Preço das 20 primeiras vendas. Depois, R$ 47.
+(Só use se o limite estiver ligado na loja.)
+
+**Outros títulos para testar**
+- Guarda de Resende: a lei da cidade, a Constituição de 2026 e 120 questões
+- Uma hora por dia, 8 semanas, com as leis de Resende
 
 ## Roteiros de vídeo de 30 segundos
 
