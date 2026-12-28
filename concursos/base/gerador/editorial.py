@@ -14,8 +14,8 @@ CSS=P.CSS+'''
 .nota{font-size:36px;font-weight:500}.pal{align-self:flex-start;background:#fff;color:#c8321f;font-size:150px;line-height:1;font-weight:900;padding:22px 42px 30px;border-radius:32px;margin-top:30px}'''
 S=[]
 def s(n,cor,corpo,pe,extra=''): S.append(f'<section class="s {cor}" data-a="12-quanto-ganha-{n}">{extra}{corpo}<div class="pe">{P.LG}<span>{pe}</span></div></section>')
-cab=f'<div class="topo">{P.LG}<span>Arraste</span></div><h2 style="max-width:904px;font-size:92px">Quanto ganha um Guarda Municipal em Resende?</h2>'
-if tem: S.append(f'<section class="s a" data-a="12-quanto-ganha-1">{cab}<div class="foto"><img src="{FOTO}" alt="Mão com notas de real"><span class="cred">{CRED}</span></div></section>')
+cab=f'<div class="topo">{P.LG}</div><h2 style="max-width:904px;font-size:92px">Quanto ganha um Guarda Municipal em Resende?</h2>'
+if tem: S.append(f'<section class="s a" data-a="12-quanto-ganha-1">{cab}<div class="foto"><img src="{FOTO}" alt="Mão com notas de real"><span class="cred">{CRED}</span><span class="cred" style="right:auto;left:88px;background:#ffd45c;color:#18233f">Arraste</span></div></section>')
 else: s(1,'a','<h2 style="max-width:904px;font-size:100px">Quanto ganha um Guarda Municipal em Resende?</h2>'+fig('police-car','big'),'Arraste')
 s(2,'b','<h2>Salário inicial previsto</h2><p class="val">R$&nbsp;2.459,60</p><p>por mês, para 40 horas semanais.</p><div class="tb"><div><span>Vagas</span><span>30 previstas</span></div><div><span>Escolaridade</span><span>Nível médio completo</span></div></div>','2 de 5')
 s(3,'z','<h2>O que a lei pede</h2><ul class="ck"><li>Ser brasileiro e ter 18 anos ou mais</li><li>Nível médio completo</li><li>Direitos políticos em dia</li><li>Quitação eleitoral e militar</li><li>Aptidão física, mental e psicológica</li><li>Idoneidade moral</li></ul><p class="nota">Lei nº&nbsp;13.022/2014, art.&nbsp;10. O edital pode pedir mais.</p>','3 de 5')
