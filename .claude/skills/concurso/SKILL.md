@@ -52,7 +52,7 @@ Depois:
 
 Leitor: adulto de nível médio, cansado, no celular, há anos sem estudar.
 
-Ordem: o que é, em uma frase; regra com exemplo do dia a dia; quadro ou mapa com figura; pegadinhas; questões; comentários. Uma ideia por parágrafo. Lei seca com o número do artigo ao lado.
+Ordem: o que é, em uma frase; regra com exemplo do dia a dia; quadro (figurinha só em mapa mental); pegadinhas; questões; comentários. Uma ideia por parágrafo. Lei seca com o número do artigo ao lado.
 
 Regras prontas na pasta: visual em `concursos/base/estilo.css`, PDF com `node concursos/base/gerar.cjs <pasta>`, todos com `bash concursos/base/todos.sh`.
 
@@ -62,7 +62,9 @@ Peso na prova x dificuldade da pessoa. Revisão em 1, 7 e 30 dias. Questão desd
 
 ### Edital verticalizado
 
-Todo kit leva um. Uma linha por assunto, com a página do módulo e quadros para marcar: li, fiz questões, revisei em 1, 7 e 30 dias.
+Todo kit leva um, com cinco partes: o que mais cai (contagem de provas reais), peso das matérias, lista para marcar (página do módulo, li, fiz questões, 1, 7 e 30 dias), o que estudar fora do kit e cronograma por semana.
+
+- Contagem usada hoje: `concursos/base/contagem-provas.md`. Troque pelas provas da banca certa quando houver.
 
 - Gerador: `concursos/base/gerador/p8.py`. Saída: `concursos/extras/edital-verticalizado`.
 - Antes do edital: a capa diz "Versão antes do edital" e as linhas são só os assuntos do kit.

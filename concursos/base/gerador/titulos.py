@@ -3,11 +3,7 @@ T={'Verbos que mais caem':'high-voltage','Uma hora por dia':'alarm-clock','Tipos
 'O artigo 5º em resumo':'dove','A casa, a reunião e a prisão':'house-with-garden','Os remédios constitucionais':'pill','Artigo 37: a administração':'office-building','Cargo, concurso e estabilidade':'identification-card','O que mudou em 2025 e 2026':'bell'}
 from fig import fig
 import re
-def tit(t):
-    if t.startswith('Gabarito'): n='check-mark-button'
-    elif 'questões inéditas' in t: n='writing-hand'
-    else: n=T[t]
-    return f'<h2 class="tf">{t}{fig(n,"tfig")}</h2>'
+def tit(t): return f'<h2>{t}</h2>'  # figurinhas só nos mapas mentais (pedido do dono)
 def aplica(p):
     s=open(p).read(); s=re.sub(r'<h2 class="tf">(.*?)<svg.*?</svg></h2>',r'<h2>\1</h2>',s,flags=re.S)
     s=re.sub(r'<h2>([^<]+)</h2>',lambda m:tit(m[1]) if (m[1] in T or m[1].startswith('Gabarito') or 'inéditas' in m[1]) else m[0],s); open(p,'w').write(s)

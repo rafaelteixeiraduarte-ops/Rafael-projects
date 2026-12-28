@@ -72,6 +72,7 @@ O dono não tem computador aberto. Depois de renderizar:
 - Reels: nada importante nos 250 px de cima, nos 430 px de baixo e nos 150 px da direita.
 - Posts 4:5: tudo dentro do quadrado central, porque o Instagram pode cortar. Deixe livre o canto de cima à direita desse quadrado: o contador "1/5" cobre essa parte.
 - Mande os arquivos soltos, sem zip.
+- PDFs de estudo: figurinhas só nos mapas mentais.
 - Confira nomes, números e leis na fonte oficial. O concurso é "Guarda Municipal de Resende".
 - Junto com cada post ou vídeo, mande: legenda pronta, hashtags, capa, sugestão de horário e resposta para o direct.
 
