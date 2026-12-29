@@ -185,6 +185,25 @@ Você vai fazer essa prova? Comente RESENDE e receba o módulo de crase grátis.
 Perfil independente, sem ligação com a Prefeitura nem com a banca.
 #concursoresende #guardamunicipal #resenderj #concursopublico
 
+### 14 O que mais caiu em 7 provas de Guarda
+📊 O que mais caiu em 7 provas de Guarda Municipal?
+Contamos 400 questões de 2025 e 2026, de outras cidades:
+📘 Português: 71
+⚖️ Leis especiais: 59
+🏛️ Constituição: 48
+➗ Matemática: 42
+💻 Informática: 40
+🏙️ Leis da cidade: 28
+O edital de Resende ainda não saiu e pode ter outra divisão. Mas já dá para saber por onde começar.
+💬 Comente GUARDA e receba um módulo grátis de Português.
+Qual dessas é a sua maior dificuldade? 👇
+Fonte: contagem nossa, em 7 provas de 5 estados. Perfil independente, sem ligação com a Prefeitura.
+#guardamunicipal #concursoresende #resenderj #concursopublico
+(Capa: 14-o-que-mais-cai-1. Horário: 30/12, entre 19h e 21h.)
+
+Resposta no direct para quem comentar GUARDA:
+Oi! Aqui está o módulo de crase, com 10 questões e gabarito comentado. Faça e me conte quantas acertou. Você vai prestar para a Guarda Municipal de Resende?
+
 ## Página de venda do Caderno de questões
 
 **Título:** 200 questões inéditas para treinar para a Guarda Municipal de Resende.
