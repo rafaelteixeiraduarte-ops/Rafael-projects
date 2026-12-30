@@ -1,5 +1,6 @@
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { Intro, introSchemaDefaults } from "./compositions/Intro";
+import { CapaTachis } from "./compositions/tachis/CapaTachis";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
 // Cada <Composition> é um vídeo que pode ser renderizado.
@@ -33,6 +34,7 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Still id="CapaTachis" component={CapaTachis} width={1920} height={1080} />
     </>
   );
 };
