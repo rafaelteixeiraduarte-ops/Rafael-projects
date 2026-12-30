@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17233f"><meta name="robots" content="noindex"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><title>Painel da Véspera</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="conta.css"></head>
+<body>
+<div class="fora" id="porta" hidden><div><span class="lg">v<span class="ac">e</span>spera</span><h1>Painel do dono</h1>
+<form id="fd"><input type="text" name="username" value="dono" autocomplete="username" hidden><div class="cp"><label for="sd">Senha do dono</label><input id="sd" type="password" autocomplete="current-password" required></div><p class="erro" id="ed" role="alert"></p><button class="bt am">Entrar</button></form></div></div>
+<div id="dentro" hidden><header class="topo"><div><span class="lg">v<span class="ac">e</span>spera</span><p>Painel do dono</p></div></header>
+<main>
+<section class="cab" style="gap:1.1rem"><h1>Liberar comprador</h1>
+<form id="fc"><div class="cp"><label for="nm">Nome de quem comprou</label><input id="nm" autocomplete="off" maxlength="80" required></div><div class="cp"><label for="ob">Número do pedido (se quiser)</label><input id="ob" autocomplete="off" maxlength="80"></div><p class="erro" id="ec" role="alert"></p><button class="bt">Criar usuário e senha</button></form></section>
+<section class="pronto" id="ok" tabindex="-1" hidden><h2 id="ok-t"></h2><dl><dt>Usuário</dt><dd id="ok-u"></dd><dt>Senha</dt><dd id="ok-s"></dd></dl><p>A senha aparece só agora. Copie e mande para a pessoa.</p><button class="bt" id="cp">Copiar mensagem pronta</button></section>
+<section class="cab" style="gap:1rem"><h2 id="tt">Compradores</h2><div class="cp" id="bx"><label for="bq">Procurar</label><input id="bq" type="search" autocomplete="off"></div><ul class="contas" id="ls"></ul></section>
+</main></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div class="linha-bt"><button class="bt" id="ds"></button><button class="bt v" id="dn">Cancelar</button></div></dialog>
+<p class="so" role="status" id="fala"></p><script src="painel.js"></script></body></html>

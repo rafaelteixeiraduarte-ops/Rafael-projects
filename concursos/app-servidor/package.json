@@ -1,0 +1,1 @@
+{"name":"vespera-servidor","private":true,"type":"module","scripts":{"montar":"node montar.mjs","testar":"node montar.mjs && node testar.mjs"},"devDependencies":{"wrangler":"^4.177.0"}}

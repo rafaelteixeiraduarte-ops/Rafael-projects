@@ -241,14 +241,17 @@ O concurso da Guarda Municipal de Resende está previsto:
 💰 R$ 2.459,60 de salário inicial
 👮 30 vagas
 🎓 Nível médio completo
-Você chega cansado e não sabe por onde começar? Por isso estou montando um aplicativo que separa o estudo do dia, explica cada questão e traz de volta o que você errou.
-O app está chegando. Comente APP e receba o módulo de crase grátis enquanto espera.
+Você chega cansado e não sabe por onde começar? O aplicativo da Véspera está pronto: ele separa o estudo do dia, explica cada questão e traz de volta o que você errou.
+👇 Comente APP e eu te mando como entrar.
 O edital ainda não saiu: salário e vagas são previsão. Material independente, sem ligação com a Prefeitura nem com a banca.
 #guardamunicipal #concursoresende #resenderj #concursopublico
-(Capa: capa-reel-app. Horário: 02/01, entre 19h e 21h.)
+(Capa: capa-reel-app. Horário: entre 19h e 21h, só depois que o app estiver no ar.)
 
 Direct para quem comentar APP:
-Oi! Aqui está o módulo de crase, com 10 questões e gabarito comentado: (link). Quando o aplicativo abrir, quer que eu te avise por aqui? Qual matéria é mais difícil para você?
+Oi! O aplicativo tem 432 questões comentadas, 17 aulas curtas, 96 cartões, 19 mapas e simulado com relógio. Custa R$ 67, pagamento único, com acesso até o dia da prova. Os 20 primeiros pagam R$ 57. Você recebe usuário e senha só seus. O edital ainda não saiu, então o conteúdo pode mudar, e eu atualizo. Posso te mandar o link?
+
+Se achar caro:
+Entendo. Comprando separado, kit, caderno e simulado somam R$ 95. No aplicativo vem tudo por R$ 67. Quer começar pelo módulo de crase, que é grátis?
 
 ## Facebook, grupos de Resende (15-furto-ou-roubo)
 Furto ou roubo? 🤔
@@ -259,10 +262,10 @@ Comentário do dia seguinte:
 Resposta: letra B, roubo. Teve grave ameaça (art. 157 do Código Penal). No furto, não há violência nem ameaça. A faca ainda aumenta a pena. Quem quiser um módulo grátis de Português, me chame.
 
 ## Facebook, página da Véspera (16-app, ou o Reels)
-Estou montando um aplicativo para estudar para a Guarda Municipal de Resende. 📱
+O aplicativo da Véspera para a Guarda Municipal de Resende está pronto. 📱
 Ele separa o estudo do dia, explica cada questão na hora e traz de volta o que você errou.
 São 432 questões comentadas, 17 aulas curtas, 96 cartões de memória e 19 mapas mentais.
-O app está chegando. Comente APP e receba um módulo grátis enquanto espera.
+Comente APP e eu te mando como entrar.
 O edital ainda não saiu. Material independente, sem ligação com a Prefeitura nem com a banca.
 
 ## Marketplace

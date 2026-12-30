@@ -6,7 +6,7 @@ import { AZUL, Entra, Figura, Logo, Tela, h1, lim, sai } from "./ReelResende";
 const LARG = 812;
 const E = LARG / 360;
 // dor, desejo, objeção, solução (4 cenas), urgência verdadeira, chamada
-const CENAS = [90, 105, 90, 90, 90, 75, 90, 75, 135];
+const CENAS = [120, 165, 135, 150, 180, 120, 150, 120, 165];
 export const DURACAO_APP = CENAS.reduce((a, b) => a + b, 0);
 const inicio = (i: number) => CENAS.slice(0, i).reduce((a, b) => a + b, 0);
 const suave = { ...lim, easing: Easing.inOut(Easing.cubic) };
@@ -68,12 +68,12 @@ const Cena: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children 
 // Dor: a barra do salário esvazia enquanto os dias passam.
 const Dor: React.FC = () => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [12, 72], [0, 1], suave);
+  const p = interpolate(f, [16, 96], [0, 1], suave);
   const dia = Math.round(5 + p * 15);
   const resta = 1 - p;
   return (
     <AbsoluteFill style={{ background: AZUL, color: "#fff", fontFamily: "GabaritoVespera" }}>
-      <Img src={staticFile("vespera/foto-salario.jpg")} style={{ position: "absolute", left: 0, top: 790, width: 1080, height: 1130, objectFit: "cover", objectPosition: "56% 50%", transformOrigin: "50% 60%", scale: String(interpolate(f, [0, 105], [1, 1.09], lim)) }} />
+      <Img src={staticFile("vespera/foto-salario.jpg")} style={{ position: "absolute", left: 0, top: 790, width: 1080, height: 1130, objectFit: "cover", objectPosition: "56% 50%", transformOrigin: "50% 60%", scale: String(interpolate(f, [0, 135], [1, 1.09], lim)) }} />
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 800, background: AZUL }} />
       <div style={{ ...h1, position: "absolute", left: 88, top: 275, width: 880, fontSize: 148 }}>
         Seu salário acaba <span style={{ color: "#ffd45c" }}>antes do mês?</span>
@@ -103,7 +103,7 @@ const Salario: React.FC = () => {
       <div style={{ color: "#b52a18", fontSize: 166, fontWeight: 900, letterSpacing: "-0.045em", lineHeight: 1.08, whiteSpace: "nowrap", transformOrigin: "0 50%", scale: String(interpolate(f, [6, 14, 20], [0.7, 1.04, 1], lim)) }}>R$ 2.459,60</div>
       <div style={{ display: "grid", gap: 22, marginTop: 60 }}>
         {FATOS.map((t, i) => (
-          <Entra key={t} de={22 + i * 11} style={{ background: AZUL, color: "#fff", borderRadius: 28, padding: "26px 38px 30px", fontSize: 62, fontWeight: 750, lineHeight: 1.1 }}>
+          <Entra key={t} de={28 + i * 20} style={{ background: AZUL, color: "#fff", borderRadius: 28, padding: "26px 38px 30px", fontSize: 62, fontWeight: 750, lineHeight: 1.1 }}>
             {t}
           </Entra>
         ))}
@@ -134,7 +134,7 @@ export const ReelApp: React.FC = () => (
     <Cena i={2}>
       <Tela fundo="#c8321f" cor="#fff">
         <Entra style={{ ...h1, fontSize: 128 }}>Mas você chega cansado do trabalho</Entra>
-        <Entra de={24} style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.15, marginTop: 44 }}>
+        <Entra de={36} style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.15, marginTop: 44 }}>
           e nem sabe por onde começar.
         </Entra>
         <Figura nome="hourglass-not-done" de={8} tam={420} style={{ position: "absolute", right: 170, top: 1040 }} />
@@ -143,31 +143,31 @@ export const ReelApp: React.FC = () => (
     <Cena i={3}>
       <Tela fundo="#cfe6da">
         <Entra style={titulo}>Abra o app. O estudo de hoje já está pronto.</Entra>
-        <Celular topo={640} telas={[[0, "hoje"]]} toque={[62, 180, 376]} />
+        <Celular topo={640} telas={[[0, "hoje"]]} toque={[100, 180, 376]} />
       </Tela>
     </Cena>
     <Cena i={4}>
       <Tela fundo="#d5e2f3">
         <Entra style={titulo}>Errou? Ele explica na hora.</Entra>
-        <Celular telas={[[0, "questao"], [31, "questao-marcada"], [42, "questao-errada"]]} toque={[30, 60, 200]} de={54} rola={[52, 68, 232]} />
+        <Celular telas={[[0, "questao"], [77, "questao-marcada"], [90, "questao-errada"]]} toque={[76, 60, 200]} de={54} rola={[104, 124, 232]} />
       </Tela>
     </Cena>
     <Cena i={5}>
       <Tela fundo="#ffd45c">
         <Entra style={titulo}>E a questão volta amanhã.</Entra>
-        <Celular telas={[[0, "erros"]]} rola={[26, 66, 70]} />
+        <Celular telas={[[0, "erros"]]} rola={[50, 90, 70]} />
       </Tela>
     </Cena>
     <Cena i={6}>
       <Tela fundo="#cfe6da">
         <Entra style={titulo}>Mapas que testam a memória.</Entra>
-        <Celular telas={[[0, "mapa-aberto"], [26, "mapa-0"], [42, "mapa-1"], [56, "mapa-2"], [70, "mapa-3"]]} toque={[41, 216, 220]} rola={[10, 24, 123]} />
+        <Celular telas={[[0, "mapa-aberto"], [52, "mapa-0"], [74, "mapa-1"], [92, "mapa-2"], [110, "mapa-3"]]} toque={[73, 216, 220]} rola={[14, 34, 123]} />
       </Tela>
     </Cena>
     <Cena i={7}>
       <Tela fundo={AZUL} cor="#fff">
         <Entra style={{ ...h1, fontSize: 148 }}>O edital ainda não saiu.</Entra>
-        <Entra de={16} style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.12, marginTop: 44, color: "#ffd45c" }}>
+        <Entra de={30} style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.12, marginTop: 44, color: "#ffd45c" }}>
           Dá tempo de começar antes.
         </Entra>
         <Figura nome="spiral-calendar" de={8} tam={420} style={{ position: "absolute", right: 170, top: 1020 }} />
@@ -175,12 +175,12 @@ export const ReelApp: React.FC = () => (
     </Cena>
     <Cena i={8}>
       <Tela fundo="#c8321f" cor="#fff">
-        <Entra style={{ ...h1, fontSize: 104 }}>O app está chegando. Comente</Entra>
+        <Entra style={{ ...h1, fontSize: 104 }}>O app está pronto.<br />Comente</Entra>
         <Entra de={5} style={{ width: "fit-content" }}>
           <Palavra />
         </Entra>
         <Entra de={16} style={{ fontSize: 66, fontWeight: 650, lineHeight: 1.2, marginTop: 40 }}>
-          e receba um módulo grátis enquanto espera.
+          e eu te mando como entrar.
         </Entra>
         <Entra de={26} style={{ position: "absolute", left: 88, top: 1180 }}>
           <Logo acento="#ffd45c" tam={110} />

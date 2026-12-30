@@ -6,4 +6,4 @@ Site estático: basta hospedar esta pasta (sem `ferramentas/`) em um endereço h
 - Teste completo: `node concursos/app/ferramentas/testar.cjs pasta-das-imagens`.
 - A cada versão nova, mude `V` em `sw.js`.
 - Não mude os códigos das questões (`crase-1`, `cad-10`, `sim-3`): o progresso do aluno usa esses códigos.
-- Ainda não há login nem trava de acesso: não venda este endereço.
+- Para vender, use `../app-servidor`, que tem login. Esta pasta sozinha não tem trava.

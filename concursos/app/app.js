@@ -9,9 +9,9 @@ let S=novo(),nuvem=null,tmNuvem;
 const valido=x=>x&&typeof x==='object'&&x.v===1&&['q','c','a','d','aj'].every(k=>x[k]&&typeof x[k]==='object')&&Array.isArray(x.sim);
 try{const x=JSON.parse(localStorage.getItem(CHAVE));if(valido(x))S=x}catch{}
 const salvar=()=>{S.at=Date.now();try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch{}
-  if(nuvem){clearTimeout(tmNuvem);tmNuvem=setTimeout(mandar,1500)}};
+  if(nuvem){clearTimeout(tmNuvem);tmNuvem=setTimeout(mandar,window.CONTA?4000:1500)}};
 let enviando=false,denovo=false;
-const mandar=async()=>{if(enviando){denovo=true;return}enviando=true;try{await nuvem.set({at:S.at,s:JSON.stringify(S)})}catch{}enviando=false;if(denovo){denovo=false;mandar()}};
+const mandar=async()=>{if(enviando){denovo=true;return}enviando=true;clearTimeout(tmNuvem);try{await nuvem.set({at:S.at,s:JSON.stringify(S)})}catch{}enviando=false;if(denovo){denovo=false;mandar()}};
 /* ---------- datas ---------- */
 const diaN=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 const deISO=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?Math.floor(Date.UTC(+m[1],m[2]-1,+m[3])/864e5):null};
@@ -191,12 +191,13 @@ T.progresso=()=>{topo.innerHTML=LOGO;const rs=Object.entries(S.q).filter(([i])=>
   ${fr?`<div class="aviso cab" style="gap:.8rem"><p><strong>Reforce ${D.materias[fr.m]}.</strong> Você acertou ${fr.ok} de ${fr.f}.</p><button class="bt" id="rf" style="justify-self:start">Treinar 10 questões</button></div>`:''}
   <section class="folha"><p class="leg bol" style="gap:.4rem 1.1rem"><span><i class="a"></i>Acertou</span><span><i class="e"></i>Errou</span><span><i></i>Falta fazer</span></p>${pm.map(x=>`<div><h2>${D.materias[x.m]}<span class="num">${x.f?`${x.ok} de ${x.f} certas`:`${x.qs.length} questões`}</span></h2><div class="bol" role="img" aria-label="${x.ok} certas, ${x.f-x.ok} erradas, ${x.qs.length-x.f} por fazer">${x.qs.map(q=>{const r=S.q[q.id];return`<i${r?` class="${r.u?'a':'e'}"`:''}></i>`}).join('')}</div></div>`).join('')}</section>
   <div><details class="mais"><summary>Ajustes</summary><div><fieldset class="seg"><legend>Tamanho da letra</legend>${[['','Normal'],['1','Maior']].map(([v,t])=>`<label><input type="radio" name="tl" value="${v}"${(S.aj.g||'')===v?' checked':''}><span>${t}</span></label>`).join('')}</fieldset><fieldset class="seg"><legend>Cor da tela</legend>${[['','Do celular'],['light','Clara'],['dark','Escura']].map(([v,t])=>`<label><input type="radio" name="tc" value="${v}"${(S.aj.t||'')===v?' checked':''}><span>${t}</span></label>`).join('')}</fieldset></div></details></div>
-  <div style="margin-top:-1.75rem"><details class="mais" style="border-top:0"><summary>Guardar ou trocar de celular</summary><div><p>Copie o código e guarde em uma conversa com você mesmo. No outro celular, cole aqui.</p><button class="bt v" id="cp" style="justify-self:start">${ic('copy')}Copiar meu código</button><div class="cp"><label for="cod">Código guardado</label><textarea id="cod" rows="3" spellcheck="false"></textarea><p id="cod-e" role="alert" style="color:var(--caneta)"></p><button class="bt" id="rc">Recuperar progresso</button></div><button class="bt v" id="ap" style="justify-self:start">Apagar tudo e recomeçar</button></div></details></div>
+  ${window.CONTA?`<div style="margin-top:-1.75rem"><details class="mais" style="border-top:0"><summary>Sua conta</summary><div><p>Acesso de <strong>${esc(CONTA.nome)}</strong>, usuário ${esc(CONTA.usuario)}. Vale para 2 aparelhos, e o progresso vai junto.</p><p id="sa-e" role="alert" style="color:var(--caneta)"></p><button class="bt v" id="sa" style="justify-self:start">Sair deste aparelho</button><button class="bt v" id="ap" style="justify-self:start">Apagar tudo e recomeçar</button></div></details></div>`:`<div style="margin-top:-1.75rem"><details class="mais" style="border-top:0"><summary>Guardar ou trocar de celular</summary><div><p>Copie o código e guarde em uma conversa com você mesmo. No outro celular, cole aqui.</p><button class="bt v" id="cp" style="justify-self:start">${ic('copy')}Copiar meu código</button><div class="cp"><label for="cod">Código guardado</label><textarea id="cod" rows="3" spellcheck="false"></textarea><p id="cod-e" role="alert" style="color:var(--caneta)"></p><button class="bt" id="rc">Recuperar progresso</button></div><button class="bt v" id="ap" style="justify-self:start">Apagar tudo e recomeçar</button></div></details></div>`}
   <div style="margin-top:-1.75rem"><details class="mais" style="border-top:0"><summary>Sobre este aplicativo</summary><div><p>Material independente, sem ligação com a Prefeitura de Resende nem com a banca. O edital ainda não saiu. Quando sair, confira o programa oficial.</p><p>As leis mudam. Conteúdo conferido em dezembro de 2026.</p><p class="sua">Figuras: Fluent Emoji (Microsoft, MIT). Ícones: Phosphor (MIT). Letras: Gabarito e Literata (OFL).</p></div></details></div>`;
   if(fr)$('#rf').onclick=()=>{const b=banco.filter(q=>q.m===fr.m);treinar([...mist(b.filter(q=>S.q[q.id]?.p)),...mist(b.filter(q=>!S.q[q.id])),...mist(b.filter(q=>S.q[q.id]&&!S.q[q.id].p))].slice(0,10).map(q=>q.id),D.materias[fr.m])};
   tela.querySelectorAll('[name=tl]').forEach(x=>x.onchange=()=>{S.aj.g=x.value;salvar();aparencia()});tela.querySelectorAll('[name=tc]').forEach(x=>x.onchange=()=>{S.aj.t=x.value;salvar();aparencia()});
-  $('#cp').onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(c);$('#cp').lastChild.textContent='Código copiado';falar('Código copiado')}catch{$('#cod').value=c;$('#cod').select();$('#cod-e').textContent='Não deu para copiar sozinho. Selecione o código acima e copie.'}};
-  $('#rc').onclick=()=>{let x;try{x=JSON.parse(decodeURIComponent(escape(atob($('#cod').value.trim()))))}catch{}if(!valido(x)){$('#cod-e').textContent='Este código não está completo. Copie de novo no outro celular e cole inteiro.';return}perguntar('Trocar o progresso?','O progresso deste celular será trocado pelo do código.','Trocar',()=>{S=x;salvar();aparencia();ir('hoje')})};
+  if(window.CONTA)$('#sa').onclick=async()=>{$('#sa').disabled=true;try{clearTimeout(tmNuvem);await CONTA.set({at:S.at,s:JSON.stringify(S)});await CONTA.sair()}catch{const b=$('#sa');if(b){b.disabled=false;$('#sa-e').textContent='Sem internet. Conecte para guardar o progresso antes de sair.'}}};
+  else{$('#cp').onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(c);$('#cp').lastChild.textContent='Código copiado';falar('Código copiado')}catch{$('#cod').value=c;$('#cod').select();$('#cod-e').textContent='Não deu para copiar sozinho. Selecione o código acima e copie.'}};
+  $('#rc').onclick=()=>{let x;try{x=JSON.parse(decodeURIComponent(escape(atob($('#cod').value.trim()))))}catch{}if(!valido(x)){$('#cod-e').textContent='Este código não está completo. Copie de novo no outro celular e cole inteiro.';return}perguntar('Trocar o progresso?','O progresso deste celular será trocado pelo do código.','Trocar',()=>{S=x;salvar();aparencia();ir('hoje')})}}
   $('#ap').onclick=()=>perguntar('Apagar tudo?','Respostas, cartões e provas feitas serão apagados. Não dá para desfazer.','Apagar tudo',()=>{S=novo();salvar();aparencia();ir('hoje')})};
 /* ---------- rotas ---------- */
 const aparencia=()=>{const r=document.documentElement;r.classList.toggle('grande',!!S.aj.g);if(S.aj.t){r.dataset.theme=S.aj.t;r.dataset.meu='1'}else if(r.dataset.meu){delete r.dataset.theme;delete r.dataset.meu}};
@@ -204,21 +205,22 @@ let antes='';
 const render=(foco=true)=>{const h=location.hash.slice(1)||'hoje';if(dlg.open)dlg.close();if(h!=='questao')clearInterval(relogio);
   document.body.classList.remove('dentro');pe.className='';pe.innerHTML='';
   let r;if((r=/^aula-(.+)-(\d+)$/.exec(h)))T.aula(r[1],r[2]);else if((r=/^mapa-(\d+)$/.exec(h)))T.mapa(r[1]);else(Object.hasOwn(T,h)&&!['aula','mapa'].includes(h)?T[h]:T.hoje)();
-  pe.className=pe.innerHTML?'pe':'';
+  pe.className=pe.innerHTML?'pe':'';if(window.CONTA?.nome)tela.insertAdjacentHTML('beforeend',`<p class="sua" style="font-size:.88rem">Acesso de ${esc(CONTA.nome)}</p>`);
   const aba=ABAS.some(a=>a[0]===h)?h:'';$('#abas').innerHTML=ABAS.map(([k,t,i])=>`<li><a href="#${k}"${k===(aba||'hoje')?' aria-current="page"':''}>${ic(i)}${t}</a></li>`).join('');
   if(foco){scrollTo(0,0);if(antes)tela.querySelector('h1')?.focus({preventScroll:true})}antes=h};
 addEventListener('hashchange',()=>render());
 addEventListener('keydown',e=>{if(dlg.open||location.hash!=='#questao'||e.ctrlKey||e.metaKey||e.altKey)return;const q=QS[S.ss?.ids[S.ss.i]];if(!q)return;const i=(q.o?'abcde':'ce').indexOf(e.key.toLowerCase());if(e.key.length===1&&i>=0)tela.querySelector(`[data-o="${i}"]:not([disabled])`)?.click()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.ss?.tipo==='s')salvar()}else if(['','#hoje'].includes(location.hash))render(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.ss?.tipo==='s')salvar();if(window.CONTA&&nuvem)mandar()}else if(['','#hoje'].includes(location.hash))render(false)});
 /* ---------- início ---------- */
 const comecar=d=>{if(valido(d?.S)&&d.S.at>S.at)S=d.S;aparencia();render()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 hot?.ready?hot.ready(comecar):comecar(hot?.data);
-/* cópia do progresso na conta, quando aberto dentro do Claude */
-(async()=>{try{if(!window.claude?.use)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const doc=db.doc(`data/users/${id}/progresso`),s=await doc.get();if(s.metadata?.fromCache)return;
+/* cópia do progresso na conta do comprador, ou na do Claude quando aberto lá */
+const puxar=async()=>{try{let doc=window.CONTA;if(!doc){if(!window.claude?.use)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;doc=db.doc(`data/users/${id}/progresso`)}const s=await doc.get();if(s.metadata?.fromCache)return;
   if(s.exists){const x=JSON.parse(s.data().s);if(valido(x)&&x.at>S.at||!Object.keys(S.d).some(k=>fez(+k))&&valido(x)){S=x;try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch{}aparencia();render()}}
-  nuvem=doc;if(Object.keys(S.d).some(k=>fez(+k)))mandar()}catch{}})();
-if('serviceWorker'in navigator&&!window.claude&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  nuvem=doc;if(Object.keys(S.d).some(k=>fez(+k)))mandar()}catch{}};puxar();
+if(window.CONTA)document.addEventListener('visibilitychange',()=>{if(!document.hidden)puxar()});
+if('serviceWorker'in navigator&&!window.claude&&(location.protocol==='https:'||window.CONTA))navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* para os testes */
 window.V={get S(){return S},set S(x){S=x},prox,anotar,sequencia,diaN,questoesDoDia,render};
 }
