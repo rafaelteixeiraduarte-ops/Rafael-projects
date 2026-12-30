@@ -174,11 +174,11 @@ const Teste = () => {
 
 // [início, x, y inicial, y final, pente em mm]
 const PASSADAS: [number, number, number, number, number][] = [
-  [40, 330, 800, 645, 3],
-  [90, 546, 645, 480, 3],
-  [140, 330, 800, 645, 3],
-  [235, 330, 800, 712, 2],
-  [285, 546, 645, 548, 2],
+  [40, 330, 800, 645, 4],
+  [90, 546, 645, 480, 4],
+  [140, 330, 800, 645, 4],
+  [235, 330, 800, 712, 3],
+  [285, 546, 645, 548, 3],
 ];
 const Degrade = () => {
   const f = useCurrentFrame();
@@ -193,14 +193,14 @@ const Degrade = () => {
   const y = sobe > 0 ? y0 + (y1 - y0) * sobe : deOnde + (y0 - deOnde) * t;
   const afasta = sobe > 0 ? solta : n === 0 ? 0 : 1 - t;
   const fim = interpolate(f, [322, 342], [0, 600], vai);
-  const h = mm === 3 ? 130 : 65;
+  const h = mm === 4 ? 130 : 65;
   return (
     <Cena
       titulo="4. Degradê"
       legendas={[
-        { de: 0, texto: "Pente de 3 mm: só na faixa amarela, 2 dedos de altura." },
+        { de: 0, texto: "Pente de 4 mm: só na faixa amarela, 2 dedos de altura." },
         { de: 125, texto: "Vá afastando a máquina da cabeça enquanto sobe." },
-        { de: 218, texto: "Pente de 2 mm: repita só no primeiro dedo de altura." },
+        { de: 218, texto: "Pente de 3 mm: repita só no primeiro dedo de altura." },
       ]}
     >
       <g transform="translate(500 40) scale(1.2) translate(-510 -105)">
