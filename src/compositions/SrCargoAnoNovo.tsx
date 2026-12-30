@@ -17,9 +17,9 @@ import { T } from "./srcargo-ano-novo/tempo";
 
 // "A entrega do ano": a SR Cargo leva 2027 até a meia-noite. Vertical 1080x1920, 32 s.
 
-// O pedido fica 6 s na tela para dar tempo de ler. O roteiro (tempo.ts) prevê 3 s,
-// então a abertura do mundo 3D roda na metade da velocidade e o resto entra 90 quadros depois.
-const EXTRA = 90;
+// O pedido fica 10 s na tela para dar tempo de ler. O roteiro (tempo.ts) prevê 3 s,
+// então a abertura do mundo 3D roda mais devagar e o resto entra EXTRA quadros depois.
+const EXTRA = 210;
 const ABERTURA = T.carga + EXTRA;
 
 const LARANJA = "#EE6A12";
@@ -89,8 +89,8 @@ const Pedido: React.FC = () => {
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame + 14, fps, config: { damping: 14, stiffness: 130 } });
   const sai = interpolate(frame, [ABERTURA - 11, ABERTURA], [0, 1], clamp);
-  const linha = (i: number) => interpolate(frame, [-8 + i * 17, i * 17], [0, 1], clamp);
-  const aceito = spring({ frame: frame - 120, fps, config: { damping: 11, stiffness: 190 } });
+  const linha = (i: number) => interpolate(frame, [-8 + i * 45, i * 45], [0, 1], clamp);
+  const aceito = spring({ frame: frame - 195, fps, config: { damping: 11, stiffness: 190 } });
   return (
     <div
       style={{
@@ -113,14 +113,14 @@ const Pedido: React.FC = () => {
           Urgente
         </span>
       </div>
-      <div style={{ marginTop: 30, display: "grid", gap: 20, fontSize: 54 }}>
+      <div style={{ marginTop: 30, display: "grid", gap: 24, fontSize: 58 }}>
         {[
           ["Carga", "1 ano novinho"],
           ["Para", "clientes e amigos"],
           ["Prazo", "31/12, à meia-noite"],
         ].map(([a, b], i) => (
           <div key={a} style={{ display: "flex", gap: 28, opacity: linha(i), transform: `translateX(${(1 - linha(i)) * -40}px)` }}>
-            <span style={{ width: 172, fontWeight: 500, color: "#646973" }}>{a}</span>
+            <span style={{ width: 182, fontWeight: 500, color: "#646973" }}>{a}</span>
             <span style={{ fontWeight: 800, whiteSpace: "nowrap" }}>{b}</span>
           </div>
         ))}
