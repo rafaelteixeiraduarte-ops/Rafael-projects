@@ -372,7 +372,7 @@ export const criarMundo = async (canvas: HTMLCanvasElement, largura: number, alt
   const arvores = new THREE.InstancedMesh(arvG, std(0x17362a, { roughness: 1, flatShading: true }), NARV);
   const mt = new THREE.Matrix4();
   for (let i = 0; i < NARV; i++) {
-    const s = i % 2 ? 1 : -1;
+    const s = i < NARV / 2 ? 1 : -1; // primeira metade: lado direito
     const e = 0.6 + random(`ah${i}`) * 1.1;
     mt.compose(v3(s * (10.5 + pow(random(`ax${i}`), 1.6) * 60), 0, -random(`az${i}`) * LACO), new THREE.Quaternion().setFromAxisAngle(v3(0, 1, 0), i), v3(e, e, e));
     arvores.setMatrixAt(i, mt);
@@ -657,6 +657,8 @@ export const criarMundo = async (canvas: HTMLCanvasElement, largura: number, alt
     varre.forEach((l, i) => l.position.set(i ? 5 : -5, 8, (d % POSTE) + (i ? 0 : -POSTE)));
     arvores.position.z = (d % LACO) + 40;
     arvores2.position.z = arvores.position.z - LACO;
+    // na tomada lateral a câmera fica à esquerda: sem árvores na frente do caminhão
+    arvores.count = arvores2.count = f < 240 ? NARV / 2 : NARV;
     estais.position.z = naPonte ? ((d - distancia(T.ponte) + 40) % LP) + 0 : 0;
     if (festa) estais.position.z = -LP * 0.42;
     cidade.position.z = reflexo.position.z = naPonte ? lim((d - distancia(T.ponte)) / 220) * 70 : 0;
