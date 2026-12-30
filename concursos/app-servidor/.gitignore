@@ -2,3 +2,5 @@ node_modules/
 publico/
 .wrangler/
 .dev.vars
+pacote/
+src/arquivos.js

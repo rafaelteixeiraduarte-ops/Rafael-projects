@@ -1,10 +1,10 @@
 {
-  "name": "vespera-app",
+  "name": "app",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
   "observability": { "enabled": true },
-  // tudo passa pelo servidor antes: sem conta, ninguém baixa o conteúdo
-  "assets": { "directory": "publico", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
   // o banco é criado sozinho na primeira publicação
   "d1_databases": [{ "binding": "DB", "database_name": "vespera-contas" }]
 }

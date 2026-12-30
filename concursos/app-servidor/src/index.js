@@ -1,4 +1,6 @@
 // Servidor do aplicativo Véspera: contas de compradores, limite de aparelhos, progresso e painel do dono.
+import ARQUIVOS from './arquivos.js'; // gerado pelo montar.mjs
+
 const DIA = 864e5, APARELHOS = 2, VALIDADE = 90 * DIA, JANELA = 15 * 6e4;
 const LIVRES = new Set(['/entrar.js', '/painel.js', '/conta.css', '/app.css', '/app.webmanifest', '/sw.js']);
 const TABELAS = [
@@ -130,6 +132,11 @@ async function api(req, env, rota) {
 }
 
 const CSP = "default-src 'none';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data:;font-src 'self';connect-src 'self';manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'self';frame-ancestors 'none'";
+const pegar = (req, rota) => {
+  const a = ARQUIVOS.get(rota); if (!a) return new Response('Não existe.', { status: 404 });
+  const h = { 'content-type': a[1], etag: a[2], 'cache-control': 'public, max-age=0, must-revalidate' };
+  return (req.headers.get('if-none-match') || '').includes(a[2]) ? new Response(null, { status: 304, headers: h }) : new Response(a[0], { headers: h });
+};
 const proteger = (r, privado) => {
   const x = new Response(r.body, r);
   x.headers.set('content-security-policy', CSP); x.headers.set('x-content-type-options', 'nosniff'); x.headers.set('referrer-policy', 'no-referrer');
@@ -140,9 +147,8 @@ export default {
   async fetch(req, env) {
     const u = new URL(req.url), rota = u.pathname;
     try {
-      const pegar = p => env.ASSETS.fetch(new Request(new URL(p, u), { headers: req.headers }));
-      if (LIVRES.has(rota) || /^\/(fontes|icones)\/[\w.-]+$/.test(rota)) return proteger(await pegar(rota));
-      if (rota === '/entrar' || rota === '/painel') return proteger(await pegar(rota + '.html'), true);
+      if (LIVRES.has(rota) || /^\/(fontes|icones)\/[\w.-]+$/.test(rota)) return proteger(pegar(req, rota));
+      if (rota === '/entrar' || rota === '/painel') return proteger(pegar(req, rota + '.html'), true);
       await banco(env);
       if (rota.startsWith('/api/')) return proteger(await api(req, env, rota));
       if (!await sessao(req, env, 'aluno')) {
@@ -150,7 +156,7 @@ export default {
         if ((req.headers.get('accept') || '').includes('text/html')) return new Response(null, { status: 302, headers: { location: '/entrar', 'cache-control': 'no-store' } });
         return erro('Entre de novo.', 401);
       }
-      return proteger(await pegar(rota === '/' ? '/index.html' : rota), true);
+      return proteger(pegar(req, rota === '/' ? '/index.html' : rota), true);
     } catch (e) {
       console.error(e); return proteger(erro('Algo falhou aqui. Tente de novo em um minuto.', 500));
     }

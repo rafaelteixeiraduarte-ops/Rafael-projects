@@ -261,6 +261,16 @@ Essa é para quem pensa em fazer o concurso da Guarda Municipal de Resende. Deix
 Comentário do dia seguinte:
 Resposta: letra B, roubo. Teve grave ameaça (art. 157 do Código Penal). No furto, não há violência nem ameaça. A faca ainda aumenta a pena. Quem quiser um módulo grátis de Português, me chame.
 
+## Facebook, anúncio principal (17-salario)
+Seu salário acaba antes do mês? 😮‍💨
+O concurso da Guarda Municipal de Resende está previsto:
+💰 R$ 2.459,60 de salário inicial
+👮 30 vagas
+🎓 Nível médio completo
+O aplicativo da Véspera separa o seu estudo do dia, explica cada questão e traz de volta o que você errou. Dá para estudar no ônibus, no intervalo ou antes de dormir.
+👇 Comente APP e eu te mando como entrar.
+O edital ainda não saiu: salário e vagas são previsão. Material independente, sem ligação com a Prefeitura nem com a banca.
+
 ## Facebook, página da Véspera (16-app, ou o Reels)
 O aplicativo da Véspera para a Guarda Municipal de Resende está pronto. 📱
 Ele separa o estudo do dia, explica cada questão na hora e traz de volta o que você errou.
