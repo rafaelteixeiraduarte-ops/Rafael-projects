@@ -178,7 +178,7 @@ const Relogio: React.FC = () => {
 const Titulo: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const some = interpolate(frame, [T.entregue - T.meiaNoite - 32, T.entregue - T.meiaNoite - 22], [1, 0], clamp);
+  const some = interpolate(frame, [112, 120], [1, 0], clamp);
   return (
     <div style={{ position: "absolute", top: 235, width: "100%", textAlign: "center", opacity: some, fontFamily: fonte, fontWeight: 900, fontStyle: "italic", letterSpacing: "-0.03em" }}>
       {["Feliz", "Ano Novo!"].map((t, i) => {
@@ -226,7 +226,7 @@ const Marca: React.FC = () => {
   const txt = (i: number): React.CSSProperties => ({ opacity: t(i), transform: `translateY(${(1 - t(i)) * 50}px)`, textShadow: "0 4px 30px rgba(0,0,0,.7)" });
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 120, fontFamily: fonte, color: "#fff", textAlign: "center" }}>
-      <div style={{ position: "relative", overflow: "hidden", background: "#fff", borderRadius: 48, padding: "18px 40px", transform: `scale(${s * zoom})`, boxShadow: "0 0 120px rgba(238,106,18,.55), 0 30px 80px rgba(0,0,0,.5)" }}>
+      <div style={{ position: "relative", overflow: "hidden", background: "#fff", borderRadius: 48, padding: "18px 40px", transform: `scale(${s * zoom})`, boxShadow: "0 30px 80px rgba(0,0,0,.55)" }}>
         <Img src={staticFile("srcargo-logo.png")} style={{ width: 780, display: "block" }} />
         <div style={{ position: "absolute", top: -80, bottom: -80, left: `${luz}%`, width: 130, transform: "rotate(18deg)", background: "linear-gradient(90deg,transparent,rgba(255,150,60,.45),transparent)" }} />
       </div>
@@ -235,7 +235,7 @@ const Marca: React.FC = () => {
         <br />
         <span style={{ color: CLARO }}>em cada entrega de 2027</span>
       </div>
-      <div style={{ marginTop: 54, fontWeight: 700, fontSize: 60, ...txt(1) }}>srcargo.com.br</div>
+      <div style={{ marginTop: 54, fontWeight: 700, fontSize: 68, ...txt(1) }}>srcargo.com.br</div>
     </AbsoluteFill>
   );
 };
@@ -245,12 +245,12 @@ export const SrCargoAnoNovo: React.FC = () => {
   // clarão da meia-noite e respiro preto na troca do galpão para a estrada
   const flash = interpolate(frame, [T.meiaNoite - 2, T.meiaNoite, T.meiaNoite + 14], [0, 0.95, 0], clamp);
   const preto = interpolate(frame, [175, 180, 185], [0, 1, 0], clamp);
-  const fundoFim = interpolate(frame, [T.entregue - 10, T.entregue + 10, T.marca, T.marca + 15], [0, 0.35, 0.35, 0.5], clamp);
+  const fundoFim = interpolate(frame, [T.entregue - 10, T.entregue + 10, T.marca, T.marca + 15], [0, 0.58, 0.58, 0.68], clamp);
   const topo = interpolate(frame, [T.partida, T.partida + 6, T.contagem - 6, T.contagem], [0, 1, 1, 0], clamp);
   return (
     <AbsoluteFill style={{ backgroundColor: "#05060a" }}>
       <Mundo />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,6,12,.75) 0%, rgba(5,6,12,.5) 28%, transparent 45%)", opacity: topo }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,6,12,.88) 0%, rgba(5,6,12,.8) 26%, rgba(5,6,12,.55) 34%, transparent 48%)", opacity: topo }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.45) 100%)" }} />
       <AbsoluteFill style={{ background: "#05060c", opacity: fundoFim }} />
       <Sequence durationInFrames={ABERTURA}>
@@ -260,19 +260,19 @@ export const SrCargoAnoNovo: React.FC = () => {
       <Sequence from={T.partida} durationInFrames={T.contagem - T.partida}>
         <Relogio />
       </Sequence>
-      <Sequence from={T.partida + 3} durationInFrames={57}>
-        <Frase dur={57} linhas={[["Em 2026, você"], ["confiou na gente.", CLARO]]} />
+      <Sequence from={T.partida + 3} durationInFrames={87}>
+        <Frase dur={87} linhas={[["Em 2026, você"], ["confiou na gente.", CLARO]]} />
       </Sequence>
-      <Sequence from={240} durationInFrames={60}>
-        <Frase dur={60} linhas={[["Cada carga."], ["Cada prazo."], ["Cada madrugada.", CLARO]]} />
+      <Sequence from={T.aerea} durationInFrames={90}>
+        <Frase dur={90} linhas={[["Cada carga."], ["Cada prazo."], ["Cada madrugada.", CLARO]]} />
       </Sequence>
-      <Sequence from={300} durationInFrames={60}>
-        <Frase dur={60} tam={116} linhas={[["Obrigado por"], ["cada quilômetro.", CLARO]]} />
+      <Sequence from={T.frente} durationInFrames={90}>
+        <Frase dur={90} tam={116} linhas={[["Obrigado por"], ["cada quilômetro.", CLARO]]} />
       </Sequence>
-      <Sequence from={T.ponte} durationInFrames={60}>
-        <Frase dur={60} tam={100} linhas={[["Falta só"], ["mais uma entrega…", CLARO]]} />
+      <Sequence from={T.ponte} durationInFrames={90}>
+        <Frase dur={90} tam={100} linhas={[["Falta só"], ["mais uma entrega…", CLARO]]} />
       </Sequence>
-      <Sequence from={T.meiaNoite + 14} durationInFrames={T.entregue - T.meiaNoite - 14}>
+      <Sequence from={T.meiaNoite + 30} durationInFrames={T.entregue - T.meiaNoite - 30}>
         <Titulo />
       </Sequence>
       <Sequence from={T.entregue} durationInFrames={T.marca - T.entregue}>

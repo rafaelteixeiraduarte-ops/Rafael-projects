@@ -265,7 +265,7 @@ export const criarMundo = async (canvas: HTMLCanvasElement, largura: number, alt
   // luz da carga: vaza pelas frestas e estoura quando as portas abrem
   const luzCarga = new THREE.PointLight(0xffa040, 0, 26, 1.3);
   luzCarga.position.set(0, 2.2, 1.4);
-  const fresta = new THREE.Mesh(new THREE.PlaneGeometry(0.03, BH - 0.1), luz(0xffc070, 3));
+  const fresta = new THREE.Mesh(new THREE.PlaneGeometry(0.016, BH - 0.1), luz(0xffc070, 1.5));
   fresta.position.set(0, BY + BH / 2, BZ1 + 0.04);
   const clarao = brilho(0xffa640, 1);
   clarao.position.set(0, 2.2, BZ1 + 0.3);
@@ -341,7 +341,7 @@ export const criarMundo = async (canvas: HTMLCanvasElement, largura: number, alt
   estrada.add(postes);
   // luz dos postes varrendo o caminhão
   const varre = [0, 1].map(() => {
-    const l = new THREE.PointLight(0xffb46a, 34, 34, 1.4);
+    const l = new THREE.PointLight(0xffb46a, 20, 34, 1.4);
     estrada.add(l);
     return l;
   });
@@ -617,14 +617,14 @@ export const criarMundo = async (canvas: HTMLCanvasElement, largura: number, alt
       const u = suave(f, T.carga, T.partida);
       const bate = f >= 168 ? Math.exp(-(f - 168) / 3) * 0.12 : 0;
       poe(50, [mix(4.2, 0.6, u), mix(2.6, 2.1, u) + bate * sin(f * 3), mix(14.5, 10.5, u)], [0, mix(3.3, 2.9, u) + bate, 2]);
-    } else if (f < 240) {
-      const u = (f - 180) / 60;
+    } else if (f < T.aerea) {
+      const u = (f - T.partida) / (T.aerea - T.partida);
       poe(48, [-18.5, mix(1.5, 2.3, u), mix(5, -5, u)], [0, 3.5 + tre(1, 0.04), mix(0, -0.8, u)]);
-    } else if (f < 300) {
-      const u = (f - 240) / 60;
+    } else if (f < T.frente) {
+      const u = (f - T.aerea) / (T.frente - T.aerea);
       poe(52, [mix(12, 7, u), mix(25, 17, u), mix(12, 18, u)], [mix(-0.5, 0, u), mix(3, 4, u), mix(-5, -4, u)], mix(-0.12, 0.04, u));
     } else if (f < T.ponte) {
-      const u = (f - 300) / 60;
+      const u = (f - T.frente) / (T.ponte - T.frente);
       poe(46, [mix(3.8, 2.4, u) + tre(2, 0.04), 0.75, mix(-17, -9.5, u)], [0, mix(3.4, 2.7, u) + tre(3, 0.05), 0]);
     } else if (f < T.meiaNoite) {
       const u = suave(f, T.ponte, T.contagem), w = lim((f - T.contagem) / 150);
@@ -658,7 +658,7 @@ export const criarMundo = async (canvas: HTMLCanvasElement, largura: number, alt
     arvores.position.z = (d % LACO) + 40;
     arvores2.position.z = arvores.position.z - LACO;
     // na tomada lateral a câmera fica à esquerda: sem árvores na frente do caminhão
-    arvores.count = arvores2.count = f < 240 ? NARV / 2 : NARV;
+    arvores.count = arvores2.count = f < T.aerea ? NARV / 2 : NARV;
     estais.position.z = naPonte ? ((d - distancia(T.ponte) + 40) % LP) + 0 : 0;
     if (festa) estais.position.z = -LP * 0.42;
     cidade.position.z = reflexo.position.z = naPonte ? lim((d - distancia(T.ponte)) / 220) * 70 : 0;
@@ -674,7 +674,7 @@ export const criarMundo = async (canvas: HTMLCanvasElement, largura: number, alt
     caminhao.rotation.z = anda ? sin(f * 0.23) * 0.007 : 0;
     rodas.forEach((r) => (r.rotation.x = -d / 0.5));
     const pisca = f < 30 ? 0.12 : f < 34 ? 1 : f < 38 ? 0.15 : 1;
-    const deFrente = f < T.carga || (f >= 300 && f < T.ponte);
+    const deFrente = f < T.carga || (f >= T.frente && f < T.ponte);
     farolMat.color.set(0xfff2d8).multiplyScalar(0.25 + pisca * 3.6);
     farois.children.forEach((o) => {
       if ((o as THREE.Sprite).isSprite) (o as THREE.Sprite).material.opacity = pisca * (deFrente ? 0.55 : 1);
@@ -694,10 +694,10 @@ export const criarMundo = async (canvas: HTMLCanvasElement, largura: number, alt
     const dentro = [0, 1, 2, 3].reduce((s, i) => s + (f >= T.carga + 15 * (i + 1) ? 0.25 : 0), 0);
     const pulso = 0.8 + 0.2 * cos((f / 15) * PI * 2);
     const estouro = festa ? Math.exp(-(f - M) / 26) : 0;
-    luzCarga.intensity = festa ? 5 + estouro * 150 : dentro * 9 * pulso;
+    luzCarga.intensity = festa ? 5 + estouro * 70 : dentro * 9 * pulso;
     fresta.visible = !festa && f >= 168;
-    clarao.scale.setScalar(festa ? 3 + estouro * 32 : f >= 164 ? 2.6 * pulso : 0.01);
-    clarao.material.opacity = festa ? 0.12 + estouro * 0.7 : 0.45;
+    clarao.scale.setScalar(festa ? 3 + estouro * 24 : f >= 168 ? 1.8 * pulso : 0.01);
+    clarao.material.opacity = festa ? 0.1 + estouro * 0.6 : 0.16;
 
     // números: entram um por batida, viajam no baú e explodem para o céu
     digitos.forEach((m, i) => {
@@ -715,7 +715,7 @@ export const criarMundo = async (canvas: HTMLCanvasElement, largura: number, alt
         const ini = M + 5 + i * 3;
         const u = sai(f, ini, ini + 26);
         m.visible = f >= ini && f < M + 178;
-        m.position.lerpVectors(nCarga[i], v3((i - 1.5) * 2.95, 12.2 + sin(f / 22 + i * 0.8) * 0.16, -3), u);
+        m.position.lerpVectors(nCarga[i], v3((i - 1.5) * 2.95, 11.2 + sin(f / 22 + i * 0.8) * 0.16, -3), u);
         m.position.z += sin(u * PI) * 5;
         m.position.y += pow(lim((f - (M + 150) - i * 2) / 22), 2.4) * 45;
         m.rotation.set((1 - u) * 5, (1 - u) * (i % 2 ? 4 : -4) + sin(f / 30 + i * 0.5) * 0.13, 0);

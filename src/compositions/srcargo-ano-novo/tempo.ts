@@ -2,10 +2,12 @@
 export const T = {
   carga: 90, // os números entram no baú
   partida: 180, // cai na estrada
-  ponte: 360, // a cidade aparece
-  contagem: 420, // 5, 4, 3, 2, 1 (um por segundo)
-  meiaNoite: 570,
-  entregue: 750,
-  marca: 822,
-  fim: 960,
+  aerea: 270, // cada frase da estrada fica 3 s
+  frente: 360,
+  ponte: 450, // a cidade aparece
+  contagem: 540, // 5, 4, 3, 2, 1 (um por segundo)
+  meiaNoite: 690,
+  entregue: 870,
+  marca: 942,
+  fim: 1080,
 } as const;
