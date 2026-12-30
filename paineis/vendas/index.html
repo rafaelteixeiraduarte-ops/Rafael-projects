@@ -996,7 +996,7 @@ function render() {
   $("subtitle").textContent = !L.length ? "" : { overview: `Volume vendido por cliente, ${C.ymLabel(S.mes)}`, metas: `Metas mensais de ${S.ano} e preço de venda por item`, arquivos: "Importe as vendas e os EDIs por aqui" }[S.view] || `Vendas de ${C.ymLabel(S.mes)} e do ano de ${S.ano}`;
   for (const ch of charts.values()) ch.destroy(); charts.clear();
   $("canvas").innerHTML = !L.length ? drop() : ({ overview: vOver, forvia: vCli, renault: vCli, nissan: vCli, metas: vMetas, arquivos: vArq })[S.view]();
-  if (L.length && (S.view === "overview" || S.cli)) clis().forEach(c => chart("ch" + c, c));
+  if (L.length && (S.view === "overview" || S.cli)) clis().forEach(c => { chart("ch" + c, c); chartD("cd" + c, c); });
   if (L.length && S.cli) clis().forEach(c => chartW("cw" + c, c));
 }
 const drop = () => `<div class="dropzone" data-act="pick" role="button" tabindex="0"><div class="ic">${ic("up")}</div><h2>Arraste as vendas para atualizar</h2><p>Excel com o código do item e uma coluna por dia. Os EDIs dos três clientes também entram aqui. Você confere tudo antes de gravar.</p><span class="btn pri">${ic("up")}Escolher arquivos</span></div>`;
@@ -1015,6 +1015,7 @@ function vOver() {
   }).join("");
   return `<div class="cc ${cs.length === 1 ? "one" : ""}">${cards}</div>
   <div class="cc ${cs.length === 1 ? "one" : ""}">${cs.map(c => `<div class="tile"><div class="tile-h"><h2>${CL[c].name}, ${unit(c)} por mês</h2>${legend(c)}</div><div class="cv"><canvas id="ch${c}" role="img" aria-label="Vendas mensais da ${CL[c].name} em ${S.ano}. Os números estão na tabela Mês a mês."></canvas></div></div>`).join("")}</div>
+  <div class="cc ${cs.length === 1 ? "one" : ""}">${cs.map(c => `<div class="tile"><div class="tile-h"><h2>${CL[c].name}, média por dia com venda</h2><div class="lg"><span><i style="background:${CL[c].color}"></i>${unit(c)[0].toUpperCase() + unit(c).slice(1)} por dia</span><span><i class="ln"></i>Média do ano</span></div></div><div class="cv s"><canvas id="cd${c}" role="img" aria-label="Média por dia com venda da ${CL[c].name}, mês a mês em ${S.ano}. Os números estão na tabela Mês a mês."></canvas></div></div>`).join("")}</div>
   <div class="grid"><div class="tile ${cs.length === 1 ? "s5" : "s12"}"><div class="tile-h"><h2>Pontos de atenção</h2></div><div class="ins">${alerts(cs)}</div></div>
   <div class="tile ${cs.length === 1 ? "s7" : "s12"}"><div class="tile-h"><h2>Mês a mês</h2><span class="meta">vendido, dias com venda, média por dia e % da meta ou do EDI</span></div>${mesTab(cs)}</div></div>`;
 }
@@ -1073,6 +1074,10 @@ function chart(id, c, item) {
   const ds = [bar("Vendido", v, CL[c].color), bar("A vender pelo EDI", rest, CL[c].tint)];
   if (!item) ds.push({ type: "line", label: "Meta ou EDI do início do mês", data: K.map(k => { const a = k <= C.ym(C.today()) || meta(c, k) ? alvo(c, k) : null; return a ? a.v : null; }), borderColor: "#605E5C", backgroundColor: "#605E5C", borderDash: [5, 4], borderWidth: 1.8, pointRadius: 3, order: 1 });
   mkChart(id, K.map(k => C.ymLabel(k).slice(0, 3)), ds, true);
+}
+function chartD(id, c) {
+  const K = months(), n = K.map(k => dv(c, k)), v = K.map((k, i) => n[i] ? volM(c, k) / n[i] : null), nt = n.reduce((a, b) => a + b, 0), av = nt ? K.reduce((s, k) => s + volM(c, k), 0) / nt : null;
+  mkChart(id, K.map(k => C.ymLabel(k).slice(0, 3)), [bar("Média por dia com venda", v, CL[c].color), { type: "line", label: "Média do ano", data: K.map(() => av), borderColor: "#605E5C", backgroundColor: "#605E5C", borderDash: [5, 4], borderWidth: 1.8, pointRadius: 0, order: 1 }], false);
 }
 function chartW(id, c) { const W = weeks(c).slice(0, 12).reverse(); if (W.length) mkChart(id, W.map(w => C.brs(w.w)), [bar("EDI", W.map(w => w.plan), CL[c].tint), bar("Vendido", W.map(w => w.real), CL[c].color)], false); }
 
