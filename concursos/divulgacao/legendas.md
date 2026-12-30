@@ -236,14 +236,14 @@ O edital já saiu?
 Ainda não. A divisão segue 400 questões de 7 provas de Guarda de outras cidades. Quando o edital sair, compare com o programa.
 
 ## Reels do aplicativo (videos/reel-app-resende.mp4)
-Furto ou roubo? Responda antes do dedo. 👇
-Estou montando um aplicativo só para a Guarda Municipal de Resende:
-✅ 432 questões comentadas
-🧠 O que você erra volta na data certa
-🗺️ 19 mapas para testar a memória
-⏱️ Simulado com relógio
+Seu salário acaba antes do mês? 😮‍💨
+O concurso da Guarda Municipal de Resende está previsto:
+💰 R$ 2.459,60 de salário inicial
+👮 30 vagas
+🎓 Nível médio completo
+Você chega cansado e não sabe por onde começar? Por isso estou montando um aplicativo que separa o estudo do dia, explica cada questão e traz de volta o que você errou.
 O app está chegando. Comente APP e receba o módulo de crase grátis enquanto espera.
-O edital ainda não saiu. Material independente, sem ligação com a Prefeitura nem com a banca.
+O edital ainda não saiu: salário e vagas são previsão. Material independente, sem ligação com a Prefeitura nem com a banca.
 #guardamunicipal #concursoresende #resenderj #concursopublico
 (Capa: capa-reel-app. Horário: 02/01, entre 19h e 21h.)
 

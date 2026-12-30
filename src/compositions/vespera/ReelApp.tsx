@@ -5,7 +5,8 @@ import { AZUL, Entra, Figura, Logo, Tela, h1, lim, sai } from "./ReelResende";
 // Telas reais do aplicativo (360 x 720). E é a escala da tela dentro do vídeo.
 const LARG = 812;
 const E = LARG / 360;
-const CENAS = [105, 90, 90, 105, 105, 90, 105, 135];
+// dor, desejo, objeção, solução (4 cenas), urgência verdadeira, chamada
+const CENAS = [90, 105, 90, 90, 90, 75, 90, 75, 135];
 export const DURACAO_APP = CENAS.reduce((a, b) => a + b, 0);
 const inicio = (i: number) => CENAS.slice(0, i).reduce((a, b) => a + b, 0);
 const suave = { ...lim, easing: Easing.inOut(Easing.cubic) };
@@ -58,23 +59,58 @@ const Celular: React.FC<{ telas: Troca[]; toque?: [quadro: number, x: number, y:
   );
 };
 
-// Sem abertura em círculo: a primeira imagem já aparece inteira, e a segunda continua a mesma tela.
-const Fixa: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ background: "#ffd45c", color: AZUL, fontFamily: "GabaritoVespera", padding: "270px 150px 430px 88px" }}>{children}</AbsoluteFill>
-);
-
 const Cena: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => (
-  <Sequence from={inicio(i)} durationInFrames={CENAS[i] + (i > 0 && i < CENAS.length - 1 ? 15 : 0)}>
+  <Sequence from={inicio(i)} durationInFrames={CENAS[i] + (i < CENAS.length - 1 ? 15 : 0)}>
     {children}
   </Sequence>
 );
 
-const ITENS: [string, string][] = [
-  ["writing-hand", "432 questões comentadas"],
-  ["open-book", "17 aulas curtas"],
-  ["card-index-dividers", "96 cartões de memória"],
-  ["world-map", "19 mapas mentais"],
-];
+// Dor: a barra do salário esvazia enquanto os dias passam.
+const Dor: React.FC = () => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [12, 72], [0, 1], suave);
+  const dia = Math.round(5 + p * 15);
+  const resta = 1 - p;
+  return (
+    <AbsoluteFill style={{ background: AZUL, color: "#fff", fontFamily: "GabaritoVespera" }}>
+      <Img src={staticFile("vespera/foto-salario.jpg")} style={{ position: "absolute", left: 0, top: 790, width: 1080, height: 1130, objectFit: "cover", objectPosition: "56% 50%", transformOrigin: "50% 60%", scale: String(interpolate(f, [0, 105], [1, 1.09], lim)) }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 800, background: AZUL }} />
+      <div style={{ ...h1, position: "absolute", left: 88, top: 275, width: 880, fontSize: 148 }}>
+        Seu salário acaba <span style={{ color: "#ffd45c" }}>antes do mês?</span>
+      </div>
+      <div style={{ position: "absolute", left: 88, top: 850, width: 842, background: "#fff", color: AZUL, borderRadius: 36, padding: "30px 40px 40px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 62, fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>
+          <span>Dia {dia}</span>
+          <span style={{ color: resta < 0.35 ? "#c8321f" : AZUL }}>{resta < 0.03 ? "Acabou" : "Salário"}</span>
+        </div>
+        <div style={{ height: 54, borderRadius: 27, background: "#e3e8f1", marginTop: 18, overflow: "hidden" }}>
+          <div style={{ height: 54, width: `${resta * 92}%`, borderRadius: 27, background: resta < 0.35 ? "#c8321f" : "#1f7a45" }} />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const FATOS = ["30 vagas previstas", "Nível médio completo", "40 horas por semana"];
+
+// Desejo: o número em destaque, sempre com a palavra "previsto".
+const Salario: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <Tela fundo="#ffd45c">
+      <Entra style={{ ...h1, fontSize: 92 }}>Guarda Municipal de Resende</Entra>
+      <div style={{ marginTop: 70, fontSize: 56, fontWeight: 650 }}>Salário inicial previsto</div>
+      <div style={{ color: "#b52a18", fontSize: 166, fontWeight: 900, letterSpacing: "-0.045em", lineHeight: 1.08, whiteSpace: "nowrap", transformOrigin: "0 50%", scale: String(interpolate(f, [6, 14, 20], [0.7, 1.04, 1], lim)) }}>R$ 2.459,60</div>
+      <div style={{ display: "grid", gap: 22, marginTop: 60 }}>
+        {FATOS.map((t, i) => (
+          <Entra key={t} de={22 + i * 11} style={{ background: AZUL, color: "#fff", borderRadius: 28, padding: "26px 38px 30px", fontSize: 62, fontWeight: 750, lineHeight: 1.1 }}>
+            {t}
+          </Entra>
+        ))}
+      </div>
+    </Tela>
+  );
+};
 
 const Palavra: React.FC = () => {
   const f = useCurrentFrame();
@@ -90,56 +126,54 @@ export const ReelApp: React.FC = () => (
   <AbsoluteFill style={{ background: AZUL }}>
     <Audio src={staticFile("vespera/app-trilha.wav")} />
     <Cena i={0}>
-      <Fixa>
-        <div style={{ ...h1, fontSize: 124 }}>Furto ou roubo?</div>
-        <div style={{ fontSize: 58, fontWeight: 650, lineHeight: 1.2, marginTop: 18 }}>Responda antes do dedo.</div>
-        <Celular entra={false} telas={[[0, "questao"], [82, "questao-marcada"]]} toque={[80, 60, 200]} rola={[-2, -1, 54]} />
-      </Fixa>
+      <Dor />
     </Cena>
     <Cena i={1}>
-      <Fixa>
-        <Entra style={titulo}>Errou? Ele explica na hora.</Entra>
-        <Celular entra={false} de={54} telas={[[0, "questao-errada"]]} rola={[14, 34, 232]} />
-      </Fixa>
+      <Salario />
     </Cena>
     <Cena i={2}>
-      <Tela fundo="#d5e2f3">
-        <Entra style={titulo}>E a questão volta amanhã.</Entra>
-        <Celular telas={[[0, "erros"]]} rola={[34, 80, 70]} />
+      <Tela fundo="#c8321f" cor="#fff">
+        <Entra style={{ ...h1, fontSize: 128 }}>Mas você chega cansado do trabalho</Entra>
+        <Entra de={24} style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.15, marginTop: 44 }}>
+          e nem sabe por onde começar.
+        </Entra>
+        <Figura nome="hourglass-not-done" de={8} tam={420} style={{ position: "absolute", right: 170, top: 1040 }} />
       </Tela>
     </Cena>
     <Cena i={3}>
       <Tela fundo="#cfe6da">
-        <Entra style={titulo}>Ele monta seu estudo do dia.</Entra>
-        <Celular telas={[[0, "hoje"]]} toque={[70, 180, 376]} />
+        <Entra style={titulo}>Abra o app. O estudo de hoje já está pronto.</Entra>
+        <Celular topo={640} telas={[[0, "hoje"]]} toque={[62, 180, 376]} />
       </Tela>
     </Cena>
     <Cena i={4}>
-      <Tela fundo="#ffd45c">
-        <Entra style={titulo}>Mapas que testam a memória.</Entra>
-        <Celular telas={[[0, "mapa-aberto"], [32, "mapa-0"], [54, "mapa-1"], [69, "mapa-2"], [84, "mapa-3"]]} toque={[53, 216, 220]} rola={[14, 30, 123]} />
+      <Tela fundo="#d5e2f3">
+        <Entra style={titulo}>Errou? Ele explica na hora.</Entra>
+        <Celular telas={[[0, "questao"], [31, "questao-marcada"], [42, "questao-errada"]]} toque={[30, 60, 200]} de={54} rola={[52, 68, 232]} />
       </Tela>
     </Cena>
     <Cena i={5}>
-      <Tela fundo="#d5e2f3">
-        <Entra style={titulo}>Simulado de 3 horas, com relógio.</Entra>
-        <Celular telas={[[0, "folha"]]} rola={[34, 80, 90]} />
+      <Tela fundo="#ffd45c">
+        <Entra style={titulo}>E a questão volta amanhã.</Entra>
+        <Celular telas={[[0, "erros"]]} rola={[26, 66, 70]} />
       </Tela>
     </Cena>
     <Cena i={6}>
-      <Tela fundo={AZUL} cor="#fff">
-        <Entra style={{ ...h1, fontSize: 116 }}>Tudo para a Guarda Municipal de Resende.</Entra>
-        <div style={{ display: "grid", gap: 34, marginTop: 64 }}>
-          {ITENS.map(([n, t], i) => (
-            <Entra key={n} de={8 + i * 12} style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: 34, alignItems: "center", fontSize: 58, fontWeight: 700, lineHeight: 1.14 }}>
-              <Figura nome={n} de={8 + i * 12} tam={130} />
-              <span>{t}</span>
-            </Entra>
-          ))}
-        </div>
+      <Tela fundo="#cfe6da">
+        <Entra style={titulo}>Mapas que testam a memória.</Entra>
+        <Celular telas={[[0, "mapa-aberto"], [26, "mapa-0"], [42, "mapa-1"], [56, "mapa-2"], [70, "mapa-3"]]} toque={[41, 216, 220]} rola={[10, 24, 123]} />
       </Tela>
     </Cena>
     <Cena i={7}>
+      <Tela fundo={AZUL} cor="#fff">
+        <Entra style={{ ...h1, fontSize: 148 }}>O edital ainda não saiu.</Entra>
+        <Entra de={16} style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.12, marginTop: 44, color: "#ffd45c" }}>
+          Dá tempo de começar antes.
+        </Entra>
+        <Figura nome="spiral-calendar" de={8} tam={420} style={{ position: "absolute", right: 170, top: 1020 }} />
+      </Tela>
+    </Cena>
+    <Cena i={8}>
       <Tela fundo="#c8321f" cor="#fff">
         <Entra style={{ ...h1, fontSize: 104 }}>O app está chegando. Comente</Entra>
         <Entra de={5} style={{ width: "fit-content" }}>
@@ -152,7 +186,7 @@ export const ReelApp: React.FC = () => (
           <Logo acento="#ffd45c" tam={110} />
         </Entra>
         <Entra de={30} style={{ position: "absolute", left: 88, right: 150, top: 1335, fontSize: 38, fontWeight: 500, lineHeight: 1.25 }}>
-          O edital ainda não saiu. Material independente, sem ligação com a Prefeitura nem com a banca.
+          Salário e vagas previstos, confira no edital. Material independente, sem ligação com a Prefeitura nem com a banca.
         </Entra>
       </Tela>
     </Cena>
