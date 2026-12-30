@@ -382,6 +382,7 @@ table.mx tfoot .fx{position:sticky;background:var(--pane)}
   .topbar{gap:8px}
 }
 .scrim{background:rgba(32,31,30,.1)}
+.nav .cdot{width:10px;height:10px;border-radius:50%;flex:none;margin:0 4px}
 .slicer .search{flex:0 1 280px}
 @media (max-width:760px){.tile .grid{grid-template-columns:minmax(0,1fr)}.tile .grid>*{grid-column:auto}#gBusca{flex:1 1 100%}.canvas .tile th,.canvas .tile td{padding-left:7px;padding-right:7px}td input.ctl{width:84px}.nav button .nb{display:block}}
 </style>
@@ -431,18 +432,20 @@ table.mx tfoot .fx{position:sticky;background:var(--pane)}
 <div class="progress-bar" id="busy" role="progressbar" aria-label="Lendo arquivos" aria-valuemin="0" aria-valuemax="100"><i></i></div>
 <div class="layout">
  <nav class="nav" id="nav" aria-label="Páginas do painel">
-  <div class="nav-h">Páginas</div>
+  <div class="nav-h">Painel</div>
   <button data-view="overview" aria-current="page"><svg class="i"><use href="#i-dash"/></svg><span class="lbl">Visão geral</span></button>
-  <button data-view="itens"><svg class="i"><use href="#i-layers"/></svg><span class="lbl">Vendas por item</span></button>
-  <button data-view="plano"><svg class="i"><use href="#i-scale"/></svg><span class="lbl">Vendido x EDI</span></button>
+  <div class="nav-h">Clientes</div>
+  <button data-view="forvia"><span class="cdot" style="background:#1F5A8C"></span><span class="lbl">Forvia</span><span class="nb" id="nbFV"></span></button>
+  <button data-view="renault"><span class="cdot" style="background:#C2701C"></span><span class="lbl">Renault</span><span class="nb" id="nbRN"></span></button>
+  <button data-view="nissan"><span class="cdot" style="background:#1E8074"></span><span class="lbl">Nissan</span><span class="nb" id="nbNS"></span></button>
+  <div class="nav-h">Dados</div>
+  <button data-view="arquivos"><svg class="i"><use href="#i-file"/></svg><span class="lbl">Atualizar vendas</span></button>
   <button data-view="metas"><svg class="i"><use href="#i-gear"/></svg><span class="lbl">Metas e preços</span></button>
-  <button data-view="arquivos"><svg class="i"><use href="#i-file"/></svg><span class="lbl">Arquivos</span><span class="nb" id="navEd">0</span></button>
   <div class="nav-foot"><span id="foot"></span><span>Arraste arquivos em qualquer lugar da tela.</span></div>
  </nav>
  <div class="main">
   <div class="pagehead"><div><h1 id="title">Visão geral</h1><div class="sub" id="subtitle"></div></div></div>
   <div class="slicer" id="slicer">
-   <div class="sgrp"><span class="lbl" id="l1">Cliente</span><div class="seg" role="group" aria-labelledby="l1" id="segCli"></div></div>
    <div class="sgrp" id="gAno"><span class="lbl" id="l2">Ano</span><div class="seg" role="group" aria-labelledby="l2" id="segAno"></div></div>
    <label class="sgrp" id="gMes"><span class="lbl">Mês</span><select class="ctl" id="selMes" style="width:auto;min-width:112px"></select></label>
    <label class="search" id="gBusca"><span class="sr">Buscar item</span><svg class="i"><use href="#i-search"/></svg><input class="ctl" id="fItem" type="search" placeholder="Código ou descrição" autocomplete="off"></label>
@@ -911,7 +914,7 @@ const Core = (() => {
      m = total do mês vindo do painel de vendas; quando existe, vale no lugar da soma dos dias.
    planos/{c}_{data}: EDI no formato do Core. config/geral: { metas:{c:{mês:n}}, precos:{ "c|n":R$ } } */
 {
-const C = Core, CL = C.CLIENTS, ORD = ["FV", "NS", "RN"], $ = id => document.getElementById(id);
+const C = Core, CL = C.CLIENTS, ORD = ["FV", "RN", "NS"], $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat("pt-BR"), N = v => nf.format(Math.round(v)), R$ = v => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
 const P = v => nf.format(Math.round(v * 100)) + "%";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -963,7 +966,11 @@ const fat = (c, k) => vendas[c].items.reduce((s, i) => s + price(c, i) * sold(i,
 const nPrice = c => vendas[c].items.filter(i => price(c, i)).length;
 
 /* ---------- Tela ---------- */
-const VIEWS = { overview: "Visão geral", itens: "Vendas por item", plano: "Vendido x EDI", metas: "Metas e preços", arquivos: "Arquivos" };
+const PAGE = { forvia: "FV", renault: "RN", nissan: "NS" };
+const mil = v => v >= 1e4 ? nf.format(Math.round(v / 1e3)) + " mil" : v >= 1e3 ? nf.format(Math.round(v / 100) / 10) + " mil" : N(v);
+/* conf = até onde as vendas vieram de um arquivo de vendas; depois disso é o histórico da planilha de EDI */
+const conf = c => vendas[c].conf ? C.unIso(vendas[c].conf) : 0, unconf = c => conf(c) < upto(c);
+const VIEWS = { overview: "Visão geral", forvia: "Forvia", renault: "Renault", nissan: "Nissan", metas: "Metas e preços", arquivos: "Atualizar vendas" };
 const seg = (id, arr, val) => $(id).innerHTML = arr.map(([v, t]) => `<button data-v="${v}" aria-pressed="${v === val}">${esc(t)}</button>`).join("");
 const dl2 = (p, txt) => `<span class="dl ${Math.abs(p) < .005 ? "eq" : p > 0 ? "up" : "dn"}">${Math.abs(p) < .005 ? "igual" : ic(p > 0 ? "arrup" : "arrdn") + P(Math.abs(p))}</span>${txt}`;
 const st = r => `<span class="status ${r >= .95 && r <= 1.05 ? "good" : r < .95 ? "bad" : "warn"}">${P(r)}</span>`;
@@ -972,44 +979,48 @@ function render() {
   const L = have(), ys = new Set([lastSale().slice(0, 4)]); for (const c of L) for (let y = 2026; y <= +vendas[c].upto.slice(0, 4); y++) ys.add(String(y));
   for (const e of planos) if (e.to.slice(0, 4) === String(+lastSale().slice(0, 4) + 1)) ys.add(e.to.slice(0, 4));
   const Y = [...ys].sort(); if (!Y.includes(S.ano)) S.ano = lastSale().slice(0, 4);
-  if (S.cli && !vendas[S.cli]) S.cli = "";
+  S.cli = PAGE[S.view] && vendas[PAGE[S.view]] ? PAGE[S.view] : "";
   const MM = months().filter(k => k <= lastSale().slice(0, 7)); if (!MM.includes(S.mes)) S.mes = MM[MM.length - 1] || months()[0];
   $("title").textContent = VIEWS[S.view];
   document.querySelectorAll("#nav button").forEach(b => b.dataset.view === S.view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  seg("segCli", [["", "Todos"], ...L.map(c => [c, CL[c].name])], S.cli); seg("segAno", Y.map(y => [y, y]), S.ano);
+  seg("segAno", Y.map(y => [y, y]), S.ano);
   $("selMes").innerHTML = (MM.length ? MM : [S.mes]).map(k => `<option value="${k}" ${k === S.mes ? "selected" : ""}>${C.ymLabel(k)}</option>`).join("");
-  $("slicer").hidden = S.view === "arquivos" || !L.length; $("gMes").hidden = S.view !== "overview" || !MM.length; $("gAno").hidden = S.view === "plano"; $("gBusca").hidden = !["itens", "metas"].includes(S.view);
-  $("navEd").textContent = planos.length; $("xlsBtn").disabled = !L.length;
+  $("slicer").hidden = S.view === "arquivos" || !L.length; $("gMes").hidden = S.view === "metas" || !MM.length; $("gBusca").hidden = S.view === "overview";
+  for (const c of L) $("nb" + c).textContent = mil(vendas[c].items.reduce((s, i) => s + sold(i, S.mes), 0));
+  $("xlsBtn").disabled = !L.length;
   $("foot").innerHTML = L.map(c => `<span><b>${CL[c].name}</b> vendas até ${C.brs(upto(c))}</span>`).join("<br>");
-  $("subtitle").textContent = !L.length ? "" : { overview: `Volume vendido por cliente, ${C.ymLabel(S.mes)}`, itens: `Peças vendidas por mês em ${S.ano}`, plano: "Semanas fechadas, contra o EDI que valia na segunda-feira", metas: `Metas mensais de ${S.ano} e preço de venda por item`, arquivos: "Importe as vendas e os EDIs por aqui" }[S.view];
+  $("subtitle").textContent = !L.length ? "" : { overview: `Volume vendido por cliente, ${C.ymLabel(S.mes)}`, metas: `Metas mensais de ${S.ano} e preço de venda por item`, arquivos: "Importe as vendas e os EDIs por aqui" }[S.view] || `Vendas de ${C.ymLabel(S.mes)} e do ano de ${S.ano}`;
   for (const ch of charts.values()) ch.destroy(); charts.clear();
-  $("canvas").innerHTML = !L.length ? drop() : ({ overview: vOver, itens: vItens, plano: vPlano, metas: vMetas, arquivos: vArq })[S.view]();
-  if (L.length && S.view === "overview") clis().forEach(c => chart("ch" + c, c));
-  if (L.length && S.view === "plano") clis().forEach(c => chartW("cw" + c, c));
+  $("canvas").innerHTML = !L.length ? drop() : ({ overview: vOver, forvia: vCli, renault: vCli, nissan: vCli, metas: vMetas, arquivos: vArq })[S.view]();
+  if (L.length && (S.view === "overview" || S.cli)) clis().forEach(c => chart("ch" + c, c));
+  if (L.length && S.cli) clis().forEach(c => chartW("cw" + c, c));
 }
 const drop = () => `<div class="dropzone" data-act="pick" role="button" tabindex="0"><div class="ic">${ic("up")}</div><h2>Arraste as vendas para atualizar</h2><p>Excel com o código do item e uma coluna por dia. Os EDIs dos três clientes também entram aqui. Você confere tudo antes de gravar.</p><span class="btn pri">${ic("up")}Escolher arquivos</span></div>`;
 const legend = c => `<div class="lg"><span><i style="background:${CL[c].color}"></i>Vendido</span><span><i style="background:${CL[c].tint}"></i>A vender pelo EDI</span><span><i class="ln"></i>Meta ou EDI do início do mês</span></div>`;
 
+function vCli() { return S.cli ? vOver() + vPlano() + vItens() : drop(); }
 function vOver() {
-  const cs = clis(), k = S.mes, future = k > lastSale().slice(0, 7);
+  const cs = clis(), k = S.mes;
   const cards = cs.map(c => {
     const v = volM(c, k), a = alvo(c, k), pk = prevK(k), hasP = pk >= firstYm, part = !closed(c, k), y = months().filter(m => m <= k).reduce((s, m) => s + volM(c, m), 0), md = media(c, k), mp = hasP ? media(c, pk) : 0, f = nPrice(c) ? fat(c, k) : 0;
-    return `<section class="card" aria-label="${CL[c].name}"><div class="top"><img src="${LOGOS[c]}" alt="${CL[c].name}"><div class="ed"><b>${C.ymLabel(k)}</b>${part ? (upto(c) < first(k) ? "sem vendas lançadas" : "parcial, até " + C.brs(upto(c))) : "mês fechado"}</div></div>
+    return `<section class="card" aria-label="${CL[c].name}"><div class="top"><img src="${LOGOS[c]}" alt="${CL[c].name}"><div class="ed"><b>${C.ymLabel(k)}</b>${part ? (upto(c) < first(k) ? "sem vendas lançadas" : "parcial, até " + C.brs(upto(c))) : "mês fechado"}${last(k) > conf(c) ? " · a confirmar" : ""}</div></div>
     <div class="big num">${N(v)}<small>${unit(c)}, ${VOLTXT[c]}</small></div>
     ${a ? `<div><div class="sp2" role="img" aria-label="${P(v / a.v)} do alvo"><i style="width:${Math.min(100, v / a.v * 100)}%;background:${CL[c].color}"></i></div><div class="spl num" style="margin-top:8px"><span><b>${P(v / a.v)}</b> de ${N(a.v)} (${esc(a.t)})</span></div></div>` : `<div class="sub2">Sem meta nem EDI guardado do início deste mês</div>`}
-    <div class="spl num"><span>Por dia útil <b>${N(md)}</b> ${mp && md ? dl2(md / mp - 1, ` sobre ${C.ymLabel(pk)}`) : ""}</span><span>No ano <b>${N(y)}</b></span>${f ? `<span>Faturado <b>${R$(f)}</b> (${nPrice(c)} de ${vendas[c].items.length} itens com preço)</span>` : ""}</div></section>`;
+    <div class="spl num"><span>Por dia útil <b>${N(md)}</b> ${mp && md ? dl2(md / mp - 1, ` ${Math.abs(md / mp - 1) < .005 ? "a" : "sobre"} ${C.ymLabel(pk)}`) : ""}</span><span>No ano <b>${N(y)}</b></span>${f ? `<span>Faturado <b>${R$(f)}</b> (${nPrice(c)} de ${vendas[c].items.length} itens com preço)</span>` : ""}</div></section>`;
   }).join("");
   return `<div class="cc ${cs.length === 1 ? "one" : ""}">${cards}</div>
   <div class="cc ${cs.length === 1 ? "one" : ""}">${cs.map(c => `<div class="tile"><div class="tile-h"><h2>${CL[c].name}, ${unit(c)} por mês</h2>${legend(c)}</div><div class="cv"><canvas id="ch${c}" role="img" aria-label="Vendas mensais da ${CL[c].name} em ${S.ano}. Os números estão na tabela Mês a mês."></canvas></div></div>`).join("")}</div>
   <div class="grid"><div class="tile s5"><div class="tile-h"><h2>Pontos de atenção</h2></div><div class="ins">${alerts(cs)}</div></div>
   <div class="tile s7"><div class="tile-h"><h2>Mês a mês</h2><span class="meta">vendido e % da meta ou do EDI</span></div>${mesTab(cs)}</div></div>`;
 }
+const VW = { FV: "forvia", RN: "renault", NS: "nissan" };
 function alerts(cs) {
   const o = [], y = C.today() - 1;
   for (const c of cs) {
-    const miss = wdays(upto(c) + 1, y); if (miss) o.push(["warn", "clock", `${CL[c].name}: faltam ${miss} dias úteis de vendas`, `Lançado até ${C.br(upto(c))}. Importe o arquivo de vendas.`, "arquivos"]);
-    const w = weeks(c)[0]; if (w && w.plan) { const r = w.real / w.plan; if (r < .95 || r > 1.05) o.push([r < .95 ? "bad" : "warn", r < .95 ? "arrdn" : "arrup", `${CL[c].name} vendeu ${P(r)} do EDI na semana de ${C.brs(w.w)}`, `${N(w.real)} ${unit(c)} contra ${N(w.plan)} no EDI de ${C.brs(C.unIso(w.e.date))}.`, "plano"]); }
-    const cl = months().filter(k => k <= S.mes && closed(c, k)), a = cl.pop(), b = cl.pop(); if (a && b) { const p = media(c, a) / media(c, b) - 1; if (Math.abs(p) >= .1) o.push([p > 0 ? "good" : "bad", p > 0 ? "arrup" : "arrdn", `${CL[c].name}: ritmo ${p > 0 ? "subiu" : "caiu"} ${P(Math.abs(p))} em ${C.ymLabel(a)}`, `${N(media(c, a))} ${unit(c)} por dia útil, contra ${N(media(c, b))} em ${C.ymLabel(b)}.`, "itens"]); }
+    const miss = wdays(upto(c) + 1, y); if (miss) o.push(["warn", "clock", `${CL[c].name}: ${miss} dias de semana sem vendas lançadas`, `Lançado até ${C.br(upto(c))}. Feriados e férias coletivas entram na conta.`, "arquivos"]);
+    if (unconf(c)) o.push(["warn", "info", `${CL[c].name}: números a confirmar`, `${C.iso(conf(c) + 1) <= "2026-01-02" ? "Todo o ano" : "De " + C.brs(conf(c) + 1) + " em diante"} veio do histórico da planilha de EDI. Importe o arquivo de vendas para confirmar.`, "arquivos"]);
+    const w = weeks(c).find(x => x.w + 4 <= conf(c)); if (w && w.plan) { const r = w.real / w.plan; if (r < .95 || r > 1.05) o.push([r < .95 ? "bad" : "warn", r < .95 ? "arrdn" : "arrup", `${CL[c].name} vendeu ${P(r)} do EDI na semana de ${C.brs(w.w)}`, `${N(w.real)} ${unit(c)} contra ${N(w.plan)} no EDI de ${C.brs(C.unIso(w.e.date))}.`, VW[c]]); }
+    const cl = months().filter(k => k <= S.mes && closed(c, k)), a = cl.pop(), b = cl.pop(); if (a && b) { const p = media(c, a) / media(c, b) - 1; if (Math.abs(p) >= .1) o.push([p > 0 ? "good" : "bad", p > 0 ? "arrup" : "arrdn", `${CL[c].name}: ritmo ${p > 0 ? "subiu" : "caiu"} ${P(Math.abs(p))} em ${C.ymLabel(a)}`, `${N(media(c, a))} ${unit(c)} por dia útil, contra ${N(media(c, b))} em ${C.ymLabel(b)}.`, VW[c]]); }
   }
   return o.length ? o.map(([t, i, a, b, v]) => `<button class="in ${t}" data-go="${v}"><span class="b">${ic(i)}</span><b>${esc(a)}</b><span class="go">${ic("chev")}</span><p>${esc(b)}</p></button>`).join("") : `<div class="empty">${ic("check")}<b>Tudo dentro do esperado</b></div>`;
 }
@@ -1024,14 +1035,14 @@ function vItens() {
   return clis().map(c => {
     const L = vendas[c].items.filter(match).map(i => ({ i, v: K.map(k => sold(i, k)) })).map(r => ({ ...r, t: r.v.reduce((a, b) => a + b, 0) })), P$ = nPrice(c);
     L.sort((a, b) => inVol(c, b.i) - inVol(c, a.i) || b.t - a.t);
-    return `<div class="tile cl" style="--cl:${CL[c].color}"><div class="tile-h"><h2>${CL[c].name} ${esc(CL[c].proj)}</h2><span class="meta">vendas até ${C.br(upto(c))}</span></div>${L.length ? `<div class="tw"><table class="mx"><thead><tr><th class="fx">Item</th><th class="n">Total</th>${P$ ? `<th class="n">Faturado</th>` : ""}${K.map(k => `<th class="n ${k === S.mes ? "now" : ""}">${C.ymLabel(k)}</th>`).join("")}</tr></thead><tbody>${L.map(r => `<tr><td class="fx"><button data-item="${c}|${esc(r.i.n)}"><b>${esc(r.i.d || r.i.n)}</b><span>${esc(r.i.n)}${r.i.p !== r.i.n ? " · " + esc(r.i.p) : ""}${inVol(c, r.i) ? " · conta no volume" : ""}</span></button></td><td class="n tt">${N(r.t)}</td>${P$ ? `<td class="n">${price(c, r.i) ? R$(r.t * price(c, r.i)) : "–"}</td>` : ""}${r.v.map(v => `<td class="n ${v ? "" : "z"}">${N(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : none}</div>`;
+    return `<div class="tile cl" style="--cl:${CL[c].color}"><div class="tile-h"><h2>Peças vendidas por item</h2><span class="meta">vendas até ${C.br(upto(c))}</span></div>${L.length ? `<div class="tw"><table class="mx"><thead><tr><th class="fx">Item</th><th class="n">Total</th>${P$ ? `<th class="n">Faturado</th>` : ""}${K.map(k => `<th class="n ${k === S.mes ? "now" : ""}">${C.ymLabel(k)}</th>`).join("")}</tr></thead><tbody>${L.map(r => `<tr><td class="fx"><button data-item="${c}|${esc(r.i.n)}"><b>${esc(r.i.d || r.i.n)}</b><span>${esc(r.i.n)}${r.i.p !== r.i.n ? " · " + esc(r.i.p) : ""}${inVol(c, r.i) ? " · conta no volume" : ""}</span></button></td><td class="n tt">${N(r.t)}</td>${P$ ? `<td class="n">${price(c, r.i) ? R$(r.t * price(c, r.i)) : "–"}</td>` : ""}${r.v.map(v => `<td class="n ${v ? "" : "z"}">${N(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : none}</div>`;
   }).join("");
 }
 function vPlano() {
   return clis().map(c => {
     const W = weeks(c), a = W.reduce((s, w) => s + w.real, 0), b = W.reduce((s, w) => s + w.plan, 0);
-    return `<div class="tile cl" style="--cl:${CL[c].color}"><div class="tile-h"><h2>${CL[c].name}, ${VOLTXT[c]}</h2><span class="meta">${W.length ? `vendido ${P(a / b)} do EDI em ${W.length} ${W.length === 1 ? "semana" : "semanas"}` : ""}</span></div>${W.length ? `<div class="grid"><div class="s5"><div class="lg"><span><i style="background:${CL[c].color}"></i>Vendido</span><span><i style="background:${CL[c].tint}"></i>EDI</span></div><div class="cv s"><canvas id="cw${c}" role="img" aria-label="Vendido e EDI por semana. Os números estão na tabela ao lado."></canvas></div></div><div class="s7"><div class="tw boxed"><table><thead><tr><th>Semana</th><th class="n">EDI</th><th class="n">Vendido</th><th class="n">Diferença</th><th class="n">%</th></tr></thead><tbody>${W.map(w => `<tr><td>${C.brs(w.w)} <span class="sub2">W${p2(C.weekNo(w.w))}</span></td><td class="n">${N(w.plan)}</td><td class="n">${N(w.real)}</td><td class="n">${w.real > w.plan ? "+" : ""}${N(w.real - w.plan)}</td><td class="n">${w.plan ? st(w.real / w.plan) : "–"}</td></tr>`).join("")}</tbody></table></div></div></div>` : `<div class="empty">${ic("info")}<b>Ainda não há semana fechada com EDI guardado</b></div>`}</div>`;
-  }).join("") + `<p class="note">Verde é de 95% a 105% do EDI. Vermelho vendeu menos; âmbar vendeu mais.</p>`;
+    return `<div class="tile cl" style="--cl:${CL[c].color}"><div class="tile-h"><h2>Vendido x EDI por semana, ${VOLTXT[c]}</h2><span class="meta">${W.length ? `vendido ${P(a / b)} do EDI em ${W.length} ${W.length === 1 ? "semana" : "semanas"}` : ""}</span></div>${W.length ? `<div class="grid"><div class="s5"><div class="lg"><span><i style="background:${CL[c].color}"></i>Vendido</span><span><i style="background:${CL[c].tint}"></i>EDI</span></div><div class="cv s"><canvas id="cw${c}" role="img" aria-label="Vendido e EDI por semana. Os números estão na tabela ao lado."></canvas></div></div><div class="s7"><div class="tw boxed"><table><thead><tr><th>Semana</th><th class="n">EDI</th><th class="n">Vendido</th><th class="n">Diferença</th><th class="n">%</th></tr></thead><tbody>${W.map(w => `<tr><td>${C.brs(w.w)} <span class="sub2">W${p2(C.weekNo(w.w))}${w.w + 4 > conf(c) ? " · a confirmar" : ""}</span></td><td class="n">${N(w.plan)}</td><td class="n">${N(w.real)}</td><td class="n">${w.real > w.plan ? "+" : ""}${N(w.real - w.plan)}</td><td class="n">${w.plan ? st(w.real / w.plan) : "–"}</td></tr>`).join("")}</tbody></table></div></div></div>` : `<div class="empty">${ic("info")}<b>Ainda não há semana fechada com EDI guardado</b></div>`}</div>`;
+  }).join("") + `<p class="note">Verde é de 95% a 105% do EDI. Vermelho vendeu menos; âmbar vendeu mais.${clis().some(unconf) ? " Nas semanas a confirmar, o vendido veio da planilha de EDI e pode ser só o plano repetido." : ""}</p>`;
 }
 function vMetas() {
   const K = months(), cs = clis();
@@ -1040,7 +1051,7 @@ function vMetas() {
 }
 function vArq() {
   const L = [...planos].sort((a, b) => b.date.localeCompare(a.date) || a.c.localeCompare(b.c));
-  return drop() + `<div class="tile"><div class="tile-h"><h2>De onde vêm as vendas</h2></div><div class="tw"><table><thead><tr><th>Cliente</th><th>Vendas até</th><th>Origem</th></tr></thead><tbody>${have().map(c => `<tr><td><span class="sw" style="background:${CL[c].color}"></span>${CL[c].name}</td><td>${C.br(upto(c))}</td><td style="white-space:normal">${(vendas[c].src || []).map(s => `<div>${esc(s)}</div>`).join("")}</td></tr>`).join("")}</tbody></table></div></div>
+  return drop() + `<div class="tile"><div class="tile-h"><h2>De onde vêm as vendas</h2></div><div class="tw"><table><thead><tr><th>Cliente</th><th>Vendas até</th><th>Confirmado até</th><th>Origem</th></tr></thead><tbody>${have().map(c => `<tr><td><span class="sw" style="background:${CL[c].color}"></span>${CL[c].name}</td><td>${C.br(upto(c))}</td><td>${conf(c) >= first(firstYm) ? C.br(conf(c)) : "–"}</td><td style="white-space:normal">${(vendas[c].src || []).map(s => `<div>${esc(s)}</div>`).join("")}</td></tr>`).join("")}</tbody></table></div></div>
   <div class="tile"><div class="tile-h"><h2>EDIs guardados</h2><span class="meta">usados para comparar com o vendido</span></div><div class="tw"><table><thead><tr><th>Cliente</th><th>Data</th><th>Arquivo</th><th></th></tr></thead><tbody>${L.map(e => `<tr><td>${CL[e.c].name}</td><td>${C.br(C.unIso(e.date))}</td><td style="white-space:normal;overflow-wrap:anywhere">${esc(e.src)}</td><td><button class="btn sm danger" data-del="${e.c}_${e.date}" aria-label="Apagar EDI ${CL[e.c].name} de ${C.br(C.unIso(e.date))}">${ic("trash")}<span>Apagar</span></button></td></tr>`).join("")}</tbody></table></div></div>`;
 }
 
@@ -1075,13 +1086,14 @@ function itemDrawer(key) {
 /* ---------- Gravação das vendas ---------- */
 const pack = m => [...m].filter(([, q]) => q).sort((a, b) => a[0] - b[0]).map(([d, q]) => d.toString(36) + ":" + q).join(",");
 /* Troca os dias de a até b pelo que veio no arquivo; item sem linha fica com zero */
-function put(v, rows, a, b, src) {
+function put(v, rows, a, b, src, real) {
   const items = v.items.map(i => {
     const old = C.days(i), nw = rows.get(i.n) || new Map(), map = new Map([...old].filter(([d]) => d < a || d > b)); for (const [d, q] of nw) if (d >= a && d <= b) map.set(d, q);
     const m = { ...(i.m || {}) }; for (const k in m) { const f = first(k), l = lastWd(k); if (l < a || f > b) continue; if (a <= f + 6 && b >= l) delete m[k]; else { let x = 0; for (const [d, q] of old) if (d >= a && d <= b && C.ym(d) === k) x -= q; for (const [d, q] of nw) if (d >= a && d <= b && C.ym(d) === k) x += q; m[k] = Math.max(0, m[k] + x); } }
     return { ...i, q: pack(map), m };
   });
-  return { ...v, items, upto: C.iso(Math.max(C.unIso(v.upto), b)), src: [src, ...(v.src || []).filter(s => s !== src)].slice(0, 12) };
+  const cf = v.conf ? C.unIso(v.conf) : first(firstYm) - 1, nc = real && b > cf && !wdays(cf + 1, a - 1) ? b : cf;
+  return { ...v, items, conf: C.iso(nc), upto: C.iso(Math.max(C.unIso(v.upto), b)), src: [src, ...(v.src || []).filter(s => s !== src)].slice(0, 12) };
 }
 /* A planilha de EDI pronta traz o histórico até a véspera: completa os dias que faltam */
 function fromEdi(e) {
@@ -1139,7 +1151,7 @@ async function saveReview() {
   try {
     for (const r of [...out].sort((a, z) => a.date.localeCompare(z.date))) { const x = fromEdi(r), { notes, noDate, ...d } = r, doc = JSON.parse(JSON.stringify(d)); await save(`planos/${r.c}_${r.date}`, doc); planos = planos.filter(e => !(e.c === r.c && e.date === r.date)).concat(doc);
       if (x) { const v = { ...vendas[x.c], items: [...vendas[x.c].items, ...x.novos.map(i => ({ p: i.p || i.n, n: i.n, d: i.d, q: "", m: {} }))] }; await saveV(put(v, x.rows, x.a, x.b, x.src)); } }
-    for (const s of sales) await saveV(put(vendas[s.c], s.rows, s.a, s.b, s.src));
+    for (const s of sales) await saveV(put(vendas[s.c], s.rows, s.a, s.b, s.src, true));
     review = null; closeDrawer(); S.mes = ""; S.ano = ""; toast("Tudo gravado."); render();
   } catch (e) { if (review) review.saving = false; b.disabled = false; b.textContent = "Tentar de novo"; toast(e && e.code === "quota_exceeded" ? "O espaço do painel está cheio. Apague EDIs antigos." : "Não consegui gravar. Tente de novo.", "bad"); }
 }
@@ -1185,7 +1197,7 @@ const menu = on => { $("nav").classList.toggle("on", on); $("menuBtn").setAttrib
 const route = () => { const v = location.hash.slice(1); S.view = VIEWS[v] ? v : "overview"; menu(false); render(); window.scrollTo(0, 0); };
 $("nav").onclick = e => { const b = e.target.closest("[data-view]"); if (b) { menu(false); location.hash = b.dataset.view; } };
 $("menuBtn").onclick = () => menu(!$("nav").classList.contains("on"));
-for (const [id, k] of [["segCli", "cli"], ["segAno", "ano"]]) $(id).onclick = e => { const b = e.target.closest("button"); if (b) { S[k] = b.dataset.v; render(); } };
+for (const [id, k] of [["segAno", "ano"]]) $(id).onclick = e => { const b = e.target.closest("button"); if (b) { S[k] = b.dataset.v; render(); } };
 $("selMes").onchange = e => { S.mes = e.target.value; render(); };
 $("fItem").oninput = e => { S.item = e.target.value; render(); };
 $("importBtn").onclick = () => $("fileIn").click(); $("fileIn").onchange = e => { const f = [...e.target.files]; e.target.value = ""; readFiles(f); };
