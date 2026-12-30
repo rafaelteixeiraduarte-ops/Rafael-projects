@@ -1,10 +1,10 @@
-"""Trilha e efeitos do vídeo SrCargoAnoNovo (32 s, 120 bpm), tudo sintetizado.
+"""Trilha e efeitos do vídeo SrCargoAnoNovo (35 s, 120 bpm), tudo sintetizado.
 Melodia final: "Auld Lang Syne" (Valsa da Despedida), tradicional, domínio público."""
 import numpy as np, wave
-SR=44100; DUR=32; N=SR*DUR; rng=np.random.default_rng(27)
+SR=44100; DUR=35; OFF=0; N=SR*DUR; rng=np.random.default_rng(27)
 mix=np.zeros((N,2)); rev=np.zeros((N,2))
 def put(s,t,g=1.,pan=0.,r=.15):
-    i=int(t*SR)
+    i=int((t+OFF)*SR)
     if i<0: s=s[-i:]; i=0
     s=s[:max(0,N-i)]
     a=np.stack([s*np.sqrt((1-pan)/2),s*np.sqrt((1+pan)/2)],1)*g*1.414
@@ -44,16 +44,19 @@ def sobe(t,d,g=1.):
     x=tt(d); n=noise(d); y=filt(n,300,2500)*(1-x/d)+filt(n,2500,11000)*(x/d); put(y*(x/d)**2.4,t,g,0,.25)
 def vento(t,d,g,pan=0): x=tt(d); put(filt(noise(d),250,3200)*np.sin(np.pi*x/d)**2,t,g,pan,.2)
 
-# ---- 0-3 s: pedido chega, motor liga ----
+# ---- 0-6 s: pedido chega, motor liga, "deixa com a gente" ----
 for k,n in enumerate((79,84)): sino(n,.30,.06+k*.13,0,.8)
-for i,t in enumerate((.36,.70,1.03)): put(filt(noise(.03),2500)*np.exp(-tt(.03)*160),t,.35)
-x=tt(1.0); put(filt(noise(1.),80,900)*(.5+.5*np.sign(np.sin(2*np.pi*11*x)))*env(len(x),.02,.2),.95,.35)  # arranque
-for k,n in enumerate((72,76,79)): sino(n,.2,1.87+k*.05,0,.9)
+for i,t in enumerate((.3,.86,1.43)): put(filt(noise(.03),2500)*np.exp(-tt(.03)*160),t,.35)
+x=tt(1.0); put(filt(noise(1.),80,900)*(.5+.5*np.sign(np.sin(2*np.pi*11*x)))*env(len(x),.02,.2),1.6,.35)  # arranque
+for k,n in enumerate((72,76,79)): sino(n,.22,4.0+k*.05,0,.9)
 def motor(t,d,f0,f1,g):
     x=tt(d); f=np.linspace(f0,f1,len(x)); ph=2*np.pi*np.cumsum(f)/SR
     s=sum(np.sin(ph*k+k)/k**.8 for k in(1,2,3,4,6,8)); s*=.75+.25*np.sin(ph/2); put(filt(s+.6*filt(noise(d),60,300),40,420)*env(len(x),.3,.5),t,g,0,.05)
-motor(1.6,4.6,27,31,.13); motor(5.85,13.4,38,64,.12)
-for b in range(4): pad([45,52,57,60][b],3.2,.07,0,(-.4,.4,-.2,.2)[b])
+motor(2.4,6.8,27,31,.13)
+for n,p in((45,-.4),(52,.4),(57,-.2),(60,.2)): pad(n,3.2,.07,0,p); pad(n if n!=52 else 53,3.2,.075,3.,p)
+for b in range(7): baixo(33 if b<2 else 29,.3,.13,2.5+b*.5); chimb(2.5+b*.5,.05)
+OFF=3  # daqui em diante os tempos são os do roteiro (tempo.ts)
+motor(5.85,13.4,38,64,.12)
 # ---- 3-6 s: um número por batida, porta bate ----
 for i in range(4):
     t=3.45+i*.5; vento(t-.42,.45,.5,(-.6,.6)[i%2]); bumbo(t,.8); impacto(t,.22); sino([69,72,76,81][i],.34,t,(-.3,.3)[i%2])
@@ -85,7 +88,7 @@ for s_ in range(5):
     for k in range(div): caixa(t+k/div,(.10+.05*s_)*(.6+.4*k/div))
     for n in [(57,60,64),(57,60,64),(57,60,65),(60,65,69),(59,62,67)][s_]: pad(n+(12 if s_>2 else 0),1.05,.10+.012*s_,t,(n%5-2)/3,1.35)
 sobe(15,3.85,.75)
-mix[int(18.88*SR):int(19*SR)]*=.08   # um respiro antes da meia-noite
+mix[int(21.88*SR):int(22*SR)]*=.08   # um respiro antes da meia-noite
 # ---- 19 s: meia-noite ----
 impacto(19,1.); prato(19,.55); bumbo(19,1.)
 CH={'C':(36,(60,64,67)),'G':(31,(59,62,67)),'F':(29,(60,65,69)),'Am':(33,(60,64,69))}
@@ -121,7 +124,7 @@ L=int(1.8*SR); ir=np.stack([rng.normal(size=L),rng.normal(size=L)],1)*np.exp(-np
 for c in(0,1): ir[:,c]=filt(ir[:,c],180,6500)
 ir/=np.sqrt((ir**2).sum(0)); M=1<<int(np.ceil(np.log2(N+L)))
 for c in(0,1): mix[:,c]+=.8*np.fft.irfft(np.fft.rfft(rev[:,c],M)*np.fft.rfft(ir[:,c],M),M)[:N]
-mix[int(18.9*SR):int(18.99*SR)]*=.35
+mix[int(21.9*SR):int(21.99*SR)]*=.35
 mix[-int(.9*SR):]*=np.linspace(1,0,int(.9*SR))[:,None]
 mix=np.tanh(mix/np.percentile(np.abs(mix),99.6)*.9); mix*=.88/np.abs(mix).max()
 w=wave.open('public/srcargo-ano-novo.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix*32767).astype('<i2').tobytes()); w.close()
