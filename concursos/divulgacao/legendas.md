@@ -234,3 +234,36 @@ Não. São produtos separados, e as questões são diferentes.
 
 O edital já saiu?
 Ainda não. A divisão segue 400 questões de 7 provas de Guarda de outras cidades. Quando o edital sair, compare com o programa.
+
+## Reels do aplicativo (videos/reel-app-resende.mp4)
+Furto ou roubo? Responda antes do dedo. 👇
+Estou montando um aplicativo só para a Guarda Municipal de Resende:
+✅ 432 questões comentadas
+🧠 O que você erra volta na data certa
+🗺️ 19 mapas para testar a memória
+⏱️ Simulado com relógio
+O app está chegando. Comente APP e receba o módulo de crase grátis enquanto espera.
+O edital ainda não saiu. Material independente, sem ligação com a Prefeitura nem com a banca.
+#guardamunicipal #concursoresende #resenderj #concursopublico
+(Capa: capa-reel-app. Horário: 02/01, entre 19h e 21h.)
+
+Direct para quem comentar APP:
+Oi! Aqui está o módulo de crase, com 10 questões e gabarito comentado: (link). Quando o aplicativo abrir, quer que eu te avise por aqui? Qual matéria é mais difícil para você?
+
+## Facebook, grupos de Resende (15-furto-ou-roubo)
+Furto ou roubo? 🤔
+Um homem ameaça a vítima com uma faca e leva o celular dela. Qual é o crime?
+Essa é para quem pensa em fazer o concurso da Guarda Municipal de Resende. Deixe sua resposta e amanhã eu explico aqui nos comentários.
+
+Comentário do dia seguinte:
+Resposta: letra B, roubo. Teve grave ameaça (art. 157 do Código Penal). No furto, não há violência nem ameaça. A faca ainda aumenta a pena. Quem quiser um módulo grátis de Português, me chame.
+
+## Facebook, página da Véspera (16-app, ou o Reels)
+Estou montando um aplicativo para estudar para a Guarda Municipal de Resende. 📱
+Ele separa o estudo do dia, explica cada questão na hora e traz de volta o que você errou.
+São 432 questões comentadas, 17 aulas curtas, 96 cartões de memória e 19 mapas mentais.
+O app está chegando. Comente APP e receba um módulo grátis enquanto espera.
+O edital ainda não saiu. Material independente, sem ligação com a Prefeitura nem com a banca.
+
+## Marketplace
+Não anuncie PDF nem aplicativo: a Meta não permite produto digital no Marketplace, e a conta pode ser bloqueada. Só cabe material impresso.

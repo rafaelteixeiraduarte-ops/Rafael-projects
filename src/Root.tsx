@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { Intro, introSchemaDefaults } from "./compositions/Intro";
 import { AnuncioResende, DURACAO_ANUNCIO } from "./compositions/vespera/AnuncioResende";
+import { DURACAO_APP, ReelApp } from "./compositions/vespera/ReelApp";
 import { DURACAO, ReelResende } from "./compositions/vespera/ReelResende";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
@@ -39,6 +40,14 @@ export const RemotionRoot: React.FC = () => {
         id="AnuncioResende"
         component={AnuncioResende}
         durationInFrames={DURACAO_ANUNCIO}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ReelApp"
+        component={ReelApp}
+        durationInFrames={DURACAO_APP}
         fps={30}
         width={1080}
         height={1920}
