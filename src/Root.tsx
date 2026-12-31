@@ -61,6 +61,7 @@ import { PalavraChuva } from "./compositions/PalavraChuva";
 import { PalavraEmprego } from "./compositions/PalavraEmprego";
 import { PalavraVerdade } from "./compositions/PalavraVerdade";
 import { PalavraLouca } from "./compositions/PalavraLouca";
+import { PalavraObrigado } from "./compositions/PalavraObrigado";
 import { PalavraAnjos } from "./compositions/PalavraAnjos";
 import { TachisVideo } from "./compositions/tachis/TachisVideo";
 
@@ -595,6 +596,14 @@ export const RemotionRoot: React.FC = () => {
         id="PalavraLouca"
         component={PalavraLouca}
         durationInFrames={600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PalavraObrigado"
+        component={PalavraObrigado}
+        durationInFrames={900}
         fps={30}
         width={1080}
         height={1920}
