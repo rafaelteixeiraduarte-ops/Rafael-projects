@@ -198,8 +198,8 @@ const Desejo: React.FC<{ palavra: string; tam: number; fundo: string; cor: strin
   );
 };
 
-// As 20 fotos enchendo a tela, uma a cada meia batida
-const ORDEM = [1, 18, 9, 5, 14, 12, 2, 20, 16, 7, 19, 4, 11, 6, 17, 3, 8, 13, 10, 15];
+// As 15 fotos nítidas enchendo a tela, em ritmo rápido
+const ORDEM = [1, 17, 9, 5, 14, 12, 2, 16, 7, 19, 4, 11, 3, 8, 10];
 const Mural: React.FC = () => {
   const f = useCurrentFrame();
   const escuro = interpolate(f, [5 * T, 5 * T + 10], [0, 0.72], trava);
@@ -207,20 +207,21 @@ const Mural: React.FC = () => {
     <AbsoluteFill style={{ background: NOITE }}>
       <AbsoluteFill style={{ scale: String(interpolate(f, [0, C * 2], [1.06, 1], trava)) }}>
         {ORDEM.map((n, i) => {
-          const q = f - (i - 2) * 4.5;
+          const q = f - (i - 2) * 6;
           if (q < 0) return null;
-          const casa = (i * 7) % 20;
+          const casa = (i * 7) % 15;
           return (
             <Img
               key={n}
               src={foto(n)}
               style={{
                 position: "absolute",
-                left: (casa % 4) * 270,
-                top: Math.floor(casa / 4) * 384,
-                width: 270,
+                left: (casa % 3) * 360,
+                top: Math.floor(casa / 3) * 384,
+                width: 360,
                 height: 384,
                 objectFit: "cover",
+                objectPosition: "50% 45%",
                 scale: String(interpolate(q, [0, 8], [1.3, 1], { ...trava, easing: sai })),
                 rotate: `${interpolate(q, [0, 8], [(random(n) - 0.5) * 16, 0], { ...trava, easing: sai })}deg`,
               }}
@@ -286,15 +287,15 @@ const DESEJOS: React.ComponentProps<typeof Desejo>[] = [
     cor: NOITE,
     cortes: [2, 5, 3, 4].map((n) => ({ n, batidas: 1, foco: "54% 45%" })),
   },
-  { palavra: "COLO", tam: 250, fundo: OURO, cor: NOITE, cortes: [{ n: 18, batidas: 2 }, { n: 17, batidas: 2 }] },
+  { palavra: "COLO", tam: 250, fundo: OURO, cor: NOITE, cortes: [{ n: 17, batidas: 2 }, { n: 16, batidas: 2 }] },
   { palavra: "RISADA", tam: 250, fundo: NOITE, cor: OURO, cortes: [{ n: 9, batidas: 2 }, { n: 11, batidas: 2 }] },
   { palavra: "FOFURA", tam: 250, fundo: CREME, cor: NOITE, cortes: [{ n: 14, batidas: 2 }, { n: 19, batidas: 2 }] },
   {
-    palavra: "FOTO TREMIDA",
-    tam: 172,
+    palavra: "ABRAÇO",
+    tam: 250,
     fundo: CORAL,
     cor: NOITE,
-    cortes: [6, 13, 15, 20].map((n) => ({ n, batidas: 1 })),
+    cortes: [{ n: 1, batidas: 2 }, { n: 10, batidas: 2 }],
   },
   { palavra: "NÓS TRÊS", tam: 235, fundo: OURO, cor: NOITE, cortes: [{ n: 8, batidas: 2 }, { n: 12, batidas: 2 }] },
 ];
