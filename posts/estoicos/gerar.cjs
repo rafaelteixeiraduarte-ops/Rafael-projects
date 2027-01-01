@@ -83,6 +83,11 @@ const arte = {
     }
     return s;
   },
+  // 2027: uma fileira por mês, um sulco por dia, só o primeiro aceso
+  ano: (c) => [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31].map((dias, m) => Array.from({ length: dias }, (_, d) => {
+    const aceso = m === 0 && d === 0, w = (W - 176) / 31, porVir = { luz: "#93c0e6", meio: "#76a9da", sombra: "#4f86c0" };
+    return canelura(88 + d * w, 620 + m * 54, 48, aceso ? { luz: "#ff8a5c", meio: c.viva, sombra: "#b8330f" } : porVir, w);
+  }).join("")).join(""),
   // Em cima o vento, embaixo o que é nosso
   vento: (c) => {
     const X = (u, y) => { const a = Math.max(0, (520 - y) / 520) ** 1.1; return u + a * (150 * Math.sin(y / 74 + u / 620) + 46 * Math.sin(y / 37 + u / 400)); };
@@ -111,6 +116,7 @@ const posts = [
   ["aurelio", "uma", "Pare de discutir como deve ser um homem bom.<br>Seja um.", "Meditações, X, 16", 96],
   ["seneca", "onda", "Não é por serem<br>difíceis que não ousamos.<br>É por não ousarmos<br>que são difíceis.", "Cartas a Lucílio, 104", 84],
   ["epicteto", "rio", "Não queira que<br>tudo aconteça<br>como você deseja.<br>Deseje que aconteça<br>como acontece.", "Manual, 8", 84],
+  ["seneca", "ano", "Apresse-se a viver<br>e conte cada dia como<br>uma vida inteira.", "Cartas a Lucílio, 101", 96],
 ];
 const nome = { aurelio: "Marco Aurélio", seneca: "Sêneca", epicteto: "Epicteto" };
 const marca = `<svg class="marca" viewBox="0 0 64 64" role="img" aria-label="Pórtico"><path fill="currentColor" d="M0 0h64v12H0zM4 18h11v46H4zM26.500 18h11v46h-11zM49 18h11v46H49z"/></svg>`;
@@ -146,6 +152,6 @@ fs.writeFileSync(path.join(__dirname, "index.html"), html);
   await p.goto("file://" + path.join(__dirname, "index.html")); await p.evaluate(() => document.fonts.ready);
   fs.mkdirSync(path.join(__dirname, "prontos"), { recursive: true });
   for (let i = 0; i < posts.length; i++)
-    await p.locator("#p" + (i + 1)).screenshot({ path: path.join(__dirname, "prontos", `${String(i + 1).padStart(2, "0")}-${posts[i][0]}-${posts[i][1]}.png`) });
+    await p.locator("#p" + (i + 1)).screenshot({ path: path.join(__dirname, "prontos", `${String(i + 1).padStart(2, "0")}-${posts[i][0]}-${posts[i][1].replace(/^ano$/, "ano-novo")}.png`) });
   await b.close();
 })();
