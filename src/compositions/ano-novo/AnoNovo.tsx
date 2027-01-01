@@ -182,7 +182,7 @@ const Desejo: React.FC<{ palavra: string; tam: number; fundo: string; cor: strin
           style={{
             position: "absolute",
             left: 60,
-            bottom: 24,
+            bottom: palavra.includes("Ç") ? 62 : 24,
             fontFamily: IMPACTO,
             fontSize: tam,
             lineHeight: 1.12,
